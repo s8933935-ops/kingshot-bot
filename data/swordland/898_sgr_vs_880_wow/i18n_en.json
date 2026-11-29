@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "lang": "en",
+    "dir": "ltr",
+    "page_title": "[#898 SGR Internal] Swordland League SGR vs WOW Strategy & Basic UI Manual"
+  },
+  "nav": {
+    "brand": "⚔️ #898 [SGR] Swordland League Legion 1 Portal",
+    "summary": "Win Condition",
+    "roster": "26 Active Roster",
+    "glossary": "Metrics & Math",
+    "basic_ui": "UI & Ban Heroes",
+    "tactical_map": "Tactical Map",
+    "timeline": "Phase 1–3 Flow",
+    "enemy_risk": "Enemy & Data"
+  },
+  "hero": {
+    "pill": "Alliance Internal (noindex) | Swordland League | Verified In-Game 26 Active + 8 Reserve",
+    "h1_html": "Swordland League Strategy Portal: <span style=\"color:#38bdf8\">#898 [SGR] Legion 1</span> vs <span style=\"color:#f43f5e\">#880 [WOW] Legion 1</span>",
+    "sub_html": "WOW holds deeper TG8 depth (17 vs 9) and total troops, but <strong>SGR matches WOW's Top 4 PCS (832.2 vs 834.0) while crushing Top 4 troop volume by +447.3M (2,287.8M vs 1,840.5M)!</strong> Anchored by the strongest spear <strong>Ryo (PCS 954)</strong> and strongest shield <strong>Lesser (PCS 838 / 641.4M)</strong>, we purify all <strong>9 TG8 elites</strong> onto core buildings and win via <strong>Bell Tower &amp; Royal Stables mobility + endgame 50% Baggage Heist</strong>.",
+    "self_lbl": "Our Team (Left / Blue / Legion 1)",
+    "self_val": "#898 [SGR] (26 Active + 8 Reserve)",
+    "self_sub": "Top 4 PCS 832.2 (Troops +447M) | 9 TG8 Elites",
+    "opp_lbl": "Opponent (Right / Red / Legion 1)",
+    "opp_val": "#880 [WOW] (Top 30)",
+    "opp_sub": "Avg PCS 597.9 | 10 Quad-A | 17 TG8 & 12 TG7",
+    "core_lbl": "SGR Win Condition",
+    "core_val": "Ryo 954 Spear × Top-4 Troop Edge × 9-TG8 Purification",
+    "core_sub": "Avoid wide attrition; control Bell/Stables + 1–2 high-value nodes & steal escrow baggage"
+  },
+  "sec_titles": {
+    "s01": "30-Second Match Diagnosis & Win Condition",
+    "s02": "Find Your Squad & Mission (SGR Verified 26 Active + 8 Reserve)",
+    "s03": "[Beginner Friendly] Metrics, Formulas & Tactical Usage",
+    "s04": "[Basic UI] Pre-Match Checklist & Slot-1 (Leftmost) Hero Rules",
+    "s05": "[Swordland UI] Interactive Tactical Map & Facility Rules",
+    "s06": "Match Timeline (Time Remaining) & 50% Baggage Heist Guide",
+    "s07_prefix": "Opponent",
+    "s07_suffix": "Key Threats & Data Transparency"
+  },
+  "kpis": [
+    {
+      "label": "Top 1–4 Rally Leads Avg PCS (Quality)",
+      "sub": "Dead even (-1.8) & SGR Top 4 leads troops by +447.3M! (Ryo 954 is #1 on map)"
+    },
+    {
+      "label": "Overall / #5–#10 Mid-Tier PCS",
+      "sub": "WOW has deeper mid-to-lower tiers (no wide slugfests; focus locally)"
+    },
+    {
+      "label": "Estimated Troop Power (Troop)",
+      "sub": "WOW has ~1.24x total troops (avoid prolonged multi-node attrition)"
+    },
+    {
+      "label": "TG8-Equivalent Effective Durability (EGC)",
+      "sub": "WOW fields 17 TG8 & 12 TG7; purifying SGR's 9 TG8 elites is critical"
+    }
+  ],
+  "ok_heading": "✅ DO: Winning Playbook (Asymmetric Mobile Warfare)",
+  "ng_heading": "❌ DON'T: Losing Traps to Avoid",
+  "ok_bullets": [
+    "<strong>Concentrate all 9 TG8 elites (Band 1: Ryo, Lesser, Daryu, Hinata, Luke + Band 2: ROCK, Neptuneman, Guruguru, Akachin)</strong> onto core nodes to overpower WOW's Top 3 (Dbonee96 / Jagarex / Ricardo Leão) with Ryo's 954 spear and our +447M Top-4 troop edge.",
+    "Secure <strong>Bell Tower (-50% capture time)</strong> and <strong>Royal Stables (-50% free teleport CD)</strong> immediately to out-rotate WOW's 30-player roster.",
+    "<strong>Strictly separate TG6 &amp; below (Band 4: 3 + Band 5: 9 = 12) from TG8 garrisons</strong>, deploying them on empty Abbey grabs, decoy rallies, <strong>endgame 50% escrow Baggage Heists</strong>, and 1-troop Undercellar runs."
+  ],
+  "ng_bullets": [
+    "<strong>Defending 4–6 buildings simultaneously and splitting our core</strong> (Fatal NG: WOW has 17 TG8, 12 TG7, and only 1 Quad-D player; spread fights favor their depth).",
+    "<strong>Mixing TG6 high-troop accounts (Ednan, kusabito, Capybara) or TG5- into TG8 garrisons</strong> (dilutes durability to <code>~0.5625x</code> in model terms; keep them on separate lanes/decoys/heists).",
+    "Placing <strong>Long Fei / Jabel / Helga / Zoe / Sophia</strong> (or defense-only <strong>Saul / Eric / Fahd</strong>) in Slot 1 of attack rallies, wasting multiplier slots."
+  ],
+  "charts": {
+    "pcs_title": "Pure Combat Score (PCS) Tier Comparison",
+    "troop_title": "Troop Volume vs TG8-Equivalent Effective Power (EGC)",
+    "pcs_labels": [
+      "Overall Avg",
+      "Top 1-4 Leads",
+      "#5-#10 2nd Wave",
+      "#11+ Depth"
+    ],
+    "troop_labels": [
+      "Est. Troops (Troop M)",
+      "TG8-Equiv. (EGC M)"
+    ]
+  },
+  "roster": {
+    "search_placeholder": "Search your name (e.g. Ryo, Lesser, Daryu, Hinata, Luke, ROCK, Ponta, Akachin...)",
+    "tabs": {
+      "all": "All Active (26)",
+      "band1": "Band 1 Core Leads (5)",
+      "band2": "Band 2 TG8 Joiners (4)",
+      "band3": "Band 3 TG7 Flex (5)",
+      "band4": "Band 4 TG6 Separate (3)",
+      "band5": "Band 5 Roam & Heist (9)"
+    },
+    "glossary_hint_html": "* To see what each metric means, how it is calculated, and how to apply it in battle, check <a href=\"#glossary\" style=\"color:#7dd3fc\"><strong>03 Beginner's \"Glossary &amp; Formulas Guide\"</strong></a> below or tap any <span class=\"q-dot\">?</span> icon.",
+    "th": {
+      "rank": "#",
+      "player": "Player",
+      "band": "Squad",
+      "tg": "TG (Furnace)",
+      "pcs": "Combat PCS",
+      "join": "Joiner",
+      "dtv": "Stamina DTV",
+      "troop": "Est. Troops",
+      "mission": "Swordland Mission & Notes"
+    },
+    "no_match": "No matching members found",
+    "fat_warn_badge": "⚠TG6 Heavy",
+    "reserve_title": "🔄 Reserve Promotion Order if Anyone Is Absent (8 Reserves)",
+    "reserve_desc_html": "In-game roster verified <strong>26 Active (cap 30) + 8 Reserves</strong> (top API accounts Freyd / Goripon / Scarlet Witch are not entered). If slots open, prioritize <strong>Bonkura (PCS 517 / TG7 / 306.0M)</strong> and <strong>Style D (PCS 478 / TG6)</strong>:",
+    "bands": {
+      "band2_label": "Band 2 Elite TG8 Joiner",
+      "band2_mission": "Guaranteed TG8 attack/defense joiners for Band 1 leads (all TG8, Join 631–677). Essential to purify all 9 TG8 elites in core garrisons.",
+      "band3_label": "Band 3 TG7 Roam & Sanctum",
+      "band3_mission": "Outer Sanctums/Abbeys & temporary fill while Band 1–2 recover. Dance out immediately when TG8 arrives.",
+      "band4_label": "Band 4 TG6 Split Lane",
+      "band4_mission": "[DO NOT mix into TG8 garrisons (~0.5625x dilution)] Separate Abbey flips, decoy rallies & 50% Baggage Heists.",
+      "band5_label": "Band 5 Roam & Loot Heist",
+      "band5_mission": "Stay out of core garrisons. Focus on (1) empty flips (2) 50% Baggage Heist (3) 1-troop Undercellars (4) decoys."
+    },
+    "custom": {
+      "リョ〜〜〜朕": [
+        "Band 1 #1 Ace Spear",
+        "Strongest attacker on the map (PCS 954 / Join 947 / 625.5M troops), beating WOW #1 Dbonee96 (874) by +80 PCS. Primary breaker for Swordshrine & high-escrow nodes."
+      ],
+      "レッサー": [
+        "Band 1 #1 Defense Anchor",
+        "Strongest shield on the map (PCS 838 / 641.4M troops / DTV 100.0), +136M troops over WOW's largest tank Ricardo Leão (505.0M). Top anchor for Bell Tower or Swordshrine."
+      ],
+      "だりゅDaryu": [
+        "Band 1 #2 Heavy Lead",
+        "Heavy TG8 ace (PCS 778 / Join 840 / 603.1M troops / DTV 99.8). Forms the double-rally hammer alongside Ryo to crack two targets at once."
+      ],
+      "Hinata": [
+        "Band 1 Precision Lead",
+        "PCS 759 / Join 830 / 417.8M troops, out-scoring WOW #4 Bruce in Nirvana (741). Anchors Royal Stables / Hall of Reformation & fast opening rallies."
+      ],
+      "ルーク": [
+        "Band 1 5th Lead & Top TG8 Joiner",
+        "PCS 650 / Join 744 / 356.6M troops. Backup rally lead during Top-4 12-min exits and highest-tier TG8 joiner in normal rallies."
+      ]
+    }
+  },
+  "glossary": {
+    "intro_html": "In-game \"Power\" is easily <strong>inflated simply by hoarding troops</strong>—picking Leads or Garrisons by raw Power puts \"paper tigers\" in key buildings and melts your main holds. This portal uses <strong>MightPulse (6 Trial Towers + Migration Score + Furnace Lv)</strong> to break every player down into 5 transparent metrics measuring <strong>per-troop quality &amp; deployable troop depth</strong>.",
+    "use_prefix": "🎯 In-Battle Application:",
+    "cards": {
+      "tg": {
+        "title": "① TG (Furnace) — Truegold Tier",
+        "range": "TG1 - TG8",
+        "easy_html": "<strong>Quick Concept: Your troops' generation tier (base stats &amp; gear foundation).</strong><br>Furnace (Stove) Lv.60-70 corresponds to Truegold troops TG6-TG8. For the same 100k march, TG8 has a decisive base HP and Attack gap over TG6.",
+        "formula_html": "TG = clip(floor((Furnace Lv - 30) / 5), 1, 8)<br>· Lv.60-64 = TG6 | Lv.65-69 = TG7 | Lv.70 = TG8<br>· Dilution Risk EGC_M = Est. Troops × (TG / 8)² (TG6 ≈ 0.5625x in our model)",
+        "use_html": "Because garrisons cap at 15 players, SGR concentrates <strong>all 9 TG8 elites (Bands 1–2)</strong> into core nodes. WOW has 17 TG8 and 12 TG7 (only 1 TG6), so mixing our 12 TG6-or-lower players into TG8 garrisons severely drops efficiency. Use Band 3 (TG7) only as temporary fillers and swap out immediately when TG8 arrives."
+      },
+      "pcs": {
+        "title": "② Combat PCS — Pure Combat Score",
+        "range": "0 - 1,000 pts",
+        "easy_html": "<strong>Quick Concept: \"Pure per-troop combat strength independent of troop count (Lead readiness).\"</strong><br>Computed from Charms, Governor Gear, Heroes, Research, and Pets—it never drops when troops die and stays high even at zero troops. <strong>600+ (especially 700+) are prime Rally/Garrison Lead candidates.</strong>",
+        "formula_html": "1) Normalize 6 Trial Towers to 0-1 via CAP (removes scale bias)<br>CAP = &#123;Charms CC:400, GovGear MF:440, Research KN:320, Pets FoL:340, Hero Col:800, Total RS:840&#125;<br>2) Weighted Combat Core Q_core = 0.26×CC + 0.20×Col + 0.18×MF + 0.14×KN + 0.14×RS + 0.08×FoL<br>3) Neutralize Furnace scaling on Migration Score (TC=min(Stove,70), wps=Mig/TC+2226) at 12% weight<br>PCS = 1000 × clip(0.88 × Q_core + 0.12 × clip(wps/42000, 0, 1), 0, 1)",
+        "use_html": "Rallies and garrisons multiply everyone's troops by one leader's stats. SGR's <strong>Top 4 avg PCS is 832.2 vs WOW 834.0 (even) with Ryo (954) #1 overall</strong>, while WOW leads #5–10 (653.8 vs 584.3) and #11+ (533.9 vs 449.9). Forcing localized fights led by our Top 4 is mandatory."
+      },
+      "join": {
+        "title": "③ Joiner Score (Join) — Rally/Garrison Support",
+        "range": "0 - 1,000 pts",
+        "easy_html": "<strong>Quick Concept: \"How much value you bring when joining a Lead's Rally or Garrison.\"</strong><br>As a Joiner, your own Research and Governor Gear don't apply—only your <strong>Slot 1 (Leftmost) Hero's 1st skill &amp; sent troop TG tier</strong> affect the fight.",
+        "formula_html": "PCS_joiner = 1000 × (0.45×n_Col[Hero] + 0.15×n_RS[Total] + 0.10×n_CC + 0.05×n_MF + 0.25×(TG / 8))<br>* Evaluates Joiner value with 85% weight on Hero, Total Tower, and TG Tier",
+        "use_html": "Even with PCS in the 500s, Band 2 TG8 joiners (<code>ROCK</code> / <code>Neptuneman</code> / <code>Guruguru</code> / <code>Akachin</code>, Join 631–677) plus Band 1 mutual joining (<code>Ryo 947</code>, <code>Lesser 882</code>, <code>Daryu 840</code>, <code>Hinata 830</code>, <code>Luke 744</code>) maximize peak firepower."
+      },
+      "troop": {
+        "title": "④ Est. Troops (Troop Power)",
+        "range": "Unit: M (Million Power)",
+        "easy_html": "<strong>Quick Concept: \"Active deployable troops left after subtracting fixed Building/Research power.\"</strong><br>If a player burned troops in Kingdom Castle Battle or recent fights, their total Power may look high while their Est. Troops (Troop) are low.",
+        "formula_html": "1) Fixed Base Power (Power-law): BasePower_M = 5.79 × (wps ^ 0.318)<br>* Lower-envelope nonlinear fit prevents misreading high-power accounts as troop-starved<br>2) Est. Troops: TroopPower_M = max(Total Power M - BasePower_M, 0)<br>3) Troop Ratio phi = TroopPower_M / Total Power M",
+        "use_html": "Total estimated troops are <strong>SGR 7,030.7M (26) vs WOW 8,743.8M (30) (~1.24x)</strong>. However, among the Top 4 leads, <strong>SGR leads 2,287.8M vs 1,840.5M (+447.3M)</strong>—ideal for concentrated strikes rather than map-wide attrition."
+      },
+      "dtv": {
+        "title": "⑤ Stamina Depth (DTV) — Sustain Index",
+        "range": "0 - 100 pts (60+ benchmark)",
+        "easy_html": "<strong>Quick Concept: \"Stamina to keep feeding troops to the front line for the full 1-hour match.\"</strong><br>Combines <strong>TG tier factor, Est. Troops, and Troop Ratio</strong> into a 0-100 score showing sustained combat endurance.",
+        "formula_html": "· Volume factor a = clip(ln(1 + TroopPower_M / 20) / ln(31), 0, 1)  [1.0 at 600M]<br>· Ratio factor s = clip((phi - 0.15) / 0.65, 0.02, 1.0)<br>· Tier floor factor qf = max(1 - 0.04 × (8 - TG), 0.60)<br>DTV = 100 × qf × (a ^ 0.6) × (s ^ 0.4)",
+        "use_html": "All 14 players in SGR Bands 1–3 boast high DTV (75–100). Separate our <strong>3 TG6 high-troop accounts (<code>Ednan</code> / <code>kusabito</code> / <code>Capybara</code>)</strong> and 9 Quad-D players onto side lanes and endgame heist duties."
+      }
+    },
+    "dict_heading": "📖 Beginner's Mini-Glossary: Swordland League Rules & Key Terms",
+    "dict": [
+      {
+        "title": "🗺️ 4 Quadrants (Squad Map)",
+        "body_html": "<code>PCS≧600 &amp; DTV≧60</code> = <strong>Quad-A (Leads)</strong>, <code>DTV≧60</code> = <strong>Quad-B (Joiners/Skirmish)</strong>, <code>PCS≧600</code> w/ low troops = <strong>Quad-C (Buffers/Heal)</strong>, lower on both = <strong>Quad-D (Loot/Open Caps)</strong>."
+      },
+      {
+        "title": "🧬 Slot 1 (Leftmost Hero) & Mixed Multipliers",
+        "body_html": "Only the <strong>top 4 Joiners' leftmost Hero (1st Expedition Skill)</strong> apply to a Rally/Garrison! Mixing distinct buffs (Attack +25% × Lethality +25% × Enemy Dmg Taken Up) multiplies damage far more than stacking duplicates."
+      },
+      {
+        "title": "📦 50% Escrow Baggage Drop",
+        "body_html": "While holding a facility in Swordland, <strong>50% of earned Alliance Points are stored in Escrow on the building</strong>. Active from Phase 1: flipping a building deducts those points from the holder and scatters loot boxes around it—<strong>either alliance can pick them up</strong>."
+      },
+      {
+        "title": "⏱️ Watch the \"Remaining Time\" Clock",
+        "body_html": "The top HUD timer counts <strong>DOWN from 60:00 → 00:00</strong>. 15:00 elapsed = <strong>45:00 remaining</strong>. <strong>Never exit the battlefield after 22:00 remaining</strong>—the 12-min re-entry cooldown locks you out."
+      },
+      {
+        "title": "🏆 Point Differential Matters in League",
+        "body_html": "Seasonal promotion tiebreakers also count <strong>Point Differential (Our Points − Opponent Points)</strong>. Even if behind (or comfortably ahead), keep scooping every box and Undercellar from 10:00 remaining down to 00:00."
+      },
+      {
+        "title": "🔍 Flag B-D (Missing Telemetry Disclosure)",
+        "body_html": "Members missing partial 6-Tower or Migration data on MightPulse are mathematically imputed as \"Flag B/C\"; those missing both are disclosed as \"Flag D (Excluded / Separate Warning Table)\"."
+      }
+    ]
+  },
+  "basic_ui": {
+    "tag_gen": "Tactical Visual",
+    "tag_real": "In-Game UI",
+    "cards": [
+      "<strong>15 Mins Before Start: Clear Infirmary to \"0\"!</strong><br>If even 1 wounded troop sits in your city's <img src=\"assets/ui/icon_infirmary.png\" alt=\"Infirmary\"> Infirmary, you cannot enter Swordland. Heal everything beforehand and recall all active marches and reinforcements.",
+      "<strong>Confirm Roster Slot &amp; TG Tier</strong><br>Be punctual once Legion 1 time locks in. Know whether you are TG8 (Furnace 70), TG7 (65-69), or TG6 (60-64); TG6 and below must stay separate and never join main TG8 Garrisons.",
+      "<strong>Why Never Mix TG6 with TG8?</strong><br>When a TG6 joins a <img src=\"assets/ui/icon_truegold_crucible.png\" alt=\"Truegold Crucible\"> TG8 Garrison (15-player cap), our model estimates durability drops to <strong>~0.5625x</strong>. Use TG7s only to fill empty seats temporarily, then 'Dance' (swap out) immediately when a TG8 arrives.",
+      "<strong>Only Your Slot 1 (Leftmost) Hero's Top-Right 1st Expedition Skill Triggers!</strong><br>Just like Chenko's 'Stand of Arms Lv.5 (Lethality +25%)', the top 4 Joiner buff slots for the entire Rally/Garrison are decided solely by that leftmost Hero's 1st skill.",
+      "<strong><img src=\"assets/ui/icon_command_center.png\" alt=\"Command Center\"> Joining Rallies</strong><br>When joining Band 1 rallies (Ryo / Lesser / Daryu / Hinata / Luke), always use your saved Attack Joiner Preset (1-tap). Wrong Slot-1 heroes overwrite top-4 buffs.",
+      "<strong><img src=\"assets/ui/icon_embassy.png\" alt=\"Embassy\"> Garrison Swapping (Dance)</strong><br>Core defense centers on Band 1 <code>Lesser (641.4M)</code> &amp; <code>Daryu (603.1M)</code> + Band 2 TG8 elites (<code>ROCK</code>, <code>Neptuneman</code>, <code>Guruguru</code>, <code>Akachin</code>) with defensive Slot 1 heroes (Gordon/Howard/Saul). Band 3 (TG7) fills only open slots and swaps out the moment TG8 arrives."
+    ],
+    "hero_title": "Copy-Paste \"Slot 1 (Leftmost)\" Recommended Heroes vs Strictly Banned Traps",
+    "hero_desc_html": "For Attack Rallies, stacking <strong>mixed multipliers (Attack × Lethality × Enemy Dmg Taken Up)</strong> skyrockets Lead damage (keep Defense/Mitigation skills strictly <strong>Garrison Defense ONLY</strong> since they add zero kill power). Save Preset 1 (Attack Joiner), Preset 2 (Garrison), and Preset 3 (Fast Loot) before start.",
+    "hero_atk_title": "⚔️ Attack Rally Golden Joiners (Put ONE of these in Slot 1)",
+    "hero_def_title": "🛡️ Garrison Defense Slot 1 (Durability/Mitigation — Attack Slot-1 Banned)",
+    "hero_ban_title": "💣 Strictly BANNED in Slot 1 (Pollutes Buff Slots)",
+    "heroes": {
+      "chenko": [
+        "Chenko",
+        "Guaranteed Lethality +25%"
+      ],
+      "yeonwoo": [
+        "Yeonwoo",
+        "Guaranteed Lethality +25%"
+      ],
+      "amane": [
+        "Amane",
+        "Guaranteed Attack +25%"
+      ],
+      "margot": [
+        "Margot",
+        "Guaranteed Attack +25%"
+      ],
+      "vivian": [
+        "Vivian",
+        "Enemy Dmg Taken +25%"
+      ],
+      "hilde": [
+        "Hilde",
+        "Atk +10% / Def +15%"
+      ],
+      "petra": [
+        "Petra ⚠",
+        "Max 1 per Rally (50% chance +50% Dmg Taken)"
+      ],
+      "gordon": [
+        "Gordon",
+        "Allied Health +25%"
+      ],
+      "howard": [
+        "Howard",
+        "Dmg Taken -20%"
+      ],
+      "saul": [
+        "Saul",
+        "Def +10% / HP +15% (Garrison ONLY)"
+      ],
+      "eric": [
+        "Eric",
+        "Enemy Atk -20% (Garrison ONLY)"
+      ],
+      "fahd": [
+        "Fahd",
+        "Enemy Dmg Dealt -20% (Garrison ONLY)"
+      ],
+      "long-fei": [
+        "Long Fei",
+        "BANNED in Attack Rallies"
+      ],
+      "jabel": [
+        "Jabel",
+        "RNG Proc (Pollutes Slots)"
+      ],
+      "helga": [
+        "Helga",
+        "BANNED as Joiner"
+      ],
+      "zoe": [
+        "Zoe",
+        "RNG Proc / Wastes Slot"
+      ],
+      "sophia": [
+        "Sophia",
+        "BANNED as Joiner"
+      ]
+    }
+  },
+  "map": {
+    "board_title": "SGR Tactical Movement Map (11 Facilities + 4 Undercellars)",
+    "board_hint": "* Click buttons to toggle phase objectives",
+    "btn_p1": "Phase 1 Opening (60:00-45:00 Rem.)",
+    "btn_p2": "Phase 2 Center Opens (45:00-20:00 Rem.)",
+    "btn_p3": "Phase 3 Endgame Baggage Heist (20:00-00:00 Rem.)",
+    "pins": {
+      "swordshrine": "① Swordshrine (Opens 15:00)",
+      "mercenary": "② Mercenary Camp (15:00)",
+      "reformation": "③ Reformation (15:00/+15%)",
+      "bell": "⑦ Bell Tower (Cap -50%)★",
+      "ne_abbey": "⑪ NE Abbey",
+      "w_sanctum": "⑤ West Sanctum",
+      "ce_abbey": "⑨ CE Abbey",
+      "cw_abbey": "⑧ CW Abbey",
+      "e_sanctum": "④ East Sanctum",
+      "sw_abbey": "⑩ SW Abbey",
+      "stables": "⑥ Royal Stables (TP -50%)★",
+      "undercellar": "Undercellar"
+    },
+    "facilities": [
+      {
+        "title": "Royal Stables (Opens 0:00 ★Top Priority)",
+        "body_html": "1st Cap 1,200 / +240/m. Cuts Free Teleport CD by <strong>-50% (10m → 5m)</strong>, doubling skirmish and Baggage collection tempo (keep Advanced Teleports ready for emergencies)."
+      },
+      {
+        "title": "Swordshrine (Opens 15:00 / 45:00 Rem.)",
+        "body_html": "1st Cap <strong>9,000</strong> / <strong>+1,800/m</strong>. Use SGR's +106 PCS Top-4 lead with Double Rallies and concentrated TG8 purity to seize and hold."
+      },
+      {
+        "title": "Sanctums (Opens 0:00 · West & East)",
+        "body_html": "First <strong>6,000</strong> / <strong>+1,200/m</strong>. Main mid-game score engine. Constantly flip whichever side WOW leaves lightly defended."
+      },
+      {
+        "title": "Hall of Reformation (Opens 15:00)",
+        "body_html": "1st Cap 3,000 / +600/m. Grants battlefield-wide <strong>+15% Dmg Dealt &amp; -15% Dmg Taken</strong>. Priority capture before major Lead clashes."
+      },
+      {
+        "title": "Mercenary Camp (Opens 15:00)",
+        "body_html": "1st Cap 3,000 / +600/m. Once held, auto-attacks enemy-held buildings every <strong>~7 minutes</strong> to chip their Garrisons—lethal when synced with allied Rallies."
+      },
+      {
+        "title": "Bell Tower (🔔 0:00) & Abbeys (4 Nodes 0:00)",
+        "body_html": "<strong>Bell Tower cuts capture countdown by -50% (3:00 → 1:30)</strong>; 1st Cap 1,200 / +240/m. <strong>4 Abbeys</strong> give 3,000 / +600/m each for multi-lane pressure."
+      }
+    ],
+    "ui_caps": [
+      "Swordshrine point breakdown (9,000 / +1,800/m)",
+      "Royal Stables buff (<img src=\"assets/ui/icon_teleport.png\" alt=\"Teleport\"> Free Teleport CD -50%)",
+      "Garrison roster check (11/15 slots &amp; Slot-1 Hero alignment)",
+      "Battlefield alliance cluster positioning &amp; chained marches"
+    ],
+    "phases": {
+      "p1": {
+        "desc": "<strong>Phase 1 (0:00–15:00 elapsed | 60:00–45:00 remaining)</strong>: Bands 1–2 prioritize <strong>⑦ Bell Tower (-50% capture)</strong> and <strong>⑥ Royal Stables (-50% TP CD)</strong> until first capture completes. Bands 3–5 pressure outer Sanctums &amp; Abbeys to disrupt WOW's 30-player opening.",
+        "labels": [
+          "Band 1–2 Bell Tower",
+          "Band 1–2 Stables",
+          "Band 3 West Sanctum",
+          "Band 4–5 Abbey Roam"
+        ]
+      },
+      "p2": {
+        "desc": "<strong>Phase 2 (15:00–40:00 elapsed | 45:00–20:00 remaining)</strong>: <strong>① Swordshrine, ② Mercenary Camp, ③ Hall of Reformation</strong> unlock! Do not spread across 4–6 nodes; focus all 9 TG8 elites under Ryo (954) / Lesser / Daryu / Hinata onto <strong>Swordshrine + Reformation</strong> (<strong>*No 12-min exits after 22:00 remaining</strong>).",
+        "labels": [
+          "Top-4 Double Rally",
+          "② Mercenary (15:00)",
+          "③ Reformation +15%",
+          "Band 3 East Roam"
+        ]
+      },
+      "p3": {
+        "desc": "<strong>Endgame (40:00–60:00 elapsed | 20:00–00:00 remaining) Baggage Heist</strong>: Launch <strong>Band 4–5 decoy rallies + Band 1 (Ryo &amp; Daryu) timed double-rallies</strong> on WOW's highest-escrow nodes, then sweep the 50% dropped baggage and all <strong>4 Undercellars (1-troop gather)</strong>!",
+        "labels": [
+          "Ryo Kill-Shot",
+          "Decoy Rally",
+          "Band 4–5 Loot Sweep"
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "c1_html": "<strong>Win-More &amp; Comeback Trump Card: Baggage Heist (50% Escrow Steal)</strong><br>From Phase 1 onward, <strong>50% of points earned while holding a node stay in Escrow on that building</strong>. Flipping it subtracts that Escrow from the enemy and scatters boxes around—use Decoy Rallies late game to split defenders, crack it with Squad 1, and let skirmishers vacuum the loot!",
+    "c2_html": "<strong>Live Baggage Drops (159 / 45 / 401 etc.) &amp; Free Teleport Timer</strong><br>Top-right shows <strong>Remaining Time (e.g., 00:47:43)</strong>, bottom-right has the Battle Map magnifier (to spot Undercellars), bottom-left shows Free Teleport cooldown. Undercellars take <strong>zero losses with 1-troop marches!</strong>",
+    "p1_title": "Phase 1 (0:00-15:00 Elapsed | 60:00-45:00 Remaining)",
+    "p1_html": "<strong>Top Priority: Lock Bell Tower (-50%) &amp; Royal Stables (TP CD -50%).</strong><br>First-capture bonuses only trigger after holding the full <strong>capture timer (3:00, or 1:30 at Bell Tower)</strong>—keep reinforcements flowing! Squads 4-5 sync outer Sanctums/Abbeys and save Free Teleports.",
+    "p2_title": "Phase 2 (15:00-40:00 Elapsed | 45:00-20:00 Remaining)",
+    "p2_html": "<strong>Central Unlock &amp; Local Dominance.</strong><br>Ignore WOW's wide 30-player spread; focus all 9 TG8 elites behind Ryo (954), Lesser, Daryu, and Hinata on <strong>Swordshrine &amp; Hall of Reformation</strong> to leverage our +447M Top-4 troop edge. <strong>*No 12-min exits after 22:00 remaining!</strong>",
+    "p3_title": "Endgame Window (40:00-60:00 Elapsed | 20:00-00:00 Remaining)",
+    "p3_html": "<strong>Decoy Rallies + Baggage Heist + 1-Troop Undercellar Sweep.</strong><br>Split WOW's reinforcements with Band 4–5 decoys, break high-escrow nodes via Ryo + Daryu double rallies, and collect every 50% escrow chest and Undercellar until 00:00 for league point differential."
+  },
+  "enemy": {
+    "top_heading": "WOW Top Threat Lineup (Top 8)",
+    "th": {
+      "rank": "#",
+      "player": "Player",
+      "tg": "Stv(TG)",
+      "pcs": "PCS",
+      "dtv": "DTV",
+      "troop": "Est. Troop"
+    },
+    "top_note": "*WOW's Top 3 (Dbonee96 874 / Jagarex 868 / Ricardo Leão 853) are formidable, but SGR #1 Ryo (954) beats all three by +80+ PCS and SGR's Top 4 holds +447M more troops. The real threat is WOW's depth: all Top 10 are Quad-A (602–874) and 29 of Top 30 are TG7+.",
+    "notes_heading": "🔎 WOW Deep Analysis & Data Transparency",
+    "notes_desc_html": "All 30 WOW top players are <strong>Flag A (100% crawled, zero uncrawled 300M+ whales)</strong>. Key traits: <strong>a strong 3-headed Top 3 (PCS 853–874)</strong> backed by <strong>17 TG8 + 12 TG7 (only 1 TG6, zero FAT_WARN, 1 Quad-D)</strong>. Concentrating our Top 4 &amp; 9 TG8 elites onto 1–2 key nodes is the optimal counter.",
+    "chips": [
+      "#1 Dbonee96 (PCS 874 / TG8 / 386.6M / Top Lead)",
+      "#2 Jagarex (PCS 868 / TG8 / 455.8M)",
+      "#3 Ricardo Leão (PCS 853 / TG8 / 505.0M / Largest WOW Tank)",
+      "#4 Bruce in Nirvana (PCS 741 / TG8 / 493.1M)",
+      "WOW Top 30 Split: 17 TG8 / 12 TG7 / 1 TG6",
+      "WOW Quadrants: 10 Quad-A / 19 Quad-B / 1 Quad-D",
+      "Uncrawled 300M+ (Flag D): 0 on both sides (100% measured)"
+    ]
+  },
+  "footer": {
+    "html": "<strong>Data &amp; Methodology</strong>: Two-axis scores (PCS / DTV) are deterministically computed from MightPulse API data (<code>2026-11-29T20:26+09:00</code>) and verified in-game Legion 1 roster screenshots (26 active, 8 reserves). Always prioritize live match roll-call for healing/buffs.<br>Last Updated: 2026-11-29 JST | #898 [SGR] War Room"
+  }
+}
