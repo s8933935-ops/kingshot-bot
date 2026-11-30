@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>キンショスポーツ 特別号外｜日本語キングショットYouTube界隈「8大勢力」総力特集！</title>
+  <title>キンショスポーツ 特別号外｜日本語キングショットYouTube界隈「全15チャンネル」総力特集！</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -581,6 +581,80 @@
       text-align: center;
     }
 
+    /* ===== 新設：注目5勢力ファイル ===== */
+    .rising-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .rising-card {
+      background: var(--paper-card);
+      border: 2px solid var(--ink-black);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .rising-head {
+      background: #1f2937;
+      color: #fff;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .rising-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--news-yellow);
+      flex-shrink: 0;
+    }
+    .rising-name {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .rising-sub {
+      font-size: 10.5px;
+      color: #f3e8c0;
+    }
+    .rising-thumb {
+      display: block;
+      border-bottom: 1px solid var(--paper-line);
+      background: #111;
+    }
+    .rising-thumb img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+    .rising-body {
+      padding: 8px 10px 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rising-body .r-link {
+      margin-top: auto;
+      display: inline-block;
+      background: var(--news-blue);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      text-align: center;
+      border-radius: 2px;
+    }
+
     /* ===== 第5面：サムネ査定コラム＆タイプ別診断 ===== */
     .thumb-eval-grid {
       display: grid;
@@ -739,12 +813,12 @@
       .newspaper-container { padding: 18px 16px 32px; }
       .hero-char-left, .hero-char-right { display: none; }
       .scoop-grid, .roster-grid, .thumb-eval-grid, .finale-box { grid-template-columns: 1fr; }
-      .diagnosis-grid { grid-template-columns: repeat(2, 1fr); }
+      .diagnosis-grid, .rising-grid { grid-template-columns: repeat(2, 1fr); }
       .mini-thumb-row { grid-template-columns: repeat(3, 1fr); }
       .paper-title { font-size: 38px; }
     }
     @media (max-width: 560px) {
-      .diagnosis-grid { grid-template-columns: 1fr; }
+      .diagnosis-grid, .rising-grid { grid-template-columns: 1fr; }
       .player-stats { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -755,8 +829,8 @@
     <!-- ===== 題字ヘッダー ===== -->
     <header class="header-bar">
       <div class="header-meta">
-        <span>2026年（令和8年）11月27日（金）発行｜データ観測：2026-11-27 19:52〜20:30 JST</span>
-        <span>日本語 KingShot YouTube 界隈・全9チャンネル同時点実測スペシャル</span>
+        <span>2026年（令和8年）11月30日（月）改訂版発行｜データ観測：2026-11-27〜11-30 JST</span>
+        <span>日本語 KingShot YouTube 界隈・全15チャンネル網羅スペシャル</span>
       </div>
       <div class="masthead">
         <div class="masthead-left">
@@ -778,17 +852,18 @@
         <img src="assets/official/31_cg_lord_char.png" alt="KingShot公式ロード">
       </div>
       <div class="hero-center">
-        <span class="scoop-ribbon">★ 8大勢力・公開データ完全実測＆サムネ視覚査定 ★</span>
+        <span class="scoop-ribbon">★ チャンネル名＆対人戦イベント網羅探索・全15チャンネル完全実測 ★</span>
         <h1 class="main-headline">
           日本語キングショット界隈<br>
-          <span class="accent-y">「8大勢力」</span>総力大解剖!!
+          <span class="accent-y">「全15チャンネル」</span>総力大解剖!!
         </h1>
         <div class="sub-headline">
-          5万再生の絶対王者 × 2026年無双の数理スナイパー × 不屈の三刀流＆個性派職人たち
+          攻略・三刀流・同盟戦ライブ実況・ラジオ・Shorts職人まで——いま界隈が一番アツい!!
         </div>
         <p class="hero-lead">
-          攻略・検証・速報・Shorts・替え歌・ラジオ・VTuber生配信——。<br>
-          いま日本語のキングショットYouTube界隈がかつてないほど熱い！全公開データと編集部の徹底サムネイル分析をもとに、8大チャンネルそれぞれの「必殺技（強み）」と「今後の伸びしろ」をリスペクト満載でお届けする完全保存版!!
+          攻略・検証・速報・Shorts・同盟戦ライブ実況・替え歌・ラジオ・VTuber生配信——。<br>
+          チャンネル名検索＆聖剣・三盟イベント横断調査で発掘したライブ実況勢も含め、<br>
+          日本語キングショットYouTube界隈の全15チャンネルの「強み」と「伸びしろ」を徹底特集!!
         </p>
       </div>
       <div class="hero-char-right">
@@ -868,15 +943,15 @@
         <img src="assets/goripon/goripon_avatar.jpg" alt="ゴリポンアイコン" class="goripon-avatar">
         <div class="goripon-banner-text">
           <h4>【本号企画・編集】ゴリポンチャンネル（@ゴリポン-x1t）より読者の皆さまへ</h4>
-          <p>「同じキングショットを愛する配信者仲間だからこそ、数字とリスペクトで互いの強みを学び合いたい！」——そんな想いから、自チャンネルの弱点も包み隠さず公開し、界隈8大勢力の魅力を全力紹介します！</p>
+          <p>「同じキングショットを愛する配信者仲間だからこそ、数字とリスペクトで互いの強みを学び合いたい！」——そんな想いから、チャンネル名検索・対人戦イベント横断調査で発掘したライブ実況勢も含め、全15チャンネルの魅力を全力紹介します！</p>
         </div>
       </div>
     </div>
 
-    <!-- ===== 第3・4面：8大勢力 選手名鑑 ===== -->
+    <!-- ===== 第3・4面：10大勢力 選手名鑑 ===== -->
     <div class="section-band">
       <span class="page-num">第3・4面</span>
-      <h2>完全保存版：日本語キングショット「8大勢力」選手名鑑（強み＆伸びしろ）</h2>
+      <h2>完全保存版：日本語キングショット「主要10大勢力」選手名鑑（強み＆伸びしろ）</h2>
     </div>
 
     <section class="roster-grid">
@@ -1169,6 +1244,176 @@
         </div>
       </article>
 
+      <!-- 9. キングショットNKJチャンネル -->
+      <article class="player-card featured-king">
+        <div class="player-header">
+          <div>
+            <span class="player-rank">同盟戦ライブ筆頭</span>
+            <div class="player-name">⑨ キングショットNKJチャンネル</div>
+            <div class="player-epithet">聖剣・三盟ライブ37本！ワールド635同盟実況の熱い現場中継</div>
+          </div>
+          <img src="assets/avatars/nkj.jpg" alt="キングショットNKJチャンネル" class="hero-emblem">
+        </div>
+        <div class="player-stats">
+          <div class="stat-cell"><span class="stat-label">登録者数</span><span class="stat-val">478人</span></div>
+          <div class="stat-cell"><span class="stat-label">KS全本数</span><span class="stat-val">50本(L37)</span></div>
+          <div class="stat-cell"><span class="stat-label">全期間中央値</span><span class="stat-val">1,390</span></div>
+          <div class="stat-cell"><span class="stat-label">最大再生</span><span class="stat-val">7,836</span></div>
+        </div>
+        <div class="thumb-pair">
+          <a class="thumb-item" href="https://www.youtube.com/watch?v=66bxb9_AY54" target="_blank" rel="noopener">
+            <img src="assets/competitors/nkj_01_66bxb9_AY54.jpg" alt="NKJ1位動画サムネ">
+            <div class="thumb-cap">7,836回｜キングショット 聖剣争奪戦</div>
+          </a>
+          <a class="thumb-item" href="https://www.youtube.com/watch?v=nJPd8IrA5Yg" target="_blank" rel="noopener">
+            <img src="assets/competitors/nkj_02_nJPd8IrA5Yg.jpg" alt="NKJ2位動画サムネ">
+            <div class="thumb-cap">6,215回｜ネコのたまり場【NKJ】聖剣1軍戦</div>
+          </a>
+        </div>
+        <div class="player-body">
+          <p><span class="tag-strength">必殺技（強み）</span><strong>聖剣争奪戦・三盟争覇のリアルな同盟戦ライブ実況。</strong>ライブ配信37本＋通常13本で総視聴8.1万回超、11/28・29にも連続配信中の現役バリバリ勢。高評価率0.74%・コメント率0.096%と視聴者との掛け合いも熱く、BOOTHグッズショップまで展開するコミュニティ力が凄い。</p>
+          <p><span class="tag-growth">今後の伸びしろ</span>配信タイトルが「日付＋同盟名＋イベント名」中心で『キングショット』表記が入らない回が多いため、タイトルにゲーム名＋見どころを1語添え、1時間45分前後の長尺アーカイブにチャプターや切り抜きを足せば新規視聴者が倍増するポテンシャル！</p>
+          <div class="recommend-line">
+            <span>推しポイント：本気の聖剣・三盟戦のリアルな臨場感を体感したい人に！</span>
+            <a class="ch-link-btn" href="https://www.youtube.com/channel/UCtNl3Gt7oHeJj0bqnTwGYvQ" target="_blank" rel="noopener">チャンネルへ →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. キングショット大好き芸人シンくん -->
+      <article class="player-card">
+        <div class="player-header">
+          <div>
+            <span class="player-rank">芸人ライブ勢</span>
+            <div class="player-name">⑩ キングショット大好き芸人シンくん</div>
+            <div class="player-epithet">高評価率1.72%！オレ流攻略＆KVK反省会の熱血ライブ配信者</div>
+          </div>
+          <img src="assets/avatars/shinkun.jpg" alt="キングショット大好き芸人シンくん" class="hero-emblem">
+        </div>
+        <div class="player-stats">
+          <div class="stat-cell"><span class="stat-label">登録者数</span><span class="stat-val">183人</span></div>
+          <div class="stat-cell"><span class="stat-label">ライブ本数</span><span class="stat-val">14本</span></div>
+          <div class="stat-cell"><span class="stat-label">配信最大</span><span class="stat-val">1,599</span></div>
+          <div class="stat-cell"><span class="stat-label">高評価率</span><span class="stat-val">1.72%</span></div>
+        </div>
+        <div class="thumb-pair">
+          <a class="thumb-item" href="https://www.youtube.com/watch?v=1sWkgb6zJBU" target="_blank" rel="noopener">
+            <img src="assets/competitors/shinkun_01_1sWkgb6zJBU.jpg" alt="シンくん1位動画サムネ">
+            <div class="thumb-cap">1,599回｜ひとりKVK反省会</div>
+          </a>
+          <a class="thumb-item" href="https://www.youtube.com/watch?v=jQIwKDrpOMc" target="_blank" rel="noopener">
+            <img src="assets/competitors/shinkun_02_jQIwKDrpOMc.jpg" alt="シンくん2位動画サムネ">
+            <div class="thumb-cap">1,345回｜グロさばぶち倒す</div>
+          </a>
+        </div>
+        <div class="player-body">
+          <p><span class="tag-strength">必殺技（強み）</span><strong>界隈トップクラスの高評価率1.72%を生む熱い語り口。</strong>「ひとりKVK反省会」「初炎竜」など戦いの研究と王国ライフログをライブ配信で届け、X・TikTokとも連携してアクティブに発信している。</p>
+          <p><span class="tag-growth">今後の伸びしろ</span>現在はライブアーカイブ14本（中央値72分）が中心。芸人ならではのトークの面白さを30秒〜1分のShorts切り抜きにすれば、新規ファンの流入が一気に加速するはずだ。</p>
+          <div class="recommend-line">
+            <span>推しポイント：KVKの熱い振り返りや本音トークを一緒に楽しみたい人に！</span>
+            <a class="ch-link-btn" href="https://www.youtube.com/channel/UCnT_Eee-QN4JrtdV6ECrd7g" target="_blank" rel="noopener">チャンネルへ →</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ===== 新設・第5面：注目の同盟戦・ライブ・攻略職人 5勢力ファイル ===== -->
+    <div class="section-band">
+      <span class="page-num">第5面</span>
+      <h2>発掘ファイル：注目の同盟戦・ライブ・攻略職人「5勢力」一挙紹介！</h2>
+    </div>
+
+    <section class="rising-grid">
+      <article class="rising-card">
+        <div class="rising-head">
+          <img src="assets/avatars/mikoshiba.jpg" alt="巫女しばチャンネル" class="rising-avatar">
+          <div>
+            <div class="rising-name">⑪ 巫女しばチャンネル</div>
+            <div class="rising-sub">登録37人｜32本</div>
+          </div>
+        </div>
+        <a class="rising-thumb" href="https://www.youtube.com/watch?v=LwSZMFU7Wko" target="_blank" rel="noopener">
+          <img src="assets/competitors/mikoshiba_f2_LwSZMFU7Wko.jpg" alt="巫女しば代表動画">
+        </a>
+        <div class="rising-body">
+          <p><strong>【強み】</strong>1524鯖LSR同盟の聖剣争奪作戦説明や対戦記録を丁寧に動画化（最大860回）。聞く番組テイストの落ち着いた解説が魅力。</p>
+          <p><strong>【伸びしろ】</strong>汎用攻略向けのタイトル整備で鯖外からの新規視聴も狙える！</p>
+          <a class="r-link" href="https://www.youtube.com/channel/UC4KO0CdsUE6QvE8UVQybs9A" target="_blank" rel="noopener">チャンネルへ →</a>
+        </div>
+      </article>
+
+      <article class="rising-card">
+        <div class="rising-head">
+          <img src="assets/avatars/komainu.jpg" alt="こまいぬ" class="rising-avatar">
+          <div>
+            <div class="rising-name">⑫ こまいぬ</div>
+            <div class="rising-sub">登録36人｜26本(L21)</div>
+          </div>
+        </div>
+        <a class="rising-thumb" href="https://www.youtube.com/watch?v=-ZsBmxkDvsA" target="_blank" rel="noopener">
+          <img src="assets/competitors/komainu_f1_-ZsBmxkDvsA.jpg" alt="こまいぬ代表配信">
+        </a>
+        <div class="rising-body">
+          <p><strong>【強み】</strong>王城戦・移民・KVKなどをライブ配信21本＋Shorts5本でコツコツ継続（11/22も配信）。復帰後の熱い活動力が光る。</p>
+          <p><strong>【伸びしろ】</strong>カスタムサムネ＋説明文設定で検索からの出会いがさらに増加！</p>
+          <a class="r-link" href="https://www.youtube.com/channel/UCLkMqjCjIz7u6yqwS0k8sDA" target="_blank" rel="noopener">チャンネルへ →</a>
+        </div>
+      </article>
+
+      <article class="rising-card">
+        <div class="rising-head">
+          <img src="assets/avatars/norishio.jpg" alt="のりしお" class="rising-avatar">
+          <div>
+            <div class="rising-name">⑬ のりしお</div>
+            <div class="rising-sub">登録51人｜6本</div>
+          </div>
+        </div>
+        <a class="rising-thumb" href="https://www.youtube.com/watch?v=4CQfuyOoqhE" target="_blank" rel="noopener">
+          <img src="assets/competitors/norishio_f1_4CQfuyOoqhE.jpg" alt="のりしお代表動画">
+        </a>
+        <div class="rising-body">
+          <p><strong>【強み】</strong>「無課金勢必見！！失われた遺跡の立ち回り！！」で2,800再生超えを記録。無課金目線のピンポイント攻略が刺さっている。</p>
+          <p><strong>【伸びしろ】</strong>本数が増えれば無課金攻略の注目枠として一気に伸びる逸材！</p>
+          <a class="r-link" href="https://www.youtube.com/channel/UC8jG3YSdFrEx79MgWYxClpw" target="_blank" rel="noopener">チャンネルへ →</a>
+        </div>
+      </article>
+
+      <article class="rising-card">
+        <div class="rising-head">
+          <img src="assets/avatars/zuga.jpg" alt="ZUGAちゃねる" class="rising-avatar">
+          <div>
+            <div class="rising-name">⑭ ZUGAちゃねる</div>
+            <div class="rising-sub">登録34人｜13本</div>
+          </div>
+        </div>
+        <a class="rising-thumb" href="https://www.youtube.com/watch?v=lT0NFlleHGU" target="_blank" rel="noopener">
+          <img src="assets/competitors/zuga_f1_lT0NFlleHGU.jpg" alt="ZUGAちゃねる代表動画">
+        </a>
+        <div class="rising-body">
+          <p><strong>【強み】</strong>「キングショット 三盟争覇攻略」で1,900再生超え。大型同盟イベントの要点をしっかり押さえた攻略発信が持ち味。</p>
+          <p><strong>【伸びしろ】</strong>KS攻略シリーズを継続・整理すれば検索上位の常連候補に！</p>
+          <a class="r-link" href="https://www.youtube.com/channel/UCQUlDHbEOT2IhKl63AobnjA" target="_blank" rel="noopener">チャンネルへ →</a>
+        </div>
+      </article>
+
+      <article class="rising-card">
+        <div class="rising-head">
+          <img src="assets/avatars/detosan.jpg" alt="デトさん" class="rising-avatar">
+          <div>
+            <div class="rising-name">⑮ デトさん</div>
+            <div class="rising-sub">登録6人｜17本</div>
+          </div>
+        </div>
+        <a class="rising-thumb" href="https://www.youtube.com/watch?v=thNrgjwlHVs" target="_blank" rel="noopener">
+          <img src="assets/competitors/detosan_f1_thNrgjwlHVs.jpg" alt="デトさん代表動画">
+        </a>
+        <div class="rising-body">
+          <p><strong>【強み】</strong>「SAO 聖剣争奪 デト視点（フル）」など聖剣争奪のリアルな実戦視点動画を16本蓄積。立ち回り研究の貴重な記録庫。</p>
+          <p><strong>【伸びしろ】</strong>タイトルに『キングショット』と解説テロップを添えれば広く届く！</p>
+          <a class="r-link" href="https://www.youtube.com/channel/UCS690teZ5uDWybFim73TQRg" target="_blank" rel="noopener">チャンネルへ →</a>
+        </div>
+      </article>
     </section>
 
     <!-- ゴリポン高再生アーカイブ帯（自チャンネル素材をリッチ活用） -->
@@ -1202,9 +1447,9 @@
       </div>
     </div>
 
-    <!-- ===== 第5面：サムネ査定コラム＆タイプ別推し診断 ===== -->
+    <!-- ===== 第6面：サムネ査定コラム＆タイプ別推し診断 ===== -->
     <div class="section-band">
-      <span class="page-num">第5面</span>
+      <span class="page-num">第6面</span>
       <h2>特別コラム：『編集部のサムネ査定眼』＆ あなたに合う推し配信者診断</h2>
     </div>
 
@@ -1232,30 +1477,30 @@
     <div class="diagnosis-grid">
       <div class="diag-card">
         <div class="diag-type">TYPE A｜ガチ攻略・効率重視</div>
-        <div class="diag-pick">ゴリポン ／ ひよこ ／ おちゃ</div>
+        <div class="diag-pick">ゴリポン ／ ひよこ ／ おちゃ ／ のりしお ／ ZUGA</div>
         <p>計算された編成・資源効率・実戦の細かいテクをムダなく吸収して同盟のエースになりたいあなたへ！</p>
       </div>
       <div class="diag-card">
         <div class="diag-type">TYPE B｜最新イベント・毎日追いたい</div>
-        <div class="diag-pick">三毛猫のたまこさん</div>
-        <p>通常・Shorts・ライブの三刀流で、新世代英雄やイベントの旬を逃さず追いかけたいあなたへ！</p>
+        <div class="diag-pick">三毛猫のたまこさん ／ 巫女しば ／ デトさん</div>
+        <p>通常・Shorts・ライブの三刀流や聖剣視点で、新世代英雄や同盟戦の旬を追いかけたいあなたへ！</p>
       </div>
       <div class="diag-card">
         <div class="diag-type">TYPE C｜王道トーク＆エンタメ重視</div>
-        <div class="diag-pick">ヨッピー ／ オールマイティー</div>
-        <p>親しみやすい語り口や裏技・事件ネタで、キングショットの熱気を楽しく味わいたいあなたへ！</p>
+        <div class="diag-pick">ヨッピー ／ オールマイティー ／ マニマニ</div>
+        <p>親しみやすい語り口や裏技・替え歌ラジオで、キングショットの熱気を楽しく味わいたいあなたへ！</p>
       </div>
       <div class="diag-card">
-        <div class="diag-type">TYPE D｜笑い・共感・ライブ共闘</div>
-        <div class="diag-pick">マニマニ ／ はちみつ</div>
-        <p>替え歌やラジオで笑い合いたい人も、VTuber生配信でKVKを一緒に盛り上がりたい人も大満足！</p>
+        <div class="diag-type">TYPE D｜ライブ実況＆同盟戦共闘</div>
+        <div class="diag-pick">NKJチャンネル ／ シンくん ／ はちみつ ／ こまいぬ</div>
+        <p>聖剣争奪・三盟・KVKの生配信でリアルタイムに盛り上がりたい、熱い戦場好きのあなたへ！</p>
       </div>
     </div>
 
-    <!-- ===== 第6面：公式記録室（成績表） ===== -->
+    <!-- ===== 第7面：公式記録室（全15チャンネル成績表） ===== -->
     <div class="section-band">
-      <span class="page-num">第6面</span>
-      <h2>公式記録室：日本語 KingShot 界隈「横断成績表」（2026-11-27 時点）</h2>
+      <span class="page-num">第7面</span>
+      <h2>公式記録室：日本語 KingShot 界隈「全15チャンネル横断成績表」（2026-11-30 改訂）</h2>
     </div>
 
     <div class="table-wrap">
@@ -1343,7 +1588,7 @@
             <td>2,768</td>
             <td>0本</td>
             <td>0.47%</td>
-            <td>未取得</td>
+            <td>—</td>
             <td>4:00</td>
             <td>0.0%</td>
           </tr>
@@ -1389,11 +1634,109 @@
             <td>—</td>
             <td>—</td>
           </tr>
+          <tr>
+            <td>キングショットNKJチャンネル</td>
+            <td>KS専業（同盟戦ライブ）</td>
+            <td>478</td>
+            <td>全50本(L37)</td>
+            <td>1,390</td>
+            <td>7,836</td>
+            <td>1,390</td>
+            <td>0本</td>
+            <td>0.74%</td>
+            <td>0.096%</td>
+            <td>105:22</td>
+            <td>0.0%</td>
+          </tr>
+          <tr>
+            <td>キングショット大好き芸人シンくん</td>
+            <td>KS専業（芸人ライブ）</td>
+            <td>183</td>
+            <td>配信14本</td>
+            <td>685.5</td>
+            <td>1,599</td>
+            <td>685.5</td>
+            <td>0本</td>
+            <td class="num-strong">1.72%</td>
+            <td>0.065%</td>
+            <td>72:50</td>
+            <td>0.0%</td>
+          </tr>
+          <tr>
+            <td>巫女しばチャンネル</td>
+            <td>同盟作戦・聖剣解説</td>
+            <td>37</td>
+            <td>全32本(※3)</td>
+            <td>—</td>
+            <td>2,006(全)</td>
+            <td>—</td>
+            <td>0本</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>こまいぬ</td>
+            <td>KSライブ（王城・移民）</td>
+            <td>36</td>
+            <td>全26本(L21)</td>
+            <td>—</td>
+            <td>423</td>
+            <td>—</td>
+            <td>0本</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>のりしお</td>
+            <td>無課金攻略（遺跡等）</td>
+            <td>51</td>
+            <td>全6本(※3)</td>
+            <td>—</td>
+            <td>2,844(KS)</td>
+            <td>—</td>
+            <td>0本</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>ZUGAちゃねる</td>
+            <td>三盟争覇攻略等</td>
+            <td>34</td>
+            <td>全13本(※3)</td>
+            <td>—</td>
+            <td>1,941(KS)</td>
+            <td>—</td>
+            <td>0本</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>デトさん</td>
+            <td>聖剣争奪フル視点</td>
+            <td>6</td>
+            <td>全17本(※3)</td>
+            <td>—</td>
+            <td>337</td>
+            <td>—</td>
+            <td>0本</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
         </tbody>
       </table>
     </div>
     <p style="font-size:11.5px; color:#444; font-family:'Zen Kaku Gothic New',sans-serif; margin-bottom:14px;">
-      ※1：三毛猫のたまこさんは通常59本全件実測値（別途Shorts 37本・ライブ31本を展開）。※2：オールマイティーはKS38本中の通常21本標本（全フラット通常中央値827回）。※参考枠：Kozy Games（登録者31.8万人）はHero Wars主軸のため表外記載。
+      ※1：三毛猫のたまこさんは通常59本全件実測値（別途Shorts 37本・ライブ31本を展開）。※2：オールマイティーはKS38本中の通常21本標本（全フラット通常中央値827回）。※3：巫女しば・こまいぬ・のりしお・ZUGAちゃねる・デトさんはYouTube公式概要ページ＋フラット一覧実測に基づく記載（詳細メタデータ未取得項目は「—」表記）。※参考枠：Kozy Games（登録者31.8万人）はHero Wars主軸のため表外記載。
     </p>
 
     <!-- ===== 巻末・編集後記 ===== -->
@@ -1401,10 +1744,10 @@
       <div>
         <h3>編集後記：みんなで日本語キングショット界隈を盛り上げよう！</h3>
         <p>
-          今回8大勢力を並べて改めて感じたのは、<strong>「誰か一人の独壇場ではなく、それぞれの得意技が噛み合って界隈が面白くなっている」</strong>という事実です。
+          今回、攻略動画勢からライブ配信・同盟戦実況勢まで<strong>全15チャンネル</strong>を並べて改めて感じたのは、<strong>「誰か一人の独壇場ではなく、それぞれの得意技が噛み合って界隈が面白くなっている」</strong>という事実です。
         </p>
         <p>
-          先駆者・ヨッピーさんの熱い開拓があり、たまこさんの毎日の三刀流があり、マニマニさんの笑いとラジオ、はちみつさんのライブ共闘、ひよこさん・おちゃさん・オールマイティーさんの鋭い切り口がある。そしてゴリポンも、サムネ強化・Shorts展開・コメント交流をさらにアップデートして、皆さんと一緒にキングショットをもっともっと盛り上げていきます！ぜひ気になる配信者のチャンネルを覗いてみてください！
+          先駆者・ヨッピーさんの熱い開拓があり、たまこさんの毎日の三刀流があり、NKJチャンネルさん・シンくんさん・はちみつさん・こまいぬさんの熱い生配信があり、マニマニさんの笑いとラジオ、ひよこさん・おちゃさん・オールマイティーさん・巫女しばさん・のりしおさん・ZUGAさん・デトさんの鋭い切り口がある。そしてゴリポンも、サムネ強化・Shorts展開・コメント交流をさらにアップデートして、皆さんと一緒にキングショットをもっともっと盛り上げていきます！ぜひ気になる配信者のチャンネルを覗いてみてください！
         </p>
       </div>
       <div class="finale-img-wrap">
@@ -1414,7 +1757,7 @@
 
     <footer class="credits-footer">
       <strong>【データ出典・権利表記】</strong><br>
-      ・本記事の数値データは 2026-11-27 19:52〜20:30 JST 時点のYouTube公開ページおよびメタデータ実測値に基づきます。非公開指標（CTR・視聴維持率・インプレッション・収益）は対象外であり、推測による断定は一切行っていません。<br>
+      ・本記事の数値データは 2026-11-27〜11-30 JST 時点のYouTube公開ページおよびメタデータ実測値に基づきます。非公開指標（CTR・視聴維持率・インプレッション・収益）は対象外であり、推測による断定は一切行っていません。<br>
       ・ゲーム画像・ロゴ・英雄イラストの権利は Century Games（KingShot 公式サイト：https://www.kingshot.com/ja / https://www.centurygames.com/games/kingshot/）に帰属します。<br>
       ・各YouTubeチャンネルのサムネイル画像は、チャンネル紹介および視覚設計の分析を目的として出典リンクを明記のうえ引用しています。
     </footer>
