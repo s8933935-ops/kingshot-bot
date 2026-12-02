@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>第6世代 vs 第7世代 編成でこれだけ勝率が変わる｜ゴリポン 数字で考えるキングショット攻略</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Arabic:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #0e1320;
+      --bg-navy: #161e31;
+      --bg-card: #1d263d;
+      --bg-card-hover: #24304d;
+      --gold: #f0b429;
+      --gold-soft: #ffd97d;
+      --gold-dim: rgba(240, 180, 41, 0.16);
+      --emerald: #22c55e;
+      --emerald-soft: rgba(34, 197, 94, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dark: #1e293b;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1d2948 0%, var(--bg-deep) 55%);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* RTL-safe isolation for charts, ratios, and numeric codes */
+    .mono,
+    .ratio-pill,
+    .chart-wrap,
+    canvas {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sticky Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 19, 32, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(240, 180, 41, 0.22);
+    }
+
+    .top-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+
+    .brand-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.32rem 0.6rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-soft);
+      background: rgba(240, 180, 41, 0.12);
+    }
+
+    .lang-select {
+      appearance: none;
+      background: #131c31;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 0.34rem 1.7rem 0.34rem 0.78rem;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, #38bdf8 50%),
+                        linear-gradient(135deg, #38bdf8 50%, transparent 50%);
+      background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .lang-select:focus {
+      outline: 2px solid var(--sky);
+      outline-offset: 1px;
+    }
+
+    .yt-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 0.44rem 0.95rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
+      transition: transform 0.18s ease, filter 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .yt-pill-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .yt-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(240, 180, 41, 0.45);
+      color: var(--gold-soft);
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .yt-outline-btn:hover {
+      background: rgba(240, 180, 41, 0.14);
+      color: #ffffff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.6rem 1.25rem 4rem;
+    }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #1b2540 0%, #121829 60%, #1c1728 100%);
+      border: 1px solid rgba(240, 180, 41, 0.35);
+      border-radius: 22px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(240, 180, 41, 0.14), transparent 48%),
+                  radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.1), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .web-only-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .author-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(13, 27, 42, 0.85);
+      border: 1px solid rgba(240, 180, 41, 0.35);
+      border-radius: 999px;
+      padding: 0.22rem 0.75rem 0.22rem 0.28rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .author-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold-dim);
+      border: 1px solid rgba(240, 180, 41, 0.45);
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.1vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(90deg, #ffd97d, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    /* VS Faceoff Card */
+    .vs-stage {
+      background: rgba(11, 15, 26, 0.72);
+      border: 1px solid rgba(240, 180, 41, 0.28);
+      border-radius: 16px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .vs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .vs-gen-label {
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .vs-gen-6 {
+      background: rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .vs-gen-7 {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.2));
+      color: var(--gold-soft);
+      border: 1px solid rgba(240, 180, 41, 0.55);
+    }
+
+    .hero-portraits-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .portrait-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.45rem 0.3rem;
+      text-align: center;
+    }
+
+    .portrait-chip.gen7 {
+      border-color: rgba(240, 180, 41, 0.4);
+      background: rgba(240, 180, 41, 0.06);
+    }
+
+    .portrait-chip img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 0.28rem;
+    }
+
+    .portrait-chip.gen7 img {
+      border-color: var(--gold);
+    }
+
+    .portrait-name {
+      font-size: 0.73rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .portrait-role {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .vs-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+    }
+
+    .vs-divider::before,
+    .vs-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 180, 41, 0.45), transparent);
+    }
+
+    /* Mandatory Notice Box (Logical Border for RTL) */
+    .notice-box {
+      background: linear-gradient(135deg, rgba(253, 248, 238, 0.98), rgba(247, 236, 214, 0.96));
+      color: var(--text-dark);
+      border: 2px solid #d99b26;
+      border-inline-start: 6px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .notice-title {
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .notice-box p {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 2.8rem;
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.18rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+      font-weight: 900;
+    }
+
+    .section-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.1rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 4px;
+    }
+
+    .kpi-card.atk::after { background: linear-gradient(90deg, #f97316, #ef4444); }
+    .kpi-card.def::after { background: linear-gradient(90deg, #38bdf8, #3b82f6); }
+    .kpi-card.solo::after { background: linear-gradient(90deg, #22c55e, #10b981); }
+    .kpi-card.ratio::after { background: linear-gradient(90deg, #f59e0b, #eab308); }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.42rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 0.42rem;
+      color: #ffffff;
+    }
+
+    .kpi-value .arrow {
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin: 0 0.18rem;
+    }
+
+    .kpi-desc {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Conditions Grid */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 0.85rem;
+      color: var(--gold-soft);
+    }
+
+    .cond-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cond-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
+      font-size: 0.85rem;
+    }
+
+    .cond-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cond-key {
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cond-val {
+      text-align: end;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .cond-note-box {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      background: rgba(240, 180, 41, 0.09);
+      border: 1px solid rgba(240, 180, 41, 0.32);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .gen-diff-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .diff-box {
+      background: rgba(240, 180, 41, 0.08);
+      border: 1px solid rgba(240, 180, 41, 0.32);
+      border-radius: 10px;
+      padding: 0.72rem 0.55rem;
+      text-align: center;
+    }
+
+    .diff-box .num {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      display: block;
+    }
+
+    .diff-box .lbl {
+      font-size: 0.71rem;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+
+    .joiner-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .joiner-group {
+      background: rgba(14, 19, 32, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.72rem;
+    }
+
+    .joiner-group-title {
+      font-size: 0.73rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .joiner-icons {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-hero {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.2rem 0.45rem 0.2rem 0.2rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+
+    .mini-hero img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Dashboard */
+    .dashboard-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
+    .tab-bar {
+      display: inline-flex;
+      background: var(--bg-navy);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.3rem;
+      gap: 0.3rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 0.58rem 1.15rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-navy);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      color: #e0f2fe;
+    }
+
+    .enemy-banner {
+      background: rgba(14, 19, 32, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 0.82rem 1.05rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .enemy-badge {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.73rem;
+      font-weight: 900;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chart-card h4 {
+      font-size: 0.91rem;
+      font-weight: 900;
+      margin-bottom: 0.22rem;
+      color: #f8fafc;
+    }
+
+    .chart-card .chart-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    /* Ranking Table */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    thead th {
+      background: rgba(14, 19, 32, 0.85);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-align: start;
+      padding: 0.78rem 0.82rem;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover { background: var(--bg-card-hover); }
+    tbody tr.rank-top { background: rgba(240, 180, 41, 0.07); }
+    tbody tr.rank-base { background: rgba(148, 163, 184, 0.05); }
+
+    tbody td {
+      padding: 0.7rem 0.82rem;
+      font-size: 0.83rem;
+      vertical-align: middle;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.81rem;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+    }
+
+    .rank-1 { background: linear-gradient(135deg, #fbbf24, #d97706); color: #111827; }
+    .rank-2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #0f172a; }
+    .rank-3 { background: linear-gradient(135deg, #fb923c, #c2410c); color: #fff; }
+
+    .hero-combo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-stack img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid var(--bg-card);
+      margin-inline-start: -6px;
+    }
+
+    .avatar-stack img:first-child { margin-inline-start: 0; }
+
+    .combo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .combo-names { font-weight: 700; font-size: 0.83rem; }
+    .combo-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+    .ratio-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .win-bar-wrap { min-width: 112px; }
+    .win-bar-head { font-weight: 900; font-size: 0.85rem; margin-bottom: 0.2rem; }
+    .win-bar-track { height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .win-bar-fill { height: 100%; border-radius: 999px; }
+
+    .troop-breakdown { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; white-space: nowrap; }
+
+    .delta-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 0.18rem 0.48rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .delta-pos { background: var(--emerald-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .delta-base { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+
+    /* Columns */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .col-num {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      background: var(--gold-dim);
+      border: 1px solid rgba(240, 180, 41, 0.35);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .col-card h3 { font-size: 1.02rem; font-weight: 900; line-height: 1.4; }
+
+    .vs-box {
+      border-radius: 10px;
+      padding: 0.72rem 0.82rem;
+      font-size: 0.81rem;
+      line-height: 1.55;
+    }
+
+    .vs-box.myth {
+      background: rgba(148, 163, 184, 0.1);
+      border-inline-start: 3px solid #94a3b8;
+    }
+
+    .vs-box.fact {
+      background: rgba(240, 180, 41, 0.1);
+      border-inline-start: 3px solid var(--gold);
+    }
+
+    .vs-box-tag {
+      font-size: 0.71rem;
+      font-weight: 900;
+      display: block;
+      margin-bottom: 0.22rem;
+    }
+
+    .vs-box.myth .vs-box-tag { color: #cbd5e1; }
+    .vs-box.fact .vs-box-tag { color: var(--gold-soft); }
+
+    .col-takeaway {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-top: auto;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    /* Roadmap */
+    .roadmap-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .roadmap-steps { display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.12rem;
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 0.95rem;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-card.highlight {
+      border-color: rgba(240, 180, 41, 0.5);
+      background: linear-gradient(135deg, rgba(240, 180, 41, 0.09), var(--bg-card));
+    }
+
+    .step-card img {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .step-badge {
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: #111827;
+      background: var(--gold);
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-title { font-size: 0.96rem; font-weight: 900; margin-bottom: 0.22rem; }
+    .step-desc { font-size: 0.81rem; color: #cbd5e1; line-height: 1.55; }
+
+    /* Goripon Author Banner */
+    .goripon-feature-banner {
+      border: 2px solid rgba(240, 180, 41, 0.55);
+      background: #0d1b2a;
+      color: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .goripon-banner-img {
+      width: 100%;
+      max-height: 185px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .goripon-banner-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    .goripon-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .goripon-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .goripon-banner-text h2 {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      margin-bottom: 0.15rem;
+    }
+
+    .goripon-banner-text p {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.4rem;
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(13, 27, 42, 0.85);
+      border: 1px solid rgba(240, 180, 41, 0.35);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem 0.42rem 0.48rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .footer-brand-name { font-size: 0.82rem; font-weight: 900; color: #f8fafc; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .cond-grid, .charts-grid, .roadmap-layout { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .columns-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .top-nav-inner { padding: 0.55rem 0.85rem; gap: 0.5rem; }
+      .nav-links { display: none; }
+      .brand-sub { display: none; }
+      .container { padding: 1.1rem 0.85rem 3rem; }
+      .hero { padding: 1.3rem 1rem; }
+      .vs-row { flex-direction: column; align-items: stretch; }
+      .vs-gen-label { width: fit-content; }
+      .goripon-banner-body { padding: 0.85rem 1rem; flex-direction: column; align-items: flex-start; }
+      .goripon-banner-left { width: 100%; min-width: 0; }
+      .tab-bar { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .tab-btn { font-size: 0.76rem; padding: 0.5rem 0.4rem; text-align: center; }
+      .kpi-grid, .gen-diff-boxes, .joiner-strip { grid-template-columns: 1fr; }
+      .cond-list li { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+      .cond-val { text-align: start; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/goripon_avatar.jpg" alt="Goripon" class="brand-avatar" />
+        <span class="brand-text-wrap">
+          <span class="brand-title" data-t="nav.brand_title">ゴリポン攻略ラボ</span>
+          <span class="brand-sub" data-t="nav.brand_sub">数字で考えるキングショット攻略</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#kpi" data-t="nav.kpi">3秒結論</a>
+          <a href="#conditions" data-t="nav.conditions">検証前提</a>
+          <a href="#sim-results" data-t="nav.results">24パターン検証</a>
+          <a href="#columns" data-t="nav.columns">定説 vs 実測</a>
+          <a href="#roadmap" data-t="nav.roadmap">乗り換え順</a>
+        </div>
+        <select id="langSelect" class="lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="zh">🇨🇳 简体中文</option>
+          <option value="ko">🇰🇷 한국어</option>
+        </select>
+        <a class="yt-outline-btn" href="https://www.youtube.com/channel/UCF1Mn0a3qo0kdVGMYWomU3A" target="_blank" rel="noopener noreferrer" data-t="nav.yt">YouTube ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-meta-bar">
+            <span class="web-only-badge" data-t="hero.web_only">📝 Web限定・独自検証記事</span>
+            <span class="author-chip"><img src="./assets/goripon_avatar.jpg" alt="Goripon" /><span data-t="hero.author">執筆・検証：ゴリポン</span></span>
+          </div>
+          <div class="hero-eyebrow" data-t="hero.eyebrow">⚔️ 全24パターン総当たり検証（各100戦平均）</div>
+          <h1 data-th="hero.h1_html">第6世代 vs 第7世代<br /><span class="accent">編成でこれだけ勝率が変わる</span></h1>
+          <p class="hero-lead" data-t="hero.lead"></p>
+          <div class="hero-tags">
+            <span class="hero-tag" data-t="hero.tag1"></span>
+            <span class="hero-tag" data-t="hero.tag2"></span>
+            <span class="hero-tag" data-t="hero.tag3"></span>
+          </div>
+        </div>
+
+        <div class="vs-stage">
+          <div class="vs-row">
+            <span class="vs-gen-label vs-gen-6" data-t="hero.gen6">第6世代</span>
+            <div class="hero-portraits-row">
+              <div class="portrait-chip">
+                <img src="./assets/triton.png" alt="Triton" />
+                <span class="portrait-name" data-t="heroes.Triton"></span>
+                <span class="portrait-role" data-t="roles.inf"></span>
+              </div>
+              <div class="portrait-chip">
+                <img src="./assets/sophia.png" alt="Sophia" />
+                <span class="portrait-name" data-t="heroes.Sophia"></span>
+                <span class="portrait-role" data-t="roles.cav"></span>
+              </div>
+              <div class="portrait-chip">
+                <img src="./assets/yang.png" alt="Yang" />
+                <span class="portrait-name" data-t="heroes.Yang"></span>
+                <span class="portrait-role" data-t="roles.arc"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vs-divider" data-t="hero.vs_divider"></div>
+
+          <div class="vs-row">
+            <span class="vs-gen-label vs-gen-7" data-t="hero.gen7">第7世代</span>
+            <div class="hero-portraits-row">
+              <div class="portrait-chip gen7">
+                <img src="./assets/charles.png" alt="Charles" />
+                <span class="portrait-name" data-t="heroes.Charles"></span>
+                <span class="portrait-role" data-t="roles.inf"></span>
+              </div>
+              <div class="portrait-chip gen7">
+                <img src="./assets/ava.png" alt="Ava" />
+                <span class="portrait-name" data-t="heroes.Ava"></span>
+                <span class="portrait-role" data-t="roles.cav"></span>
+              </div>
+              <div class="portrait-chip gen7">
+                <img src="./assets/wee-woo.png" alt="Weewoo" />
+                <span class="portrait-name" data-t="heroes.Weewoo"></span>
+                <span class="portrait-role" data-t="roles.arc"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mandatory Disclaimer Box -->
+    <div class="notice-box" role="note">
+      <div class="notice-title" data-t="notice.title"></div>
+      <p style="margin-bottom:0.45rem;" data-th="notice.p1_html"></p>
+      <p data-th="notice.p2_html"></p>
+    </div>
+
+    <!-- Section 1: KPI Cards -->
+    <section id="kpi" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-t="kpi.kicker">Summary</div>
+          <h2 class="section-title" data-t="kpi.title"></h2>
+        </div>
+        <span class="section-sub" data-t="kpi.sub"></span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card atk">
+          <div class="kpi-label" data-t="kpi.c1_lbl"></div>
+          <div class="kpi-value mono">0% <span class="arrow">→</span> 65%</div>
+          <p class="kpi-desc" data-t="kpi.c1_desc"></p>
+        </div>
+        <div class="kpi-card def">
+          <div class="kpi-label" data-t="kpi.c2_lbl"></div>
+          <div class="kpi-value mono">3-6% <span class="arrow">→</span> 82%</div>
+          <p class="kpi-desc" data-t="kpi.c2_desc"></p>
+        </div>
+        <div class="kpi-card solo">
+          <div class="kpi-label" data-t="kpi.c3_lbl"></div>
+          <div class="kpi-value mono">15% <span class="arrow">→</span> 100%</div>
+          <p class="kpi-desc" data-t="kpi.c3_desc"></p>
+        </div>
+        <div class="kpi-card ratio">
+          <div class="kpi-label" data-t="kpi.c4_lbl"></div>
+          <div class="kpi-value mono">48 / 4 / 48</div>
+          <p class="kpi-desc" data-th="kpi.c4_desc_html"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Conditions -->
+    <section id="conditions" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-t="cond.kicker">Methodology</div>
+          <h2 class="section-title" data-t="cond.title"></h2>
+        </div>
+        <span class="section-sub" data-t="cond.sub"></span>
+      </div>
+
+      <div class="cond-grid">
+        <div class="card">
+          <h3 data-t="cond.left_title"></h3>
+          <ul class="cond-list">
+            <li><span class="cond-key" data-t="cond.k1"></span><span class="cond-val" data-th="cond.v1_html"></span></li>
+            <li><span class="cond-key" data-t="cond.k2"></span><span class="cond-val mono" data-t="cond.v2"></span></li>
+            <li><span class="cond-key" data-t="cond.k3"></span><span class="cond-val" data-t="cond.v3"></span></li>
+            <li><span class="cond-key" data-t="cond.k4"></span><span class="cond-val" data-t="cond.v4"></span></li>
+            <li><span class="cond-key" data-t="cond.k5"></span><span class="cond-val" data-t="cond.v5"></span></li>
+          </ul>
+          <div class="cond-note-box" data-th="cond.note_html"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-t="cond.right_title"></h3>
+          <div class="gen-diff-boxes">
+            <div class="diff-box"><span class="num mono">+110.5%</span><span class="lbl" data-th="cond.d1_html"></span></div>
+            <div class="diff-box"><span class="num mono">+27.0%</span><span class="lbl" data-th="cond.d2_html"></span></div>
+            <div class="diff-box"><span class="num mono">+15.0%</span><span class="lbl" data-th="cond.d3_html"></span></div>
+          </div>
+          <p style="font-size:0.8rem; color:#cbd5e1; margin-bottom:0.6rem;" data-t="cond.gen_desc"></p>
+
+          <div class="joiner-strip">
+            <div class="joiner-group">
+              <div class="joiner-group-title" data-t="cond.j_atk"></div>
+              <div class="joiner-icons">
+                <span class="mini-hero"><img src="./assets/chenko.png" alt="Chenko" /><span data-t="heroes.Chenko"></span></span>
+                <span class="mini-hero"><img src="./assets/amane.png" alt="Amane" /><span data-t="heroes.Amane"></span></span>
+                <span class="mini-hero"><img src="./assets/wee-woo.png" alt="Weewoo" /><span data-t="heroes.Weewoo"></span></span>
+                <span class="mini-hero"><img src="./assets/ava.png" alt="Ava" /><span data-t="heroes.Ava"></span></span>
+              </div>
+            </div>
+            <div class="joiner-group">
+              <div class="joiner-group-title" data-t="cond.j_def"></div>
+              <div class="joiner-icons">
+                <span class="mini-hero"><img src="./assets/eric.png" alt="Eric" /><span data-t="heroes.Eric"></span></span>
+                <span class="mini-hero"><img src="./assets/triton.png" alt="Triton" /><span data-t="heroes.Triton"></span></span>
+                <span class="mini-hero"><img src="./assets/wee-woo.png" alt="Weewoo" /><span data-t="heroes.Weewoo"></span></span>
+                <span class="mini-hero"><img src="./assets/howard.png" alt="Howard" /><span data-t="heroes.Howard"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Dashboard -->
+    <section id="sim-results" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-t="dash.kicker">Interactive Data</div>
+          <h2 class="section-title" data-t="dash.title"></h2>
+        </div>
+        <span class="section-sub" data-t="dash.sub"></span>
+      </div>
+
+      <div class="dashboard-controls">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" id="tab-attack" role="tab" aria-selected="true" onclick="switchMode('attack')" data-t="dash.tab_atk"></button>
+          <button class="tab-btn" id="tab-defense" role="tab" aria-selected="false" onclick="switchMode('defense')" data-t="dash.tab_def"></button>
+        </div>
+        <div class="filter-pills" id="ratioFilters"></div>
+      </div>
+
+      <div class="enemy-banner" id="enemyBanner"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4 id="winChartTitle"></h4>
+          <div class="chart-note" data-t="dash.win_note"></div>
+          <div class="chart-wrap"><canvas id="winRateChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4 data-t="dash.surv_title"></h4>
+          <div class="chart-note" data-t="dash.surv_note"></div>
+          <div class="chart-wrap"><canvas id="survivorChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-t="dash.th_rank"></th>
+                <th data-t="dash.th_id"></th>
+                <th data-t="dash.th_combo"></th>
+                <th data-t="dash.th_ratio"></th>
+                <th id="thWinRate"></th>
+                <th data-t="dash.th_surv"></th>
+                <th data-t="dash.th_esurv"></th>
+                <th data-t="dash.th_delta"></th>
+              </tr>
+            </thead>
+            <tbody id="rankingBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Columns -->
+    <section id="columns" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-t="cols.kicker">Deep Dive</div>
+          <h2 class="section-title" data-t="cols.title"></h2>
+        </div>
+        <span class="section-sub" data-t="cols.sub"></span>
+      </div>
+
+      <div class="columns-grid">
+        <article class="col-card">
+          <span class="col-num mono">COLUMN 01</span>
+          <h3 data-t="cols.c1_title"></h3>
+          <div class="vs-box myth"><span class="vs-box-tag" data-t="cols.myth_lbl"></span><span data-t="cols.c1_myth"></span></div>
+          <div class="vs-box fact"><span class="vs-box-tag" data-t="cols.fact1_lbl"></span><span data-th="cols.c1_fact_html"></span></div>
+          <p class="col-takeaway" data-th="cols.c1_take_html"></p>
+        </article>
+
+        <article class="col-card">
+          <span class="col-num mono">COLUMN 02</span>
+          <h3 data-t="cols.c2_title"></h3>
+          <div class="vs-box myth"><span class="vs-box-tag" data-t="cols.myth_lbl"></span><span data-t="cols.c2_myth"></span></div>
+          <div class="vs-box fact"><span class="vs-box-tag" data-t="cols.fact_lbl"></span><span data-th="cols.c2_fact_html"></span></div>
+          <p class="col-takeaway" data-th="cols.c2_take_html"></p>
+        </article>
+
+        <article class="col-card">
+          <span class="col-num mono">COLUMN 03</span>
+          <h3 data-t="cols.c3_title"></h3>
+          <div class="vs-box myth"><span class="vs-box-tag" data-t="cols.myth3_lbl"></span><span data-t="cols.c3_myth"></span></div>
+          <div class="vs-box fact"><span class="vs-box-tag" data-t="cols.fact_lbl"></span><span data-th="cols.c3_fact_html"></span></div>
+          <p class="col-takeaway" data-th="cols.c3_take_html"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Roadmap -->
+    <section id="roadmap" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-t="road.kicker">Action Plan</div>
+          <h2 class="section-title" data-t="road.title"></h2>
+        </div>
+        <span class="section-sub" data-t="road.sub"></span>
+      </div>
+
+      <div class="roadmap-layout">
+        <div class="roadmap-steps">
+          <div class="step-card highlight">
+            <img src="./assets/wee-woo.png" alt="Weewoo" />
+            <div>
+              <span class="step-badge" data-t="road.s1_badge"></span>
+              <div class="step-title" data-t="road.s1_title"></div>
+              <p class="step-desc" data-th="road.s1_desc_html"></p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="./assets/ava.png" alt="Ava" />
+            <div>
+              <span class="step-badge" data-t="road.s2_badge"></span>
+              <div class="step-title" data-t="road.s2_title"></div>
+              <p class="step-desc" data-th="road.s2_desc_html"></p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="./assets/charles.png" alt="Charles" />
+            <div>
+              <span class="step-badge" data-t="road.s3_badge"></span>
+              <div class="step-title" data-t="road.s3_title"></div>
+              <p class="step-desc" data-th="road.s3_desc_html"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h4 data-t="road.chart_title"></h4>
+          <div class="chart-note" data-t="road.chart_note"></div>
+          <div class="chart-wrap" style="height: 340px;"><canvas id="roadmapChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author & Official Channel Profile -->
+    <section id="author" class="section" style="margin-bottom: 2.2rem;">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-t="author.kicker">Author &amp; Channel</div>
+          <h2 class="section-title" data-t="author.title"></h2>
+        </div>
+        <span class="section-sub" data-t="author.sub"></span>
+      </div>
+
+      <div class="goripon-feature-banner">
+        <img src="./assets/goripon_banner.jpg" alt="Goripon Official Banner" class="goripon-banner-img" />
+        <div class="goripon-banner-body">
+          <div class="goripon-banner-left">
+            <img src="./assets/goripon_avatar.jpg" alt="Goripon" class="goripon-avatar" />
+            <div class="goripon-banner-text">
+              <h2 data-t="author.h2"></h2>
+              <p data-t="author.p"></p>
+            </div>
+          </div>
+          <a class="yt-pill-btn" href="https://www.youtube.com/channel/UCF1Mn0a3qo0kdVGMYWomU3A" target="_blank" rel="noopener noreferrer" data-t="author.cta"></a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">
+        <img src="./assets/goripon_avatar.jpg" alt="Goripon" />
+        <span class="footer-brand-name" data-t="footer.brand"></span>
+        <a class="yt-outline-btn" href="https://www.youtube.com/channel/UCF1Mn0a3qo0kdVGMYWomU3A" target="_blank" rel="noopener noreferrer" data-t="footer.yt"></a>
+      </div>
+      <p data-t="footer.p1"></p>
+      <p data-t="footer.p2"></p>
+    </footer>
+  </main>
+
+  <script>
+    const I18N_BUNDLES = {
+  "ja": {
+    "meta": {
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "第6世代 vs 第7世代 編成でこれだけ勝率が変わる｜ゴリポン 数字で考えるキングショット攻略"
+    },
+    "nav": {
+      "brand_title": "ゴリポン攻略ラボ",
+      "brand_sub": "数字で考えるキングショット攻略",
+      "kpi": "3秒結論",
+      "conditions": "検証前提",
+      "results": "24パターン検証",
+      "columns": "定説 vs 実測",
+      "roadmap": "乗り換え順",
+      "yt": "YouTube ↗"
+    },
+    "hero": {
+      "web_only": "📝 Web限定・独自検証記事",
+      "author": "執筆・検証：ゴリポン",
+      "eyebrow": "⚔️ 全24パターン総当たり検証（各100戦平均）",
+      "h1_html": "第6世代 vs 第7世代<br /><span class=\"accent\">編成でこれだけ勝率が変わる</span>",
+      "lead": "両軍完全同格の仮想モデル（高育成帯・全兵種T11・20万 vs 20万）で、第6世代（トリトン／ソフィア／ヤン）から第7世代（チャールズ／アイヴァ／レン＆ロン）への段階的入れ替えと兵種比率の違いを総当たり検証しました。",
+      "tag1": "攻撃12パターン＋防御12パターン",
+      "tag2": "各100戦自動試行の平均値",
+      "tag3": "Gen 6→7 世代基礎ステ差・専用装備反映",
+      "gen6": "第6世代",
+      "gen7": "第7世代",
+      "vs_divider": "VS 世代交代インパクト"
+    },
+    "roles": {
+      "inf": "歩兵",
+      "cav": "騎兵",
+      "arc": "弓兵"
+    },
+    "heroes": {
+      "Triton": "トリトン",
+      "Sophia": "ソフィア",
+      "Yang": "ヤン",
+      "Charles": "チャールズ",
+      "Ava": "アイヴァ",
+      "Weewoo": "レン＆ロン",
+      "Chenko": "チェンコ",
+      "Amane": "アマネ",
+      "Eric": "エリック",
+      "Howard": "ハワード"
+    },
+    "notice": {
+      "title": "📌 検証回数・ステータス前提・結果の見方に関するご注意（必読）",
+      "p1_html": "本検証は<strong>全24パターン（攻撃12＋防御12）の総当たり比較</strong>です。各パターンの勝率・平均残兵数はシミュレーターの<strong>100戦自動試行による平均値（延べ2,400戦分）</strong>であり、独立した検証自体は24通りです。",
+      "p2_html": "また、すべての戦闘は<strong>英雄・専用装備を除く基礎ステータスバフ（歩・騎・弓の攻撃・防御・殺傷・HP）を攻撃側・防御側でまったく同一に揃えた同格条件</strong>で実施しています。実戦では装備・研究・チャーム等による<strong>ステータスの偏りや兵種間バランス</strong>、確率スキルの試行ブレ（±数％程度）、およびアップデートにより本記事の数値と若干異なる結果になる可能性がありますのでご留意のうえ、編成方針の参考目安としてご覧ください。"
+    },
+    "kpi": {
+      "kicker": "Summary",
+      "title": "3秒でわかる検証結論",
+      "sub": "同格仮想モデル（T11・20万 vs 20万）での最大変化幅",
+      "c1_lbl": "⚔️ 攻撃勝率（対Gen 7駐屯）",
+      "c1_desc": "第6世代フルは全比率0%。第7世代フル（チャールズ／アイヴァ／レン＆ロン）＋48/4/48で65%へ到達。",
+      "c2_lbl": "🛡️ 防御勝率（弓なし駐屯）",
+      "c2_desc": "60/40/0・70/30/0では「チャールズ／ソフィア／レン＆ロン」が77〜82%で不動の1位。",
+      "c3_lbl": "🏰 防御勝率（同数50/20/30）",
+      "c3_desc": "20万同数1戦では第7世代フルが勝率100%（平均残兵110,332・敵全滅）、ソフィア型も99%。",
+      "c4_lbl": "🎯 攻撃最適比率（対60/40/0）",
+      "c4_desc_html": "標準50/20/30比で全編成一貫して<strong>+17〜22%</strong>の勝率上昇。騎兵を極小化し弓火力を最大化。"
+    },
+    "cond": {
+      "kicker": "Methodology",
+      "title": "検証前提と第6→第7世代のスペック差",
+      "sub": "両軍完全同格の仮想モデルによる統制実験",
+      "left_title": "📐 統一仮想モデルの共通条件",
+      "k1": "ステータスバフ条件",
+      "v1_html": "攻撃側・防御側で<strong>まったく同一</strong>（英雄・専用装備を除く素バフを100%統一）",
+      "k2": "兵種・総兵数",
+      "v2": "全兵種 T11 / 200,000 vs 200,000",
+      "k3": "検証パターン数",
+      "v3": "攻撃12＋防御12＝全24パターン（各100戦平均）",
+      "k4": "スキル / 専用装備",
+      "v4": "遠征スキルLv.5 / 属性一致の専用装備Lv.5（+15%）",
+      "k5": "試行ブレの目安",
+      "v5": "同一条件クロスチェックで±数％幅（84% vs 77%）",
+      "note_html": "<strong style=\"color:var(--gold-soft);\">💡 同格条件での比較と実戦時のご留意点：</strong><br />本検証は「研究・領主装備・チャーム・ペット等の基礎バフ差」を完全に排除し、<strong>純粋に英雄の世代差・スキル構成・兵種比率の違いだけ</strong>を比較するため、攻撃側・防御側ともまったく同じステータスバフで戦闘を行っています。実際の対戦では、<strong>特定兵種への育成偏り（歩兵特化・弓兵特化など）や攻撃／防御／殺傷／HPのバランス差</strong>によって本検証の数値と若干異なる結果になる場合がありますのでご留意ください。",
+      "right_title": "📈 第6世代 → 第7世代の公開スペック上昇（1体あたり）",
+      "d1_html": "該当兵種<br />攻撃・防御",
+      "d2_html": "専用装備基礎<br />殺傷力・HP",
+      "d3_html": "有効専用スキル<br />（Lv.5 乗算）",
+      "gen_desc": "第6世代（攻防+540.0%／専用基礎+133.5%）に対し、第7世代（攻防+650.5%／専用基礎+160.5%）は1体入れ替えるだけで該当兵種の基礎力が大きく底上げされます。",
+      "j_atk": "⚔️ 攻撃側Joiner（固定・Lv.5）",
+      "j_def": "🛡️ 防御側Joiner（固定・Lv.5）"
+    },
+    "dash": {
+      "kicker": "Interactive Data",
+      "title": "全24パターン総当たり検証ダッシュボード",
+      "sub": "タブと兵種比率フィルタで勝率・平均残兵数を比較できます",
+      "tab_atk": "⚔️ 攻撃テスト（12パターン）",
+      "tab_def": "🛡️ 防御テスト（12パターン）",
+      "filter_lbl": "兵種比率：",
+      "filter_all": "すべて表示",
+      "enemy_badge": "対戦相手（完全固定）",
+      "enemy_atk": "仮想の敵（防御側・固定）：チャールズ / ソフィア / レン＆ロン（防衛専用装備Lv.5）＋ 比率 60/40/0（歩12万 / 騎8万 / 弓0）",
+      "enemy_def": "仮想の敵（攻撃側・固定）：トリトン / アイヴァ / ヤン（集結専用装備Lv.5）＋ 比率 50/20/30（歩10万 / 騎4万 / 弓6万）",
+      "win_title_atk": "攻撃テスト：編成 × 兵種比率 勝率比較（%）",
+      "win_title_def": "防御テスト：編成 × 兵種比率 勝率比較（%）",
+      "win_note": "各パターン100戦試行の平均勝率",
+      "surv_title": "平均残兵数の兵種別内訳（上位順）",
+      "surv_note": "総兵数200,000のうち戦闘終了時に残存した歩兵・騎兵・弓兵",
+      "th_rank": "順位",
+      "th_id": "ID",
+      "th_combo": "主将3体編成",
+      "th_ratio": "兵種比率",
+      "th_win_atk": "攻撃勝率",
+      "th_win_def": "防御勝率",
+      "th_surv": "味方平均残兵（歩 / 騎 / 弓）",
+      "th_esurv": "敵平均残兵",
+      "th_delta": "第6世代基準比",
+      "tag_gen7full": "Gen 7フル",
+      "tag_gen7x2": "Gen 7×2",
+      "tag_gen7x1": "Gen 7×1",
+      "tag_gen6": "Gen 6現行",
+      "tag_garrison": "駐屯特化",
+      "base_lbl": "基準",
+      "ratio_prefix": "比率 ",
+      "win_rate_lbl": "勝率",
+      "inf_surv": "歩兵残存",
+      "cav_surv": "騎兵残存",
+      "arc_surv": "弓兵残存",
+      "troop_unit": "人",
+      "inf_s": "歩",
+      "cav_s": "騎",
+      "arc_s": "弓"
+    },
+    "cols": {
+      "kicker": "Deep Dive",
+      "title": "メタ定説 vs 実測データ 3大コラム",
+      "sub": "なぜ「定説」と「実測」に差が生まれたのか？",
+      "myth_lbl": "📣 よくある定説",
+      "myth3_lbl": "📣 従来の定番比率",
+      "fact_lbl": "📊 実測データ",
+      "fact1_lbl": "📊 実測データ（48/4/48）",
+      "c1_title": "攻撃最強は誰か？「専用装備一致」vs「世代基礎ステ差」",
+      "c1_myth": "集結攻撃は「トリトン＋アイヴァ＋ヤン」が王道。集結限定スキル（+15%）の一致が最優先で、防衛向きのチャールズやレン＆ロンは攻撃主将に不向き。",
+      "c1_fact_html": "<strong>チャールズ＋アイヴァ＋レン＆ロン（65%）</strong>が圧倒的1位。トリトン前衛同士でも<strong>レン＆ロン（42%）＞ヤン（33%）</strong>と逆転。",
+      "c1_take_html": "<strong>背景と使い分け：</strong>第7世代の1体あたり攻防+110.5%・専用基礎+27%の上昇と高倍率スキルの合算が、ヤンの集結+15%を上回ります。特にチャールズは攻撃歩兵の残存数がトリトン比で約5倍に跳ね上がります。なお定説でチャールズが控えめに語られやすいのは、入手・育成コストや次世代温存のコスパ判断による面が大きいと考えられます。",
+      "c2_title": "防御の最適解は「多段駐屯」と「同数1戦」で二極化",
+      "c2_myth": "王城・要塞駐屯は「60/40/0」または「70/30/0」の弓なし編成＋「チャールズ／ソフィア／レン＆ロン」が鉄板。",
+      "c2_fact_html": "弓なし駐屯では定説通り<strong>チャールズ／ソフィア／レン＆ロン（77〜82%）</strong>が1位。一方20万同数1戦（50/20/30）では<strong>チャールズ／アイヴァ／レン＆ロンが100%</strong>（ソフィア型も99%）。",
+      "c2_take_html": "<strong>背景と使い分け：</strong>連続ラリーを受ける王城駐屯では歩兵枯渇を防ぐため定説通り<strong>60/40/0・70/30/0＋ソフィア</strong>が王道です。一方、20万同数の1対1迎撃や単発防衛では弓火力を活かせる<strong>50/20/30</strong>が圧倒的な制圧力を発揮します。",
+      "c3_title": "対60/40/0駐屯で「48/4/48」が全編成+17〜22%伸びる理由",
+      "c3_myth": "攻撃時はバランス型の「50/20/30」や弓やや厚めの「50/15/35」が広く使われてきた。",
+      "c3_fact_html": "<strong>48/4/48</strong>にすると、第7世代フルは44%→<strong>65%</strong>、トリトン＋アイヴァ＋レン＆ロンは20%→<strong>42%</strong>、ヤン型も16%→<strong>33%</strong>へ全編成で大幅上昇。",
+      "c3_take_html": "<strong>背景と使い分け：</strong>敵の60/40/0駐屯には弓兵がいないため、騎兵を最小限の4%に抑えて弓兵へ48%を振り切ることで、歩兵ラインが耐えている間に敵の前衛を焼き切る火力が最大化されます。"
+    },
+    "road": {
+      "kicker": "Action Plan",
+      "title": "第6世代完凸からの段階的乗り換えロードマップ",
+      "sub": "1体ずつ入れ替えたときの勝率ジャンプを可視化",
+      "s1_badge": "最優先 STEP 1（ルーレット枠）",
+      "s1_title": "① レン＆ロン（弓兵）を最優先で導入",
+      "s1_desc_html": "弓1体の入れ替えだけで防御勝率が<strong>6% → 52%（60/40/0）／15% → 80%（50/20/30）</strong>へ激変。コスト効率も最も高く、アイヴァと組めば攻撃48/4/48でもヤンを上回ります（42%）。",
+      "s2_badge": "最優先 STEP 2（攻撃の起爆剤）",
+      "s2_title": "② アイヴァ（騎兵）で攻撃力を一気に解放",
+      "s2_desc_html": "騎兵をアイヴァへ切り替えることで、対第7世代駐屯の攻撃勝率が<strong>0% → 33〜42%</strong>へ急上昇。同数防衛（50/20/30）でも勝率100%の核になります。",
+      "s3_badge": "最終完成 STEP 3（攻防の仕上げ）",
+      "s3_title": "③ チャールズ（歩兵）で攻防とも別次元へ",
+      "s3_desc_html": "歩兵をチャールズへ更新すると、攻撃48/4/48が<strong>65%</strong>、弓なし駐屯が<strong>77〜82%</strong>、同数防衛が<strong>99〜100%</strong>へ到達。予算と育成計画に応じて仕上げます。",
+      "chart_title": "段階的入れ替えによる勝率ジャンプ推移（%）",
+      "chart_note": "現行Gen 6 → レン＆ロン追加 → アイヴァ追加（攻撃解放） → チャールズ完成（全点実測データ準拠）",
+      "x0": [
+        "Step 0",
+        "Gen 6現行"
+      ],
+      "x1": [
+        "Step 1",
+        "+レン＆ロン"
+      ],
+      "x2": [
+        "Step 2",
+        "+アイヴァ"
+      ],
+      "x3": [
+        "Step 3",
+        "+チャールズ"
+      ],
+      "l1": "攻撃ベスト勝率 (48/4/48)",
+      "l2": "弓なし駐屯最大勝率 (60/40/0 or 70/30/0)",
+      "l3": "20万同数防衛勝率 (50/20/30)"
+    },
+    "author": {
+      "kicker": "Author & Channel",
+      "title": "この記事を書いた人・公式チャンネル案内",
+      "sub": "※本記事はWeb限定の独自検証レポートです（動画未公開）",
+      "h2": "ゴリポン｜数字で考えるキングショット攻略（@ゴリポン-x1t）",
+      "p": "本記事はWeb限定で公開している独自シミュレーション検証レポートです。YouTubeチャンネルでは、戦闘メカニズムの検証や熊罠・各種イベントの数理攻略を動画で解説しています。",
+      "cta": "YouTubeチャンネルを見る ↗"
+    },
+    "footer": {
+      "brand": "執筆・検証：ゴリポン（数字で考えるキングショット攻略）",
+      "yt": "YouTubeチャンネル ↗",
+      "p1": "キングショット 第6・第7世代英雄 PvP全24パターン総当たり検証ガイド（各100戦平均・Webオリジナル記事）",
+      "p2": "※本記事のデータは、攻撃側・防御側ともにまったく同一の基礎ステータスバフ（T11・20万 vs 20万）で実施したシミュレーター試行平均値です。実戦ではステータスの偏り・兵種間バランス・確率スキルのブレ・アップデートにより本数値と若干異なる結果になる場合がありますのでご留意ください。"
+    }
+  },
+  "en": {
+    "meta": {
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Gen 6 vs Gen 7 PvP Win Rate Breakdown | Goripon Kingshot Strategy Lab"
+    },
+    "nav": {
+      "brand_title": "Goripon Lab",
+      "brand_sub": "Data-Driven Kingshot Guides",
+      "kpi": "3-Sec Summary",
+      "conditions": "Methodology",
+      "results": "24-Pattern Data",
+      "columns": "Myth vs Data",
+      "roadmap": "Upgrade Path",
+      "yt": "YouTube ↗"
+    },
+    "hero": {
+      "web_only": "📝 Web-Exclusive Research Article",
+      "author": "Analysis by Goripon",
+      "eyebrow": "⚔️ 24-Pattern Round-Robin Simulation (100-Battle Avg Each)",
+      "h1_html": "Gen 6 vs Gen 7 Heroes<br /><span class=\"accent\">How Much Does Your Win Rate Change?</span>",
+      "lead": "Using an identical-stat virtual model (high-tier T11, 200k vs 200k), we tested every step of transitioning from Gen 6 (Triton / Sophia / Yang) to Gen 7 (Charles / Ava / Weewoo) across key troop ratios.",
+      "tag1": "12 Attack + 12 Defense Patterns",
+      "tag2": "100 Auto-Simulated Battles Each",
+      "tag3": "Includes Gen 6→7 Base Stat & Widget Gaps",
+      "gen6": "Gen 6",
+      "gen7": "Gen 7",
+      "vs_divider": "VS GENERATIONAL SHIFT"
+    },
+    "roles": {
+      "inf": "Infantry",
+      "cav": "Cavalry",
+      "arc": "Archer"
+    },
+    "heroes": {
+      "Triton": "Triton",
+      "Sophia": "Sophia",
+      "Yang": "Yang",
+      "Charles": "Charles",
+      "Ava": "Ava",
+      "Weewoo": "Weewoo",
+      "Chenko": "Chenko",
+      "Amane": "Amane",
+      "Eric": "Eric",
+      "Howard": "Howard"
+    },
+    "notice": {
+      "title": "📌 Important Note on Sample Count, Stat Parity & Variance (Must Read)",
+      "p1_html": "This study compares <strong>24 distinct patterns (12 Attack + 12 Defense)</strong>. Each pattern's win rate and average survivors are averaged across <strong>100 automated simulator runs (2,400 total battles)</strong>, representing 24 independent matchups.",
+      "p2_html": "All battles were run under <strong>strictly identical base stat buffs for both Attacker and Defender</strong> (all Infantry/Cavalry/Archer Attack, Defense, Lethality, and HP buffs excluding heroes & exclusive gear). In live PvP, <strong>stat skew across troop types or stat balance</strong> (from gear, charms, research, pets), RNG skill variance (±a few %), and game updates can shift results—please use these figures as a strategic benchmark."
+    },
+    "kpi": {
+      "kicker": "Summary",
+      "title": "Key Takeaways in 3 Seconds",
+      "sub": "Maximum swing under identical base stats (T11, 200k vs 200k)",
+      "c1_lbl": "⚔️ Attack Win Rate (vs Gen 7 Garrison)",
+      "c1_desc": "Full Gen 6 scores 0% across all ratios. Full Gen 7 (Charles/Ava/Weewoo) at 48/4/48 surges to 65%.",
+      "c2_lbl": "🛡️ Defense Win Rate (No-Archer Garrison)",
+      "c2_desc": "At 60/40/0 & 70/30/0, Charles / Sophia / Weewoo dominates at 77–82%.",
+      "c3_lbl": "🏰 Defense Win Rate (Equal 50/20/30)",
+      "c3_desc": "In a 200k 1v1 defense, Full Gen 7 hits 100% win rate (110,332 survivors, enemy wiped); Sophia variant hits 99%.",
+      "c4_lbl": "🎯 Best Attack Ratio (vs 60/40/0)",
+      "c4_desc_html": "Beats standard 50/20/30 by <strong>+17–22%</strong> across every lineup by minimizing Cavalry and maximizing Archer DPS."
+    },
+    "cond": {
+      "kicker": "Methodology",
+      "title": "Simulation Setup & Gen 6→7 Spec Gap",
+      "sub": "Controlled experiment with identical base buffs on both sides",
+      "left_title": "📐 Identical Virtual Model Parameters",
+      "k1": "Base Stat Buffs",
+      "v1_html": "<strong>100% identical</strong> on Attack & Defense (excluding heroes & exclusive gear)",
+      "k2": "Troop Tier & Count",
+      "v2": "All T11 / 200,000 vs 200,000",
+      "k3": "Test Scope",
+      "v3": "12 Attack + 12 Defense = 24 Patterns (100 runs avg each)",
+      "k4": "Skills / Exclusive Gear",
+      "v4": "Expedition Skills Lv.5 / Matching Exclusive Widget Lv.5 (+15%)",
+      "k5": "RNG Variance Check",
+      "v5": "Identical matchup cross-check: ±few % (84% vs 77%)",
+      "note_html": "<strong style=\"color:var(--gold-soft);\">💡 Why Equal Buffs & Live PvP Caveat:</strong><br />To isolate <strong>pure hero generation, skill synergy, and troop ratio impact</strong>, both sides share identical base buffs (research, chief gear, charms, pets). In real battles, <strong>troop-specific stat skew (e.g., Infantry-heavy or Archer-heavy builds) or Attack/Defense/Lethality/HP balance differences</strong> may produce slightly different outcomes.",
+      "right_title": "📈 Published Gen 6 → Gen 7 Stat Increase (Per Hero)",
+      "d1_html": "Matched Troop<br />ATK & DEF",
+      "d2_html": "Exclusive Base<br />Lethality & HP",
+      "d3_html": "Active Widget<br />(Lv.5 Multiplier)",
+      "gen_desc": "Compared to Gen 6 (+540.0% ATK/DEF, +133.5% exclusive base), each Gen 7 hero (+650.5% ATK/DEF, +160.5% base) substantially raises core troop strength.",
+      "j_atk": "⚔️ Fixed Attack Joiners (Lv.5)",
+      "j_def": "🛡️ Fixed Defense Joiners (Lv.5)"
+    },
+    "dash": {
+      "kicker": "Interactive Data",
+      "title": "24-Pattern Interactive Simulation Dashboard",
+      "sub": "Switch between Attack & Defense tabs and filter by troop ratio",
+      "tab_atk": "⚔️ Attack Tests (12 Patterns)",
+      "tab_def": "🛡️ Defense Tests (12 Patterns)",
+      "filter_lbl": "Troop Ratio:",
+      "filter_all": "Show All",
+      "enemy_badge": "Fixed Opponent",
+      "enemy_atk": "Fixed Defender: Charles / Sophia / Weewoo (Defense Widgets Lv.5) + 60/40/0 (120k Inf / 80k Cav / 0 Arc)",
+      "enemy_def": "Fixed Attacker: Triton / Ava / Yang (Rally Widgets Lv.5) + 50/20/30 (100k Inf / 40k Cav / 60k Arc)",
+      "win_title_atk": "Attack Tests: Win Rate by Lineup & Ratio (%)",
+      "win_title_def": "Defense Tests: Win Rate by Lineup & Ratio (%)",
+      "win_note": "Average win rate across 100 simulated battles per pattern",
+      "surv_title": "Average Survivors by Troop Type (Top Ranked)",
+      "surv_note": "Remaining Infantry, Cavalry, and Archers out of 200,000 troops",
+      "th_rank": "Rank",
+      "th_id": "ID",
+      "th_combo": "Lead Hero Trio",
+      "th_ratio": "Ratio",
+      "th_win_atk": "Attack Win %",
+      "th_win_def": "Defense Win %",
+      "th_surv": "Avg Survivors (Inf / Cav / Arc)",
+      "th_esurv": "Enemy Survivors",
+      "th_delta": "vs Gen 6 Base",
+      "tag_gen7full": "Full Gen 7",
+      "tag_gen7x2": "2× Gen 7",
+      "tag_gen7x1": "1× Gen 7",
+      "tag_gen6": "Gen 6 Base",
+      "tag_garrison": "Garrison Spec",
+      "base_lbl": "Base",
+      "ratio_prefix": "Ratio ",
+      "win_rate_lbl": "Win Rate",
+      "inf_surv": "Infantry",
+      "cav_surv": "Cavalry",
+      "arc_surv": "Archer",
+      "troop_unit": "",
+      "inf_s": "Inf",
+      "cav_s": "Cav",
+      "arc_s": "Arc"
+    },
+    "cols": {
+      "kicker": "Deep Dive",
+      "title": "Meta Conventional Wisdom vs Simulated Data",
+      "sub": "Why did real simulation numbers diverge from popular rules of thumb?",
+      "myth_lbl": "📣 Common Meta Belief",
+      "myth3_lbl": "📣 Traditional Ratios",
+      "fact_lbl": "📊 Simulation Result",
+      "fact1_lbl": "📊 Simulation Result (48/4/48)",
+      "c1_title": "Strongest Rally Lead: Widget Match vs Gen 7 Raw Stats",
+      "c1_myth": "Triton + Ava + Yang is standard for rallies because Rally Widget (+15%) matching is prioritized over defender-widget heroes like Charles or Weewoo.",
+      "c1_fact_html": "<strong>Charles + Ava + Weewoo (65%)</strong> dominates #1. Even with Triton upfront, <strong>Weewoo (42%) beats Yang (33%)</strong> at 48/4/48.",
+      "c1_take_html": "<strong>Takeaway:</strong> Gen 7's +110.5% ATK/DEF and +27% exclusive base stats plus high-scaling skills outweigh Yang's +15% Rally Widget. Charles keeps ~5× more attacking Infantry alive than Triton. Charles is often downplayed mainly due to high investment cost and saving for future gens.",
+      "c2_title": "Defense Splits Clearly: Multi-Rally Garrison vs 1v1 Defense",
+      "c2_myth": "Castle/Fortress garrisons always favor 60/40/0 or 70/30/0 with Charles / Sophia / Weewoo.",
+      "c2_fact_html": "For no-archer garrisons, <strong>Charles / Sophia / Weewoo (77–82%)</strong> indeed ranks #1. However, in an equal 200k 1v1 (50/20/30), <strong>Charles / Ava / Weewoo hits 100%</strong> (Sophia 99%).",
+      "c2_take_html": "<strong>Takeaway:</strong> Against consecutive rallies, stick to <strong>60/40/0 or 70/30/0 + Sophia</strong> to prevent Infantry depletion. For single equal-size interceptions, <strong>50/20/30</strong> unleashes decisive Archer firepower.",
+      "c3_title": "Why 48/4/48 Gains +17–22% Against 60/40/0 Garrisons",
+      "c3_myth": "Balanced 50/20/30 or 50/15/35 have long been the default rally ratios.",
+      "c3_fact_html": "Switching to <strong>48/4/48</strong> lifts Full Gen 7 from 44%→<strong>65%</strong>, Triton/Ava/Weewoo from 20%→<strong>42%</strong>, and Yang from 16%→<strong>33%</strong>.",
+      "c3_take_html": "<strong>Takeaway:</strong> Because a 60/40/0 garrison fields zero Archers, trimming Cavalry to 4% and pushing Archers to 48% maximizes sustained backline DPS while Infantry holds the front."
+    },
+    "road": {
+      "kicker": "Action Plan",
+      "title": "Step-by-Step Upgrade Roadmap from Maxed Gen 6",
+      "sub": "Win-rate jumps as you swap in Gen 7 heroes one by one",
+      "s1_badge": "PRIORITY 1 (Wheel Hero)",
+      "s1_title": "1. Unlock Weewoo (Archer) First",
+      "s1_desc_html": "Swapping just Archer transforms defense win rate from <strong>6% → 52% (60/40/0) and 15% → 80% (50/20/30)</strong>. Best cost efficiency, and outperforms Yang on 48/4/48 attack (42%) once paired with Ava.",
+      "s2_badge": "PRIORITY 2 (Attack Catalyst)",
+      "s2_title": "2. Add Ava (Cavalry) to Unlock Offense",
+      "s2_desc_html": "Replacing Sophia with Ava rockets attack win rate vs Gen 7 garrisons from <strong>0% → 33–42%</strong> and anchors the 100% win-rate 50/20/30 defense.",
+      "s3_badge": "FINAL STEP 3 (Complete Mastery)",
+      "s3_title": "3. Finish with Charles (Infantry)",
+      "s3_desc_html": "Upgrading Infantry to Charles pushes 48/4/48 attack to <strong>65%</strong>, no-archer garrison to <strong>77–82%</strong>, and 50/20/30 defense to <strong>99–100%</strong>.",
+      "chart_title": "Win Rate Progression by Upgrade Step (%)",
+      "chart_note": "Gen 6 Base → +Weewoo → +Ava (Offense Unlocked) → +Charles (All points from actual simulations)",
+      "x0": [
+        "Step 0",
+        "Gen 6 Base"
+      ],
+      "x1": [
+        "Step 1",
+        "+Weewoo"
+      ],
+      "x2": [
+        "Step 2",
+        "+Ava"
+      ],
+      "x3": [
+        "Step 3",
+        "+Charles"
+      ],
+      "l1": "Best Attack Win % (48/4/48)",
+      "l2": "Max No-Archer Garrison % (60/40/0 or 70/30/0)",
+      "l3": "Equal 200k Defense % (50/20/30)"
+    },
+    "author": {
+      "kicker": "Author & Channel",
+      "title": "About the Author & Official YouTube Channel",
+      "sub": "*Web-exclusive original simulation report (not a YouTube video transcript)",
+      "h2": "Goripon | Data-Driven Kingshot Strategy (@ゴリポン-x1t)",
+      "p": "This report is an original web-exclusive simulation study. On YouTube, Goripon shares math-backed Japanese video guides covering combat mechanics, Bear Hunt optimization, and event strategies.",
+      "cta": "Visit YouTube Channel ↗"
+    },
+    "footer": {
+      "brand": "Written & Tested by Goripon (Data-Driven Kingshot Strategy)",
+      "yt": "YouTube Channel ↗",
+      "p1": "Kingshot Gen 6 vs Gen 7 PvP 24-Pattern Simulation Guide (100-Battle Avg Each | Web Original)",
+      "p2": "*All data reflects simulator averages under strictly identical base stat buffs for both Attacker and Defender (T11, 200k vs 200k). Actual PvP outcomes may vary slightly due to stat skew, troop balance, RNG skill variance, and game updates."
+    }
+  },
+  "ar": {
+    "meta": {
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "الجيل السادس مقابل الجيل السابع: كم تتغير نسبة الفوز؟ | مختبر غوريبون"
+    },
+    "nav": {
+      "brand_title": "مختبر غوريبون",
+      "brand_sub": "استراتيجيات كينغ شوت بالأرقام",
+      "kpi": "الخلاصة السريعة",
+      "conditions": "شروط الاختبار",
+      "results": "نتائج 24 نمطاً",
+      "columns": "الشائع vs الواقع",
+      "roadmap": "خطة الترقية",
+      "yt": "يوتيوب ↗"
+    },
+    "hero": {
+      "web_only": "📝 تقرير بحثي حصري للويب",
+      "author": "إعداد واختبار: غوريبون",
+      "eyebrow": "⚔️ محاكاة شاملة لـ 24 نمطاً (متوسط 100 معركة لكل نمط)",
+      "h1_html": "أبطال الجيل 6 مقابل الجيل 7<br /><span class=\"accent\">كيف تقفز نسبة الفوز فعلياً؟</span>",
+      "lead": "في نموذج افتراضي متكافئ تماماً (قوات T11، 200 ألف ضد 200 ألف)، اختبرنا الانتقال التدريجي من الجيل السادس (تريتون / صوفيا / يانغ) إلى الجيل السابع (تشارلز / آفا / ويوو) مع مقارنة نسب القوات.",
+      "tag1": "12 نمط هجوم + 12 نمط دفاع",
+      "tag2": "متوسط 100 معركة آلية لكل نمط",
+      "tag3": "يشمل فارق إحصائيات Gen 6→7 والأسلحة الحصرية",
+      "gen6": "الجيل 6",
+      "gen7": "الجيل 7",
+      "vs_divider": "مقابل قفزة الجيل الجديد"
+    },
+    "roles": {
+      "inf": "مشاة",
+      "cav": "فرسان",
+      "arc": "رماة"
+    },
+    "heroes": {
+      "Triton": "تريتون",
+      "Sophia": "صوفيا",
+      "Yang": "يانغ",
+      "Charles": "تشارلز",
+      "Ava": "آفا",
+      "Weewoo": "ويوو",
+      "Chenko": "تشينكو",
+      "Amane": "أماني",
+      "Eric": "إريك",
+      "Howard": "هوارد"
+    },
+    "notice": {
+      "title": "📌 تنبيه هام حول عدد الاختبارات وتساوي الإحصائيات (يرجى القراءة)",
+      "p1_html": "تعتمد هذه الدراسة على مقارنة <strong>24 نمطاً مستقلاً (12 هجوم + 12 دفاع)</strong>. تم حساب نسبة الفوز ومتوسط الناجين لكل نمط من <strong>متوسط 100 محاكاة آلية (بإجمالي 2,400 معركة)</strong>.",
+      "p2_html": "أُجريت جميع المعارك بـ<strong>تطابق تام 100% في إحصائيات التعزيز الأساسية بين المهاجم والمدافع</strong> (الهجوم والدفاع والفتك والصحة لجميع الأصناف باستثناء الأبطال والأسلحة الحصرية). في المعارك الحقيقية، قد يؤدي <strong>انحياز الإحصائيات أو توازن الأصناف</strong> وتفاوت مهارات الحظ (±بضع نقاط مئوية) والتحديثات إلى اختلاف طفيف عن هذه الأرقام، لذا يرجى اعتمادها كمرجع استراتيجي."
+    },
+    "kpi": {
+      "kicker": "Summary",
+      "title": "الخلاصة في 3 ثوانٍ",
+      "sub": "أقصى قفزة في نموذج الإحصائيات المتطابقة (T11 · 200k vs 200k)",
+      "c1_lbl": "⚔️ نسبة فوز الهجوم (ضد حامية الجيل 7)",
+      "c1_desc": "الجيل 6 الكامل يحقق 0% بكل النسب. الجيل 7 الكامل مع نسبة 48/4/48 يقفز إلى 65%.",
+      "c2_lbl": "🛡️ نسبة فوز الدفاع (حامية بدون رماة)",
+      "c2_desc": "بنسبة 60/40/0 و 70/30/0 يتصدر تشارلز / صوفيا / ويوو بنسبة 77–82%.",
+      "c3_lbl": "🏰 نسبة فوز الدفاع (مواجهة متساوية 50/20/30)",
+      "c3_desc": "الجيل 7 الكامل يحقق فوزاً بنسبة 100% (110,332 ناجياً وإبادة الخصم)، ونمط صوفيا 99%.",
+      "c4_lbl": "🎯 أفضل نسبة هجوم (ضد 60/40/0)",
+      "c4_desc_html": "تتفوق على 50/20/30 بـ <strong>+17 إلى +22%</strong> في جميع التشكيلات عبر تقليل الفرسان وتعظيم الرماة."
+    },
+    "cond": {
+      "kicker": "Methodology",
+      "title": "شروط المحاكاة وفارق قوة الجيل 6 → 7",
+      "sub": "تجربة مضبوطة بتكافؤ تام في التعزيزات الأساسية للطرفين",
+      "left_title": "📐 شروط النموذج الافتراضي الموحد",
+      "k1": "تعزيزات الإحصائيات الأساسية",
+      "v1_html": "<strong>متطابقة 100%</strong> بين المهاجم والمدافع (دون الأبطال والأسلحة الحصرية)",
+      "k2": "مستوى وعدد القوات",
+      "v2": "جميع الأصناف T11 / 200,000 vs 200,000",
+      "k3": "نطاق الاختبار",
+      "v3": "12 هجوم + 12 دفاع = 24 نمطاً (متوسط 100 جولة لكل نمط)",
+      "k4": "المهارات / الأسلحة الحصرية",
+      "v4": "مهارات الحملة Lv.5 / سلاح حصري مطابق Lv.5 (+15%)",
+      "k5": "هامش التفاوت العشوائي",
+      "v5": "فحص تطابق مزدوج: هامش ±بضع نسب (84% مقابل 77%)",
+      "note_html": "<strong style=\"color:var(--gold-soft);\">💡 لماذا تساوي التعزيزات وتنبيه اللعب الفعلي:</strong><br />لعزل <strong>تأثير جيل الأبطال والمهارات ونسب القوات فقط</strong>، تم توحيد تعزيزات الأبحاث والمعدات والتمائم للطرفين تماماً. في القتال الفعلي قد تؤدي <strong>الفروق في توازن الإحصائيات أو التخصص في صنف معين</strong> إلى نتائج مختلفة قليلاً.",
+      "right_title": "📈 الزيادة الرسمية للجيل 7 مقارنة بالجيل 6 (لكل بطل)",
+      "d1_html": "هجوم ودفاع<br />الصنف المطابق",
+      "d2_html": "فتك وصحة<br />السلاح الحصري",
+      "d3_html": "مهارة السلاح<br />(Lv.5 مضاعفة)",
+      "gen_desc": "مقارنة بالجيل 6 (+540.0% هجوم/دفاع و+133.5% سلاح)، يرفع كل بطل من الجيل 7 (+650.5% و+160.5%) القوة الأساسية بشكل حاسم.",
+      "j_atk": "⚔️ أبطال الانضمام للهجوم (ثابت Lv.5)",
+      "j_def": "🛡️ أبطال الانضمام للدفاع (ثابت Lv.5)"
+    },
+    "dash": {
+      "kicker": "Interactive Data",
+      "title": "لوحة بيانات المحاكاة التفاعلية (24 نمطاً)",
+      "sub": "بدّل بين اختبارات الهجوم والدفاع وصفِّ النتائج حسب نسبة القوات",
+      "tab_atk": "⚔️ اختبارات الهجوم (12 نمطاً)",
+      "tab_def": "🛡️ اختبارات الدفاع (12 نمطاً)",
+      "filter_lbl": "نسبة القوات:",
+      "filter_all": "عرض الكل",
+      "enemy_badge": "الخصم الثابت",
+      "enemy_atk": "المدافع الثابت: تشارلز / صوفيا / ويوو (أسلحة دفاع Lv.5) + 60/40/0 (120k مشاة / 80k فرسان / 0 رماة)",
+      "enemy_def": "المهاجم الثابت: تريتون / آفا / يانغ (أسلحة حشد Lv.5) + 50/20/30 (100k مشاة / 40k فرسان / 60k رماة)",
+      "win_title_atk": "اختبارات الهجوم: مقارنة نسبة الفوز (%)",
+      "win_title_def": "اختبارات الدفاع: مقارنة نسبة الفوز (%)",
+      "win_note": "متوسط نسبة الفوز من 100 معركة لكل نمط",
+      "surv_title": "توزيع متوسط الناجين حسب الصنف (الأعلى ترتيباً)",
+      "surv_note": "المتبقون من المشاة والفرسان والرماة من أصل 200,000",
+      "th_rank": "المركز",
+      "th_id": "الرمز",
+      "th_combo": "ثلاثي الأبطال القادة",
+      "th_ratio": "النسبة",
+      "th_win_atk": "فوز الهجوم",
+      "th_win_def": "فوز الدفاع",
+      "th_surv": "متوسط الناجين (مشاة / فرسان / رماة)",
+      "th_esurv": "ناجو الخصم",
+      "th_delta": "مقارنة بالجيل 6",
+      "tag_gen7full": "جيل 7 كامل",
+      "tag_gen7x2": "2× جيل 7",
+      "tag_gen7x1": "1× جيل 7",
+      "tag_gen6": "جيل 6 حالي",
+      "tag_garrison": "تخصص حامية",
+      "base_lbl": "الأساس",
+      "ratio_prefix": "نسبة ",
+      "win_rate_lbl": "نسبة الفوز",
+      "inf_surv": "مشاة",
+      "cav_surv": "فرسان",
+      "arc_surv": "رماة",
+      "troop_unit": "",
+      "inf_s": "مشاة",
+      "cav_s": "فرسان",
+      "arc_s": "رماة"
+    },
+    "cols": {
+      "kicker": "Deep Dive",
+      "title": "الشائع في الميتا مقابل نتائج المحاكاة الفعلية",
+      "sub": "لماذا اختلفت بعض الأرقام الفعلية عن القواعد الشائعة؟",
+      "myth_lbl": "📣 الاعتقاد الشائع",
+      "myth3_lbl": "📣 النسب التقليدية",
+      "fact_lbl": "📊 نتيجة المحاكاة",
+      "fact1_lbl": "📊 نتيجة المحاكاة (48/4/48)",
+      "c1_title": "أقوى قائد حشد: تطابق السلاح مقابل فارق إحصائيات الجيل 7",
+      "c1_myth": "تريتون + آفا + يانغ هو الخيار القياسي لأن سلاح الحشد (+15%) يُقدَّم على أبطال الدفاع مثل تشارلز وويوو.",
+      "c1_fact_html": "<strong>تشارلز + آفا + ويوو (65%)</strong> يتصدر بفارق ساحق. وحتى مع تريتون، يتفوق <strong>ويوو (42%) على يانغ (33%)</strong> بنسبة 48/4/48.",
+      "c1_take_html": "<strong>الخلاصة:</strong> فارق الجيل السابع (+110.5% هجوم/دفاع و+27% أساسي) يتفوق على سلاح يانغ (+15%). كما يحافظ تشارلز على 5 أضعاف عدد مشاة الهجوم مقارنة بتريتون.",
+      "c2_title": "انقسام واضح في الدفاع: الحامية المتعددة مقابل 1 ضد 1",
+      "c2_myth": "حامية القلعة تعتمد دائماً 60/40/0 أو 70/30/0 مع تشارلز / صوفيا / ويوو.",
+      "c2_fact_html": "في الحامية بدون رماة يتصدر <strong>تشارلز / صوفيا / ويوو (77–82%)</strong> فعلاً، لكن في 1 ضد 1 متساوية (50/20/30) يحقق <strong>تشارلز / آفا / ويوو 100%</strong>.",
+      "c2_take_html": "<strong>الخلاصة:</strong> ضد الحشود المتتالية التزم بـ<strong>60/40/0 أو 70/30/0 + صوفيا</strong>، أما في الصد الفردي المتكافئ فإن <strong>50/20/30</strong> يطلق قوة نارية حاسمة للرماة.",
+      "c3_title": "لماذا ترفع نسبة 48/4/48 الفوز بـ +17–22% ضد 60/40/0؟",
+      "c3_myth": "استُخدمت نسب 50/20/30 و 50/15/35 كخيار افتراضي للهجوم لفترة طويلة.",
+      "c3_fact_html": "التحول إلى <strong>48/4/48</strong> يرفع الجيل 7 الكامل من 44%→<strong>65%</strong> وتريتون/آفا/ويوو من 20%→<strong>42%</strong>.",
+      "c3_take_html": "<strong>الخلاصة:</strong> لغياب الرماة في حامية 60/40/0، فإن خفض الفرسان إلى 4% ورفع الرماة إلى 48% يعظم الضرر الخلفي بينما تصمد المشاة."
+    },
+    "road": {
+      "kicker": "Action Plan",
+      "title": "خارطة طريق الترقية التدريجية من الجيل 6",
+      "sub": "قفزة نسبة الفوز عند إدخال أبطال الجيل السابع واحداً تلو الآخر",
+      "s1_badge": "الأولوية 1 (عجلة الحظ)",
+      "s1_title": "1. ابدأ بـ ويوو (الرماة) أولاً",
+      "s1_desc_html": "تبديل بطل الرماة وحده يرفع الدفاع من <strong>6% → 52% (60/40/0) ومن 15% → 80% (50/20/30)</strong> بأفضل كفاءة تكلفة.",
+      "s2_badge": "الأولوية 2 (محرك الهجوم)",
+      "s2_title": "2. أضف آفا (الفرسان) لإطلاق قوة الهجوم",
+      "s2_desc_html": "إدخال آفا يرفع فوز الهجوم ضد حامية الجيل 7 من <strong>0% → 33–42%</strong> ويؤسس لدفاع 50/20/30 بنسبة 100%.",
+      "s3_badge": "الخطوة النهائية 3 (الاكتمال)",
+      "s3_title": "3. اختتم بـ تشارلز (المشاة) للهيمنة الشاملة",
+      "s3_desc_html": "ترقية المشاة إلى تشارلز ترفع هجوم 48/4/48 إلى <strong>65%</strong>، والحامية إلى <strong>77–82%</strong>، والدفاع المتساوي إلى <strong>99–100%</strong>.",
+      "chart_title": "مسار قفزة نسبة الفوز حسب مراحل الترقية (%)",
+      "chart_note": "الجيل 6 ← +ويوو ← +آفا ← +تشارلز (جميع النقاط من المحاكاة الفعلية)",
+      "x0": [
+        "الخطوة 0",
+        "الجيل 6"
+      ],
+      "x1": [
+        "الخطوة 1",
+        "+ويوو"
+      ],
+      "x2": [
+        "الخطوة 2",
+        "+آفا"
+      ],
+      "x3": [
+        "الخطوة 3",
+        "+تشارلز"
+      ],
+      "l1": "أفضل فوز هجوم (48/4/48)",
+      "l2": "أقصى فوز حامية بدون رماة (60/40/0 أو 70/30/0)",
+      "l3": "فوز دفاع متساوٍ 200k (50/20/30)"
+    },
+    "author": {
+      "kicker": "Author & Channel",
+      "title": "عن الكاتب والقناة الرسمية على يوتيوب",
+      "sub": "*هذا التقرير حصري للويب ولم يُنشر كفيديو على يوتيوب",
+      "h2": "غوريبون | استراتيجيات كينغ شوت بالأرقام (@ゴリポン-x1t)",
+      "p": "هذا المقال تقرير محاكاة مستقل وحصري للويب. على قناة يوتيوب، نقدم شروحات فيديو رقمية لآليات القتال وفخ الدب واستراتيجيات الفعاليات.",
+      "cta": "زيارة قناة يوتيوب ↗"
+    },
+    "footer": {
+      "brand": "إعداد واختبار: غوريبون (استراتيجيات كينغ شوت بالأرقام)",
+      "yt": "قناة يوتيوب ↗",
+      "p1": "دليل محاكاة PvP للجيل 6 مقابل الجيل 7 — 24 نمطاً (متوسط 100 معركة | مقال ويب أصلي)",
+      "p2": "*تعتمد البيانات على متوسط المحاكاة بتكافؤ تام 100% في تعزيزات الإحصائيات الأساسية للطرفين (T11 · 200k vs 200k). قد تختلف النتائج الفعلية قليلاً بسبب توازن الإحصائيات وتفاوت الحظ والتحديثات."
+    }
+  },
+  "tr": {
+    "meta": {
+      "lang": "tr",
+      "dir": "ltr",
+      "title": "6. Nesil vs 7. Nesil PvP Kazanma Oranı Analizi | Goripon Strateji Laboratuvarı"
+    },
+    "nav": {
+      "brand_title": "Goripon Lab",
+      "brand_sub": "Sayılarla Kingshot Stratejisi",
+      "kpi": "3 Sn Özet",
+      "conditions": "Test Koşulları",
+      "results": "24 Desen Verisi",
+      "columns": "Efsane vs Veri",
+      "roadmap": "Geçiş Sırası",
+      "yt": "YouTube ↗"
+    },
+    "hero": {
+      "web_only": "📝 Web'e Özel Özgün Analiz Makalesi",
+      "author": "Analiz & Test: Goripon",
+      "eyebrow": "⚔️ 24 Desenli Tam Karşılaştırmalı Simülasyon (Her Biri 100 Savaş Ort.)",
+      "h1_html": "6. Nesil vs 7. Nesil Kahramanlar<br /><span class=\"accent\">Kazanma Oranı Ne Kadar Değişiyor?</span>",
+      "lead": "Tamamen eşit statlı sanal modelde (T11, 200k vs 200k), 6. Nesilden (Triton / Sophia / Yang) 7. Nesile (Charles / Ava / Weewoo) kademeli geçişi ve asker oranlarını 24 desende test ettik.",
+      "tag1": "12 Saldırı + 12 Savunma Deseni",
+      "tag2": "Her Desen İçin 100 Otomatik Savaş Ort.",
+      "tag3": "Gen 6→7 Temel Stat & Özel Ekipman Farkı Dahil",
+      "gen6": "6. Nesil",
+      "gen7": "7. Nesil",
+      "vs_divider": "VS NESİL FARKI ETKİSİ"
+    },
+    "roles": {
+      "inf": "Piyade",
+      "cav": "Süvari",
+      "arc": "Okçu"
+    },
+    "heroes": {
+      "Triton": "Triton",
+      "Sophia": "Sophia",
+      "Yang": "Yang",
+      "Charles": "Charles",
+      "Ava": "Ava",
+      "Weewoo": "Weewoo",
+      "Chenko": "Chenko",
+      "Amane": "Amane",
+      "Eric": "Eric",
+      "Howard": "Howard"
+    },
+    "notice": {
+      "title": "📌 Test Sayısı, Eşit Stat Koşulu ve Sapma Uyarısı (Önemli)",
+      "p1_html": "Bu çalışma <strong>24 bağımsız deseni (12 Saldırı + 12 Savunma)</strong> karşılaştırır. Her desenin kazanma oranı ve hayatta kalan asker ortalaması <strong>100 otomatik simülasyonun ortalamasıdır (toplam 2.400 savaş)</strong>.",
+      "p2_html": "Tüm savaşlar, kahraman ve özel ekipman hariç <strong>saldıran ve savunan tarafta %100 aynı temel stat buff'larıyla</strong> yapılmıştır. Gerçek PvP'de ekipman/araştırma/tılsım kaynaklı <strong>stat dağılım farkları ve birlik dengesi</strong>, şans becerisi sapması (±birkaç %) ve güncellemeler nedeniyle sonuçlar biraz farklılık gösterebilir."
+    },
+    "kpi": {
+      "kicker": "Summary",
+      "title": "3 Saniyede Temel Sonuçlar",
+      "sub": "Eşit statlı sanal modelde (T11 · 200k vs 200k) maksimum değişim",
+      "c1_lbl": "⚔️ Saldırı Kazanma (Gen 7 Garnizona Karşı)",
+      "c1_desc": "Tam Gen 6 tüm oranlarda %0. Tam Gen 7 (Charles/Ava/Weewoo) + 48/4/48 ile %65'e sıçrar.",
+      "c2_lbl": "🛡️ Savunma Kazanma (Okçusuz Garnizon)",
+      "c2_desc": "60/40/0 ve 70/30/0 oranlarında Charles / Sophia / Weewoo %77–82 ile lider.",
+      "c3_lbl": "🏰 Savunma Kazanma (Eşit 50/20/30)",
+      "c3_desc": "200k birebir savunmada Tam Gen 7 %100 kazanır (110.332 sağ, düşman sıfır); Sophia varyantı %99.",
+      "c4_lbl": "🎯 En İyi Saldırı Oranı (60/40/0'a Karşı)",
+      "c4_desc_html": "Standart 50/20/30'a göre tüm dizilimlerde <strong>+%17–22</strong> daha yüksek kazanma oranı sağlar."
+    },
+    "cond": {
+      "kicker": "Methodology",
+      "title": "Simülasyon Koşulları ve Gen 6→7 Güç Farkı",
+      "sub": "İki taraf için tamamen eşit temel buff'larla kontrollü test",
+      "left_title": "📐 Eşit Sanal Model Parametreleri",
+      "k1": "Temel Stat Buff'ları",
+      "v1_html": "Saldırı ve Savunmada <strong>%100 aynı</strong> (kahraman ve özel ekipman hariç)",
+      "k2": "Birlik Seviyesi ve Sayısı",
+      "v2": "Tümü T11 / 200.000 vs 200.000",
+      "k3": "Test Kapsamı",
+      "v3": "12 Saldırı + 12 Savunma = 24 Desen (her biri 100 savaş ort.)",
+      "k4": "Beceriler / Özel Ekipman",
+      "v4": "Sefer Becerileri Sv.5 / Uyumlu Özel Ekipman Sv.5 (+%15)",
+      "k5": "RNG Sapma Kontrolü",
+      "v5": "Aynı eşleşme çapraz testi: ±birkaç % (%84 vs %77)",
+      "note_html": "<strong style=\"color:var(--gold-soft);\">💡 Eşit Buff Nedeni ve Gerçek Savaş Notu:</strong><br />Sadece <strong>kahraman nesli, beceri uyumu ve birlik oranı etkisini</strong> ölçmek için iki tarafın temel buff'ları tamamen eşitlenmiştir. Gerçek savaşlarda <strong>belirli bir birliğe ağırlık veren stat dağılımı</strong> sonuçları hafifçe değiştirebilir.",
+      "right_title": "📈 Resmi Gen 6 → Gen 7 Stat Artışı (Kahraman Başına)",
+      "d1_html": "İlgili Birlik<br />Saldırı & Savunma",
+      "d2_html": "Özel Ekipman<br />Öldürücülük & HP",
+      "d3_html": "Aktif Özel Beceri<br />(Sv.5 Çarpanı)",
+      "gen_desc": "Gen 6'ya (+%540,0 / +%133,5) kıyasla her Gen 7 kahramanı (+%650,5 / +%160,5) ilgili birliğin temel gücünü belirgin şekilde yükseltir.",
+      "j_atk": "⚔️ Sabit Saldırı Katılımcıları (Sv.5)",
+      "j_def": "🛡️ Sabit Savunma Katılımcıları (Sv.5)"
+    },
+    "dash": {
+      "kicker": "Interactive Data",
+      "title": "24 Desenli İnteraktif Simülasyon Paneli",
+      "sub": "Saldırı/Savunma sekmelerini ve birlik oranı filtresini kullanın",
+      "tab_atk": "⚔️ Saldırı Testleri (12 Desen)",
+      "tab_def": "🛡️ Savunma Testleri (12 Desen)",
+      "filter_lbl": "Birlik Oranı:",
+      "filter_all": "Tümünü Göster",
+      "enemy_badge": "Sabit Rakip",
+      "enemy_atk": "Sabit Savunan: Charles / Sophia / Weewoo (Savunma Ekipmanı Sv.5) + 60/40/0 (120k Piy / 80k Süv / 0 Okç)",
+      "enemy_def": "Sabit Saldıran: Triton / Ava / Yang (Ralli Ekipmanı Sv.5) + 50/20/30 (100k Piy / 40k Süv / 60k Okç)",
+      "win_title_atk": "Saldırı Testleri: Dizilim × Oran Kazanma (%)",
+      "win_title_def": "Savunma Testleri: Dizilim × Oran Kazanma (%)",
+      "win_note": "Her desen için 100 simülasyon ortalaması",
+      "surv_title": "Hayatta Kalan Ortalama Birlik Dağılımı (İlk 8)",
+      "surv_note": "200.000 askerden savaş sonunda hayatta kalanlar",
+      "th_rank": "Sıra",
+      "th_id": "ID",
+      "th_combo": "Lider Kahraman Üçlüsü",
+      "th_ratio": "Oran",
+      "th_win_atk": "Saldırı %",
+      "th_win_def": "Savunma %",
+      "th_surv": "Sağ Kalan Ort. (Piy / Süv / Okç)",
+      "th_esurv": "Düşman Sağ",
+      "th_delta": "Gen 6 Farkı",
+      "tag_gen7full": "Tam Gen 7",
+      "tag_gen7x2": "2× Gen 7",
+      "tag_gen7x1": "1× Gen 7",
+      "tag_gen6": "Gen 6 Mevcut",
+      "tag_garrison": "Garnizon",
+      "base_lbl": "Baz",
+      "ratio_prefix": "Oran ",
+      "win_rate_lbl": "Kazanma",
+      "inf_surv": "Piyade",
+      "cav_surv": "Süvari",
+      "arc_surv": "Okçu",
+      "troop_unit": "",
+      "inf_s": "Piy",
+      "cav_s": "Süv",
+      "arc_s": "Okç"
+    },
+    "cols": {
+      "kicker": "Deep Dive",
+      "title": "Meta Ezberleri vs Gerçek Simülasyon Verisi",
+      "sub": "Yaygın görüşler ile simülasyon sonuçları neden ayrıştı?",
+      "myth_lbl": "📣 Yaygın Meta Görüşü",
+      "myth3_lbl": "📣 Klasik Oranlar",
+      "fact_lbl": "📊 Simülasyon Verisi",
+      "fact1_lbl": "📊 Simülasyon Verisi (48/4/48)",
+      "c1_title": "En Güçlü Ralli Lideri: Ekipman Uyumu mu, Nesil Farkı mı?",
+      "c1_myth": "Ralli ekipmanı (+%15) uyumu nedeniyle Triton + Ava + Yang standart kabul edilir; Charles ve Weewoo savunmacı sayılır.",
+      "c1_fact_html": "<strong>Charles + Ava + Weewoo (%65)</strong> açık ara 1. sırada. Triton ön saftayken bile <strong>Weewoo (%42) > Yang (%33)</strong>.",
+      "c1_take_html": "<strong>Neden?</strong> Gen 7'nin +%110,5 saldırı/savunma ve +%27 temel artışı, Yang'ın +%15 ralli ekipmanını geride bırakır. Charles, Triton'a kıyasla ~5 kat daha fazla piyade korur.",
+      "c2_title": "Savunma İkiye Ayrılıyor: Çoklu Ralli vs 1v1 Savunma",
+      "c2_myth": "Kale garnizonlarında her zaman 60/40/0 veya 70/30/0 + Charles / Sophia / Weewoo en iyisidir.",
+      "c2_fact_html": "Okçusuz garnizonda <strong>Charles / Sophia / Weewoo (%77–82)</strong> lider; ancak eşit 200k 1v1'de (50/20/30) <strong>Charles / Ava / Weewoo %100</strong> kazanır.",
+      "c2_take_html": "<strong>Kullanım:</strong> Ardışık rallilerde piyade erimesini önlemek için <strong>60/40/0–70/30/0 + Sophia</strong>; tekli eşit savunmada ise okçu gücüyle <strong>50/20/30</strong> ezicidir.",
+      "c3_title": "60/40/0 Garnizona Karşı 48/4/48 Neden +%17–22 Kazandırır?",
+      "c3_myth": "Saldırıda genellikle dengeli 50/20/30 veya 50/15/35 tercih edilir.",
+      "c3_fact_html": "<strong>48/4/48</strong> ile Tam Gen 7 %44→<strong>%65</strong>, Triton/Ava/Weewoo %20→<strong>%42</strong> ve Yang %16→<strong>%33</strong> seviyesine çıkar.",
+      "c3_take_html": "<strong>Neden?</strong> Rakip 60/40/0 garnizonda okçu olmadığı için süvariyi %4'te tutup okçuyu %48'e çıkarmak arka hat hasarını zirveye taşır."
+    },
+    "road": {
+      "kicker": "Action Plan",
+      "title": "Tam Gen 6'dan Kademeli Geçiş Yol Haritası",
+      "sub": "Kahramanları tek tek değiştirirken kazanma oranı sıçraması",
+      "s1_badge": "ÖNCELİK 1 (Çark Kahramanı)",
+      "s1_title": "1. İlk Olarak Weewoo (Okçu) Alın",
+      "s1_desc_html": "Tek başına okçuyu değiştirmek savunmayı <strong>%6 → %52 (60/40/0) ve %15 → %80 (50/20/30)</strong> seviyesine taşır. Maliyet/verim şampiyonudur.",
+      "s2_badge": "ÖNCELİK 2 (Saldırı Motoru)",
+      "s2_title": "2. Ava (Süvari) ile Saldırı Gücünü Açın",
+      "s2_desc_html": "Ava'ya geçiş, Gen 7 garnizonlara karşı saldırıyı <strong>%0 → %33–42</strong> bandına çıkarır ve %100'lük 50/20/30 savunmasının temelini atar.",
+      "s3_badge": "SON ADIM 3 (Tam Hakimiyet)",
+      "s3_title": "3. Charles (Piyade) ile Zirveye Ulaşın",
+      "s3_desc_html": "Charles ile 48/4/48 saldırı <strong>%65</strong>, okçusuz garnizon <strong>%77–82</strong> ve 50/20/30 savunma <strong>%99–100</strong> seviyesine ulaşır.",
+      "chart_title": "Adım Adım Kazanma Oranı Gelişimi (%)",
+      "chart_note": "Gen 6 → +Weewoo → +Ava → +Charles (Tüm noktalar gerçek simülasyon verisidir)",
+      "x0": [
+        "Adım 0",
+        "Gen 6"
+      ],
+      "x1": [
+        "Adım 1",
+        "+Weewoo"
+      ],
+      "x2": [
+        "Adım 2",
+        "+Ava"
+      ],
+      "x3": [
+        "Adım 3",
+        "+Charles"
+      ],
+      "l1": "En İyi Saldırı % (48/4/48)",
+      "l2": "Maks. Okçusuz Garnizon % (60/40/0 veya 70/30/0)",
+      "l3": "Eşit 200k Savunma % (50/20/30)"
+    },
+    "author": {
+      "kicker": "Author & Channel",
+      "title": "Yazar ve Resmi YouTube Kanalı",
+      "sub": "*Bu makale yalnızca Web'e özel özgün bir rapordur (YouTube videosu değildir)",
+      "h2": "Goripon | Sayılarla Kingshot Stratejisi (@ゴリポン-x1t)",
+      "p": "Bu içerik Web'e özel hazırlanan bağımsız bir simülasyon raporudur. YouTube kanalında savaş mekanikleri, Ayı Avı ve etkinlik stratejileri sayısal videolarla anlatılmaktadır.",
+      "cta": "YouTube Kanalına Git ↗"
+    },
+    "footer": {
+      "brand": "Yazan & Test Eden: Goripon (Sayılarla Kingshot Stratejisi)",
+      "yt": "YouTube Kanalı ↗",
+      "p1": "Kingshot Gen 6 vs Gen 7 PvP 24 Desen Simülasyon Rehberi (100 Savaş Ort. | Web Özgün)",
+      "p2": "*Tüm veriler, saldıran ve savunan tarafta %100 eşit temel stat buff'larıyla (T11 · 200k vs 200k) yapılan simülasyon ortalamalarıdır. Gerçek savaşlarda stat dağılımı, RNG sapması ve güncellemeler sonuçları hafifçe değiştirebilir."
+    }
+  },
+  "zh": {
+    "meta": {
+      "lang": "zh-CN",
+      "dir": "ltr",
+      "title": "第6代 vs 第7代英雄 PvP胜率差距全解析｜Goripon 数值攻略实验室"
+    },
+    "nav": {
+      "brand_title": "Goripon攻略实验室",
+      "brand_sub": "用数据思考Kingshot攻略",
+      "kpi": "3秒结论",
+      "conditions": "测试前提",
+      "results": "24组数据",
+      "columns": "定论vs实测",
+      "roadmap": "换代顺序",
+      "yt": "YouTube ↗"
+    },
+    "hero": {
+      "web_only": "📝 网页限定・原创实测报告",
+      "author": "撰写与测试：Goripon",
+      "eyebrow": "⚔️ 全24组交叉对比模拟（每组100场平均）",
+      "h1_html": "第6代 vs 第7代英雄<br /><span class=\"accent\">阵容换代究竟能拉开多少胜率？</span>",
+      "lead": "在攻防双方基础属性完全一致的虚拟模型（高战T11・20万 vs 20万）下，全面对比从第6代（特里同/索菲亚/杨）逐步替换为第7代（查尔斯/艾娃/威武）以及不同兵种比例的胜率变化。",
+      "tag1": "进攻12组＋防守12组",
+      "tag2": "每组100场自动模拟平均值",
+      "tag3": "完整计入Gen 6→7基础属性差与专武",
+      "gen6": "第6代",
+      "gen7": "第7代",
+      "vs_divider": "VS 世代更替冲击"
+    },
+    "roles": {
+      "inf": "步兵",
+      "cav": "骑兵",
+      "arc": "弓兵"
+    },
+    "heroes": {
+      "Triton": "特里同",
+      "Sophia": "索菲亚",
+      "Yang": "杨",
+      "Charles": "查尔斯",
+      "Ava": "艾娃",
+      "Weewoo": "威武",
+      "Chenko": "陈科",
+      "Amane": "天音",
+      "Eric": "埃里克",
+      "Howard": "霍华德"
+    },
+    "notice": {
+      "title": "📌 关于测试次数、属性完全一致前提与误差的说明（必读）",
+      "p1_html": "本测试为<strong>全24组（进攻12＋防守12）的交叉对比</strong>。每组胜率与平均剩余兵力均为模拟器<strong>自动运行100场的平均值（累计2,400场）</strong>，独立对比方案本身为24组。",
+      "p2_html": "此外，所有战斗均在<strong>除去英雄与专武外、攻防双方基础属性加成（步/骑/弓的攻击、防御、穿透/杀伤、生命）100%完全相同</strong>的同级条件下进行。实战中受装备、研究、宝石等带来的<strong>属性偏科与兵种平衡差异</strong>、概率技能波动（约±数%）以及版本更新影响，实际结果可能与本文数值略有差异，敬请作为配队参考。"
+    },
+    "kpi": {
+      "kicker": "Summary",
+      "title": "3秒速览核心结论",
+      "sub": "同属性虚拟模型（T11・20万 vs 20万）下的最大胜率跨度",
+      "c1_lbl": "⚔️ 进攻胜率（打第7代驻防）",
+      "c1_desc": "满编第6代全比例0%胜率；满编第7代（查尔斯/艾娃/威武）配48/4/48跃升至65%。",
+      "c2_lbl": "🛡️ 防守胜率（无弓驻防）",
+      "c2_desc": "60/40/0与70/30/0下，“查尔斯/索菲亚/威武”以77–82%稳居第一。",
+      "c3_lbl": "🏰 防守胜率（同兵力50/20/30）",
+      "c3_desc": "20万同兵力单挑中，满编第7代达100%胜率（残兵110,332・全歼敌军），索菲亚型亦达99%。",
+      "c4_lbl": "🎯 最佳进攻比例（打60/40/0）",
+      "c4_desc_html": "相比常规50/20/30，所有阵容胜率均提升<strong>+17–22%</strong>，压低骑兵以最大化弓兵火力。"
+    },
+    "cond": {
+      "kicker": "Methodology",
+      "title": "测试前提与第6→第7代官方属性差",
+      "sub": "攻防双方基础加成100%一致的对照实验",
+      "left_title": "📐 统一虚拟模型公共条件",
+      "k1": "基础属性加成",
+      "v1_html": "进攻方与防守方<strong>完全一致</strong>（不含英雄与专武的纯基础加成100%统一）",
+      "k2": "兵种与总兵力",
+      "v2": "全兵种 T11 / 200,000 vs 200,000",
+      "k3": "测试规模",
+      "v3": "进攻12＋防守12＝全24组（每组100场平均）",
+      "k4": "技能 / 专属装备",
+      "v4": "远征技能Lv.5 / 属性匹配的专武Lv.5（+15%）",
+      "k5": "随机波动基准",
+      "v5": "同条件交叉验证波动约±数%（84% vs 77%）",
+      "note_html": "<strong style=\"color:var(--gold-soft);\">💡 同属性对照目的与实战提醒：</strong><br />为完全排除研究、领主装备、宝石、宠物等基础加成差异，<strong>纯粹衡量英雄代差、技能与兵种比例的影响</strong>，本测试让攻防双方采用完全相同的基础加成。实战中若存在<strong>特定兵种偏科（如步兵特化、弓兵特化）或攻防血穿比例差异</strong>，胜率可能略有浮动。",
+      "right_title": "📈 第6代 → 第7代公开属性增幅（单名英雄）",
+      "d1_html": "对应兵种<br />攻击・防御",
+      "d2_html": "专武基础<br />杀伤・生命",
+      "d3_html": "生效专武技<br />（Lv.5 乘算）",
+      "gen_desc": "相比第6代（攻防+540.0%／专武基础+133.5%），第7代（+650.5%／+160.5%）每替换1名英雄都能大幅抬升对应兵种底子。",
+      "j_atk": "⚔️ 固定进攻车头成员（Lv.5）",
+      "j_def": "🛡️ 固定防守驻防成员（Lv.5）"
+    },
+    "dash": {
+      "kicker": "Interactive Data",
+      "title": "全24组交叉验证交互数据看板",
+      "sub": "自由切换进攻/防守标签与兵种比例筛选",
+      "tab_atk": "⚔️ 进攻测试（12组）",
+      "tab_def": "🛡️ 防守测试（12组）",
+      "filter_lbl": "兵种比例：",
+      "filter_all": "全部显示",
+      "enemy_badge": "固定假想敌",
+      "enemy_atk": "固定防守方：查尔斯 / 索菲亚 / 威武（防守专武Lv.5）＋ 比例 60/40/0（步12万 / 骑8万 / 弓0）",
+      "enemy_def": "固定进攻方：特里同 / 艾娃 / 杨（集结专武Lv.5）＋ 比例 50/20/30（步10万 / 骑4万 / 弓6万）",
+      "win_title_atk": "进攻测试：阵容 × 兵种比例 胜率对比（%）",
+      "win_title_def": "防守测试：阵容 × 兵种比例 胜率对比（%）",
+      "win_note": "每组100场模拟平均胜率",
+      "surv_title": "平均剩余兵力兵种构成（排名前8）",
+      "surv_note": "200,000总兵力在战后存活的步兵、骑兵与弓兵",
+      "th_rank": "排名",
+      "th_id": "编号",
+      "th_combo": "主将三人阵容",
+      "th_ratio": "兵种比例",
+      "th_win_atk": "进攻胜率",
+      "th_win_def": "防守胜率",
+      "th_surv": "己方平均残兵（步 / 骑 / 弓）",
+      "th_esurv": "敌方残兵",
+      "th_delta": "较第6代差值",
+      "tag_gen7full": "满编第7代",
+      "tag_gen7x2": "双第7代",
+      "tag_gen7x1": "单第7代",
+      "tag_gen6": "第6代原配",
+      "tag_garrison": "驻防特化",
+      "base_lbl": "基准",
+      "ratio_prefix": "比例 ",
+      "win_rate_lbl": "胜率",
+      "inf_surv": "步兵存活",
+      "cav_surv": "骑兵存活",
+      "arc_surv": "弓兵存活",
+      "troop_unit": "人",
+      "inf_s": "步",
+      "cav_s": "骑",
+      "arc_s": "弓"
+    },
+    "cols": {
+      "kicker": "Deep Dive",
+      "title": "主流定论 vs 实测数据 三大专题",
+      "sub": "为什么实测数据会与传统经验产生偏差？",
+      "myth_lbl": "📣 常见主流定论",
+      "myth3_lbl": "📣 传统常用比例",
+      "fact_lbl": "📊 实测数据",
+      "fact1_lbl": "📊 实测数据（48/4/48）",
+      "c1_title": "最强集结主将：专武词条匹配 vs 第7代基础属性碾压",
+      "c1_myth": "通常认为“特里同＋艾娃＋杨”才是集结王道，专武集结+15%优先级最高，防守专武的查尔斯与威武不适合主攻。",
+      "c1_fact_html": "<strong>查尔斯＋艾娃＋威武（65%）</strong>断层第一；即使前排仍用特里同，48/4/48下也是<strong>威武（42%）反超杨（33%）</strong>。",
+      "c1_take_html": "<strong>解析：</strong>第7代单英雄攻防+110.5%、专武基础+27%叠加高倍率技能，收益超过了杨的集结+15%。查尔斯进攻步兵存活数约为特里同的5倍；主流较少推荐查尔斯更多是出于养成成本考量。",
+      "c2_title": "防守最优解分化：王城连环驻防 vs 20万同兵力单挑",
+      "c2_myth": "王城与要塞驻防公认使用60/40/0或70/30/0无弓配兵＋“查尔斯/索菲亚/威武”。",
+      "c2_fact_html": "无弓驻防下<strong>查尔斯/索菲亚/威武（77–82%）</strong>确实第一；但20万同兵力单挑（50/20/30）中<strong>查尔斯/艾娃/威武达100%</strong>（索菲亚99%）。",
+      "c2_take_html": "<strong>场景区分：</strong>承受连续多波集结的王城驻防仍以<strong>60/40/0・70/30/0＋索菲亚</strong>防步兵枯竭为王道；单次同兵力迎击则用<strong>50/20/30</strong>发挥弓兵爆发力。",
+      "c3_title": "对抗60/40/0驻防时，为何48/4/48全线暴涨+17–22%？",
+      "c3_myth": "常规进攻多采用50/20/30均衡配兵或50/15/35。",
+      "c3_fact_html": "改为<strong>48/4/48</strong>后，满编第7代由44%→<strong>65%</strong>，特里同/艾娃/威武由20%→<strong>42%</strong>，杨阵容由16%→<strong>33%</strong>。",
+      "c3_take_html": "<strong>解析：</strong>敌方60/40/0驻防没有弓兵，将骑兵压至4%并把弓兵拉满至48%，可在步兵抗线期间最大化后排输出。"
+    },
+    "road": {
+      "kicker": "Action Plan",
+      "title": "第6代满配后的分阶段换代路线图",
+      "sub": "逐一替换第7代英雄时的胜率跃升曲线",
+      "s1_badge": "最优先 STEP 1（转盘英雄）",
+      "s1_title": "① 首选入手 威武（弓兵）",
+      "s1_desc_html": "仅替换弓兵即可让防守胜率从<strong>6% → 52%（60/40/0）与 15% → 80%（50/20/30）</strong>质变，性价比最高，搭配艾娃后进攻也能反超杨（42%）。",
+      "s2_badge": "最优先 STEP 2（进攻核心）",
+      "s2_title": "② 引入 艾娃（骑兵）解放进攻火力",
+      "s2_desc_html": "换上艾娃后，对第7代驻防的进攻胜率从<strong>0% → 33–42%</strong>迅速起飞，同时也是50/20/30百分百防守的核心。",
+      "s3_badge": "最终成型 STEP 3（攻防圆满）",
+      "s3_title": "③ 补齐 查尔斯（步兵）登顶完全体",
+      "s3_desc_html": "步兵升级为查尔斯后，48/4/48进攻达<strong>65%</strong>、无弓驻防达<strong>77–82%</strong>、同兵力防守达<strong>99–100%</strong>。",
+      "chart_title": "分阶段换代胜率跃升趋势（%）",
+      "chart_note": "第6代原配 → +威武 → +艾娃 → +查尔斯（全节点均为实测数据）",
+      "x0": [
+        "阶段 0",
+        "第6代原配"
+      ],
+      "x1": [
+        "阶段 1",
+        "+威武"
+      ],
+      "x2": [
+        "阶段 2",
+        "+艾娃"
+      ],
+      "x3": [
+        "阶段 3",
+        "+查尔斯"
+      ],
+      "l1": "最佳进攻胜率 (48/4/48)",
+      "l2": "无弓驻防最高胜率 (60/40/0 或 70/30/0)",
+      "l3": "20万同兵力防守胜率 (50/20/30)"
+    },
+    "author": {
+      "kicker": "Author & Channel",
+      "title": "作者简介与官方YouTube频道",
+      "sub": "※本文为网页限定原创实测报告（非视频搬运/未发布对应视频）",
+      "h2": "Goripon｜用数据思考Kingshot攻略（@ゴリポン-x1t）",
+      "p": "本篇为网页限定发布的原创模拟验证报告。YouTube频道主要以数据视角制作战斗机制解析、熊陷阱冲榜及各类活动攻略视频。",
+      "cta": "访问YouTube频道 ↗"
+    },
+    "footer": {
+      "brand": "撰写与测试：Goripon（用数据思考Kingshot攻略）",
+      "yt": "YouTube频道 ↗",
+      "p1": "Kingshot 第6代 vs 第7代英雄 PvP全24组模拟验证指南（每组100场平均・网页原创）",
+      "p2": "※本文数据基于攻防双方基础属性加成100%完全一致（T11・20万 vs 20万）的模拟器平均值。实战中因属性偏科、兵种平衡、概率技能波动及版本更新，结果可能略有差异，敬请留意。"
+    }
+  },
+  "ko": {
+    "meta": {
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "6세대 vs 7세대 영웅 PvP 승률 격차 완전 분석 | 고리폰 공략 연구소"
+    },
+    "nav": {
+      "brand_title": "고리폰 공략 연구소",
+      "brand_sub": "숫자로 푸는 킹샷 전략",
+      "kpi": "3초 요약",
+      "conditions": "검증 전제",
+      "results": "24패턴 데이터",
+      "columns": "통설 vs 실측",
+      "roadmap": "교체 순서",
+      "yt": "YouTube ↗"
+    },
+    "hero": {
+      "web_only": "📝 웹 전용 독자 검증 아티클",
+      "author": "집필·검증: 고리폰",
+      "eyebrow": "⚔️ 총 24패턴 풀라운드 시뮬레이션 (각 100전 평균)",
+      "h1_html": "6세대 vs 7세대 영웅<br /><span class=\"accent\">조합 교체로 승률이 얼마나 달라질까?</span>",
+      "lead": "공격·방어 양측 기본 스탯이 완전히 동일한 가상 모델(T11・20만 vs 20만)에서 6세대(트리톤/소피아/양)를 7세대(찰스/에이바/위우)로 단계별 교체했을 때의 승률과 병종 비율 차이를 전수 검증했습니다.",
+      "tag1": "공격 12패턴 + 방어 12패턴",
+      "tag2": "패턴별 100회 자동 시뮬레이션 평균",
+      "tag3": "Gen 6→7 기본 스탯 격차·전용장비 반영",
+      "gen6": "6세대",
+      "gen7": "7세대",
+      "vs_divider": "VS 세대교체 임팩트"
+    },
+    "roles": {
+      "inf": "보병",
+      "cav": "기병",
+      "arc": "궁병"
+    },
+    "heroes": {
+      "Triton": "트리톤",
+      "Sophia": "소피아",
+      "Yang": "양",
+      "Charles": "찰스",
+      "Ava": "에이바",
+      "Weewoo": "위우",
+      "Chenko": "첸코",
+      "Amane": "아마네",
+      "Eric": "에릭",
+      "Howard": "하워드"
+    },
+    "notice": {
+      "title": "📌 검증 횟수·동일 스탯 전제·결과 해석 시 유의사항 (필독)",
+      "p1_html": "본 검증은 <strong>총 24패턴(공격 12 + 방어 12)의 교차 비교</strong>입니다. 각 패턴의 승률과 평균 생존 병력은 시뮬레이터 <strong>100회 자동 실행 평균값(총 2,400전 분량)</strong>이며, 독립 검증 케이스는 24가지입니다.",
+      "p2_html": "또한 모든 전투는 <strong>영웅 및 전용장비를 제외한 기본 스탯 버프(보·기·궁의 공격·방어·파괴·체력)를 공격측과 방어측 모두 100% 완전히 동일하게 맞춘 동격 조건</strong>으로 진행했습니다. 실전에서는 장비·연구·부적 등에 따른 <strong>스탯 편중이나 병종 간 밸런스 차이</strong>, 확률 스킬 편차(±수%), 업데이트에 따라 본 수치와 다소 다른 결과가 나올 수 있으므로 참고 지표로 활용해 주세요."
+    },
+    "kpi": {
+      "kicker": "Summary",
+      "title": "3초 만에 보는 핵심 결론",
+      "sub": "동일 스탯 가상 모델(T11・20만 vs 20만) 기준 최대 변화폭",
+      "c1_lbl": "⚔️ 공격 승률 (vs 7세대 주둔)",
+      "c1_desc": "6세대 풀조합은 전 비율 0%. 7세대 풀조합(찰스/에이바/위우)+48/4/48은 65%까지 상승.",
+      "c2_lbl": "🛡️ 방어 승률 (노궁병 주둔)",
+      "c2_desc": "60/40/0·70/30/0에서 찰스 / 소피아 / 위우가 77~82%로 부동의 1위.",
+      "c3_lbl": "🏰 방어 승률 (동수 50/20/30)",
+      "c3_desc": "20만 동수 1:1 방어에서 7세대 풀조합 승률 100%(생존 110,332·적 전멸), 소피아형도 99%.",
+      "c4_lbl": "🎯 최적 공격 비율 (vs 60/40/0)",
+      "c4_desc_html": "표준 50/20/30 대비 전 조합 일관되게 <strong>+17~22%</strong> 승률 상승. 기병 최소화·궁병 극대화."
+    },
+    "cond": {
+      "kicker": "Methodology",
+      "title": "검증 전제 및 6→7세대 공식 스펙 격차",
+      "sub": "양측 기본 버프가 완전히 동일한 통제 실험",
+      "left_title": "📐 통일 가상 모델 공통 조건",
+      "k1": "기본 스탯 버프 조건",
+      "v1_html": "공격측·방어측 <strong>100% 완전 동일</strong> (영웅·전용장비 제외 순수 버프 통일)",
+      "k2": "병종 및 총 병력",
+      "v2": "전 병종 T11 / 200,000 vs 200,000",
+      "k3": "검증 패턴 수",
+      "v3": "공격 12 + 방어 12 = 총 24패턴 (각 100전 평균)",
+      "k4": "스킬 / 전용장비",
+      "v4": "원정 스킬 Lv.5 / 속성 일치 전용장비 Lv.5 (+15%)",
+      "k5": "확률 편차 기준",
+      "v5": "동일 조건 교차 검증 오차 ±수% (84% vs 77%)",
+      "note_html": "<strong style=\"color:var(--gold-soft);\">💡 동일 버프 비교 이유 및 실전 유의점:</strong><br />연구·영주장비·부적·펫 등의 기본 버프 격차를 완전히 배제하고 <strong>순수하게 영웅 세대차·스킬·병종 비율의 영향만</strong> 측정하기 위해 양측 버프를 동일하게 맞췄습니다. 실전에서는 <strong>특정 병종 편중 육성이나 공/방/파/체 밸런스 차이</strong>에 따라 결과가 소폭 달라질 수 있습니다.",
+      "right_title": "📈 6세대 → 7세대 공식 스탯 상승폭 (영웅 1명당)",
+      "d1_html": "해당 병종<br />공격·방어",
+      "d2_html": "전용장비 기본<br />파괴·체력",
+      "d3_html": "활성 전용스킬<br />(Lv.5 곱연산)",
+      "gen_desc": "6세대(+540.0% / +133.5%) 대비 7세대(+650.5% / +160.5%)는 1명만 교체해도 해당 병종의 기초 체급이 크게 올라갑니다.",
+      "j_atk": "⚔️ 고정 공격 조이너 (Lv.5)",
+      "j_def": "🛡️ 고정 방어 조이너 (Lv.5)"
+    },
+    "dash": {
+      "kicker": "Interactive Data",
+      "title": "총 24패턴 인터랙티브 검증 대시보드",
+      "sub": "공격/방어 탭과 병종 비율 필터로 승률과 잔존 병력을 비교하세요",
+      "tab_atk": "⚔️ 공격 테스트 (12패턴)",
+      "tab_def": "🛡️ 방어 테스트 (12패턴)",
+      "filter_lbl": "병종 비율:",
+      "filter_all": "전체 보기",
+      "enemy_badge": "고정 상대",
+      "enemy_atk": "고정 방어측: 찰스 / 소피아 / 위우 (방어 전용장비 Lv.5) + 비율 60/40/0 (보12만 / 기8만 / 궁0)",
+      "enemy_def": "고정 공격측: 트리톤 / 에이바 / 양 (집결 전용장비 Lv.5) + 비율 50/20/30 (보10만 / 기4만 / 궁6만)",
+      "win_title_atk": "공격 테스트: 조합 × 비율 승률 비교 (%)",
+      "win_title_def": "방어 테스트: 조합 × 비율 승률 비교 (%)",
+      "win_note": "패턴별 100전 시뮬레이션 평균 승률",
+      "surv_title": "평균 잔존 병력 병종별 내역 (상위 8개)",
+      "surv_note": "총 200,000명 중 전투 종료 시 생존한 보병·기병·궁병",
+      "th_rank": "순위",
+      "th_id": "ID",
+      "th_combo": "주장 3인 조합",
+      "th_ratio": "비율",
+      "th_win_atk": "공격 승률",
+      "th_win_def": "방어 승률",
+      "th_surv": "아군 평균 생존 (보 / 기 / 궁)",
+      "th_esurv": "적군 생존",
+      "th_delta": "6세대 기준 대비",
+      "tag_gen7full": "7세대 풀",
+      "tag_gen7x2": "7세대×2",
+      "tag_gen7x1": "7세대×1",
+      "tag_gen6": "6세대 기존",
+      "tag_garrison": "주둔 특화",
+      "base_lbl": "기준",
+      "ratio_prefix": "비율 ",
+      "win_rate_lbl": "승률",
+      "inf_surv": "보병 생존",
+      "cav_surv": "기병 생존",
+      "arc_surv": "궁병 생존",
+      "troop_unit": "명",
+      "inf_s": "보",
+      "cav_s": "기",
+      "arc_s": "궁"
+    },
+    "cols": {
+      "kicker": "Deep Dive",
+      "title": "메타 통설 vs 실측 데이터 3대 칼럼",
+      "sub": "왜 기존 통설과 시뮬레이션 실측에 차이가 생겼을까?",
+      "myth_lbl": "📣 흔한 메타 통설",
+      "myth3_lbl": "📣 기존 표준 비율",
+      "fact_lbl": "📊 실측 데이터",
+      "fact1_lbl": "📊 실측 데이터 (48/4/48)",
+      "c1_title": "최강 집결 주장: 전용장비 일치 vs 7세대 기초 체급",
+      "c1_myth": "집결 전용장비(+15%) 일치가 최우선이라 트리톤+에이바+양이 정석이며, 방어형 찰스·위우는 공격에 부적합하다는 인식이 강함.",
+      "c1_fact_html": "<strong>찰스+에이바+위우(65%)</strong>가 압도적 1위. 트리톤 전열끼리 비교해도 48/4/48에서 <strong>위우(42%) > 양(33%)</strong>으로 역전.",
+      "c1_take_html": "<strong>분석:</strong> 7세대의 공방 +110.5%·전용 기본 +27%와 고배율 스킬 합산이 양의 집결 +15%를 상회합니다. 특히 찰스는 공격 보병 생존 수가 트리톤의 약 5배에 달합니다.",
+      "c2_title": "방어 최적해의 이원화: 연속 주둔 vs 동수 1:1 방어",
+      "c2_myth": "왕성·요새 주둔은 항상 60/40/0 또는 70/30/0 + 찰스/소피아/위우가 정석.",
+      "c2_fact_html": "노궁병 주둔은 통설대로 <strong>찰스/소피아/위우(77~82%)</strong>가 1위지만, 20만 동수 1:1(50/20/30)에서는 <strong>찰스/에이바/위우가 100%</strong>(소피아 99%).",
+      "c2_take_html": "<strong>활용:</strong> 다단 집결을 막는 왕성 주둔은 보병 고갈 방지를 위해 <strong>60/40/0·70/30/0+소피아</strong>가 정석이며, 단발 동수 방어는 <strong>50/20/30</strong>이 압도적입니다.",
+      "c3_title": "60/40/0 주둔 상대로 48/4/48이 +17~22% 급등하는 이유",
+      "c3_myth": "공격 시 밸런스형 50/20/30이나 50/15/35가 널리 쓰여 왔음.",
+      "c3_fact_html": "<strong>48/4/48</strong> 적용 시 7세대 풀 44%→<strong>65%</strong>, 트리톤/에이바/위우 20%→<strong>42%</strong>, 양 조합 16%→<strong>33%</strong>로 전 조합 대폭 상승.",
+      "c3_take_html": "<strong>분석:</strong> 적 60/40/0 주둔에는 궁병이 없으므로 기병을 4%로 최소화하고 궁병에 48%를 몰아주면 보병이 버티는 동안 후열 화력이 극대화됩니다."
+    },
+    "road": {
+      "kicker": "Action Plan",
+      "title": "6세대 풀육성 기준 단계별 교체 로드맵",
+      "sub": "영웅을 1명씩 교체할 때의 승률 점프 시각화",
+      "s1_badge": "최우선 STEP 1 (룰렛 영웅)",
+      "s1_title": "① 위우(궁병) 최우선 영입",
+      "s1_desc_html": "궁병 1명만 교체해도 방어 승률이 <strong>6% → 52%(60/40/0), 15% → 80%(50/20/30)</strong>로 급변. 가성비 최강이며 에이바와 조합 시 공격에서도 양을 추월(42%)합니다.",
+      "s2_badge": "최우선 STEP 2 (공격 기폭제)",
+      "s2_title": "② 에이바(기병)로 공격력 본격 해방",
+      "s2_desc_html": "에이바 교체로 7세대 주둔 상대 공격 승률이 <strong>0% → 33~42%</strong>로 도약하며, 50/20/30 100% 방어의 핵심이 됩니다.",
+      "s3_badge": "최종 완성 STEP 3 (공수 완성)",
+      "s3_title": "③ 찰스(보병)로 공수 모두 최상위권 완성",
+      "s3_desc_html": "보병을 찰스로 업그레이드하면 48/4/48 공격 <strong>65%</strong>, 노궁병 주둔 <strong>77~82%</strong>, 동수 방어 <strong>99~100%</strong>에 도달합니다.",
+      "chart_title": "단계별 교체에 따른 승률 상승 추이 (%)",
+      "chart_note": "6세대 기존 → +위우 → +에이바 → +찰스 (전 지점 실측 데이터 기준)",
+      "x0": [
+        "Step 0",
+        "6세대 기존"
+      ],
+      "x1": [
+        "Step 1",
+        "+위우"
+      ],
+      "x2": [
+        "Step 2",
+        "+에이바"
+      ],
+      "x3": [
+        "Step 3",
+        "+찰스"
+      ],
+      "l1": "최고 공격 승률 (48/4/48)",
+      "l2": "노궁병 주둔 최대 승률 (60/40/0 또는 70/30/0)",
+      "l3": "20만 동수 방어 승률 (50/20/30)"
+    },
+    "author": {
+      "kicker": "Author & Channel",
+      "title": "작성자 소개 및 공식 YouTube 채널 안내",
+      "sub": "※본 아티클은 웹 전용 독자 검증 리포트입니다 (영상 미공개)",
+      "h2": "고리폰 | 숫자로 푸는 킹샷 전략 (@ゴリポン-x1t)",
+      "p": "본 기사는 웹 한정으로 공개하는 독자 시뮬레이션 검증 리포트입니다. YouTube 채널에서는 전투 메커니즘, 곰 사냥, 각종 이벤트의 수치 공략 영상을 제공하고 있습니다.",
+      "cta": "YouTube 채널 보기 ↗"
+    },
+    "footer": {
+      "brand": "집필·검증: 고리폰 (숫자로 푸는 킹샷 전략)",
+      "yt": "YouTube 채널 ↗",
+      "p1": "킹샷 6세대 vs 7세대 영웅 PvP 24패턴 시뮬레이션 가이드 (각 100전 평균・웹 오리지널)",
+      "p2": "※본 데이터는 공격측·방어측 모두 완전히 동일한 기본 스탯 버프(T11・20만 vs 20만)로 진행한 시뮬레이터 평균값입니다. 실전에서는 스탯 편중, 병종 밸런스, 확률 스킬 편차 및 업데이트에 따라 결과가 다소 달라질 수 있습니다."
+    }
+  }
+};
+
+    const HERO_IMG = {
+      Triton:  './assets/triton.png',
+      Sophia:  './assets/sophia.png',
+      Yang:    './assets/yang.png',
+      Charles: './assets/charles.png',
+      Ava:     './assets/ava.png',
+      Weewoo:  './assets/wee-woo.png'
+    };
+
+    const SIM_DATA = {
+      attack: {
+        enemyHeroes: ['Charles', 'Sophia', 'Weewoo'],
+        ratios: ['ALL', '48/4/48', '50/15/35', '50/20/30'],
+        combos: [
+          { key: 'Charles/Ava/Weewoo', tagKey: 'tag_gen7full', heroes: ['Charles', 'Ava', 'Weewoo'] },
+          { key: 'Triton/Ava/Weewoo',  tagKey: 'tag_gen7x2',   heroes: ['Triton', 'Ava', 'Weewoo'] },
+          { key: 'Triton/Ava/Yang',    tagKey: 'tag_gen7x1',   heroes: ['Triton', 'Ava', 'Yang'] },
+          { key: 'Triton/Sophia/Yang', tagKey: 'tag_gen6',     heroes: ['Triton', 'Sophia', 'Yang'] }
+        ],
+        results: [
+          { id: 'H4-R3', combo: 'Charles/Ava/Weewoo', heroes: ['Charles', 'Ava', 'Weewoo'], ratio: '48/4/48',  win: 65, surv: 38032, detail: [11850, 5200, 20981], enemySurv: 24041, delta: '+65%', isBase: false },
+          { id: 'H4-R2', combo: 'Charles/Ava/Weewoo', heroes: ['Charles', 'Ava', 'Weewoo'], ratio: '50/15/35', win: 51, surv: 30174, detail: [9344, 14580, 6250],  enemySurv: 34317, delta: '+51%', isBase: false },
+          { id: 'H4-R1', combo: 'Charles/Ava/Weewoo', heroes: ['Charles', 'Ava', 'Weewoo'], ratio: '50/20/30', win: 44, surv: 27104, detail: [5687, 16713, 4703],  enemySurv: 38631, delta: '+44%', isBase: false },
+          { id: 'H3-R3', combo: 'Triton/Ava/Weewoo',  heroes: ['Triton', 'Ava', 'Weewoo'],  ratio: '48/4/48',  win: 42, surv: 19836, detail: [2289, 2109, 15438],  enemySurv: 41019, delta: '+42%', isBase: false },
+          { id: 'H2-R3', combo: 'Triton/Ava/Yang',    heroes: ['Triton', 'Ava', 'Yang'],    ratio: '48/4/48',  win: 33, surv: 16628, detail: [2062, 1762, 12804],  enemySurv: 58971, delta: '+33%', isBase: false },
+          { id: 'H2-R2', combo: 'Triton/Ava/Yang',    heroes: ['Triton', 'Ava', 'Yang'],    ratio: '50/15/35', win: 26, surv: 14545, detail: [1087, 6470, 6989],   enemySurv: 62960, delta: '+26%', isBase: false },
+          { id: 'H3-R2', combo: 'Triton/Ava/Weewoo',  heroes: ['Triton', 'Ava', 'Weewoo'],  ratio: '50/15/35', win: 25, surv: 14106, detail: [1678, 6290, 6139],   enemySurv: 59630, delta: '+25%', isBase: false },
+          { id: 'H3-R1', combo: 'Triton/Ava/Weewoo',  heroes: ['Triton', 'Ava', 'Weewoo'],  ratio: '50/20/30', win: 20, surv: 11535, detail: [762, 6383, 4390],    enemySurv: 62946, delta: '+20%', isBase: false },
+          { id: 'H2-R1', combo: 'Triton/Ava/Yang',    heroes: ['Triton', 'Ava', 'Yang'],    ratio: '50/20/30', win: 16, surv: 8683,  detail: [521, 4785, 3377],    enemySurv: 76059, delta: '+16%', isBase: false },
+          { id: 'H1-R1', combo: 'Triton/Sophia/Yang', heroes: ['Triton', 'Sophia', 'Yang'], ratio: '50/20/30', win: 0,  surv: 0,     detail: [0, 0, 0],            enemySurv: 112193, delta: '', isBase: true },
+          { id: 'H1-R2', combo: 'Triton/Sophia/Yang', heroes: ['Triton', 'Sophia', 'Yang'], ratio: '50/15/35', win: 0,  surv: 0,     detail: [0, 0, 0],            enemySurv: 115115, delta: '', isBase: true },
+          { id: 'H1-R3', combo: 'Triton/Sophia/Yang', heroes: ['Triton', 'Sophia', 'Yang'], ratio: '48/4/48',  win: 0,  surv: 0,     detail: [0, 0, 0],            enemySurv: 119258, delta: '', isBase: true }
+        ]
+      },
+      defense: {
+        enemyHeroes: ['Triton', 'Ava', 'Yang'],
+        ratios: ['ALL', '50/20/30', '60/40/0', '70/30/0'],
+        combos: [
+          { key: 'Charles/Sophia/Weewoo', tagKey: 'tag_garrison', heroes: ['Charles', 'Sophia', 'Weewoo'] },
+          { key: 'Charles/Ava/Weewoo',    tagKey: 'tag_gen7full', heroes: ['Charles', 'Ava', 'Weewoo'] },
+          { key: 'Triton/Sophia/Weewoo',  tagKey: 'tag_gen7x1',   heroes: ['Triton', 'Sophia', 'Weewoo'] },
+          { key: 'Triton/Sophia/Yang',    tagKey: 'tag_gen6',     heroes: ['Triton', 'Sophia', 'Yang'] }
+        ],
+        results: [
+          { id: 'D4-R3', combo: 'Charles/Ava/Weewoo',    heroes: ['Charles', 'Ava', 'Weewoo'],    ratio: '50/20/30', win: 100, surv: 110332, detail: [31933, 40000, 38399], enemySurv: 0,     delta: '+85%', isBase: false },
+          { id: 'D2-R3', combo: 'Charles/Sophia/Weewoo', heroes: ['Charles', 'Sophia', 'Weewoo'], ratio: '50/20/30', win: 99,  surv: 100119, detail: [25722, 39028, 35369], enemySurv: 600,   delta: '+84%', isBase: false },
+          { id: 'D2-R2', combo: 'Charles/Sophia/Weewoo', heroes: ['Charles', 'Sophia', 'Weewoo'], ratio: '70/30/0',  win: 82,  surv: 68667,  detail: [22495, 46172, 0],     enemySurv: 9932,  delta: '+79%', isBase: false },
+          { id: 'D3-R3', combo: 'Triton/Sophia/Weewoo',  heroes: ['Triton', 'Sophia', 'Weewoo'],  ratio: '50/20/30', win: 80,  surv: 61308,  detail: [9528, 27393, 24387],  enemySurv: 8254,  delta: '+65%', isBase: false },
+          { id: 'D2-R1', combo: 'Charles/Sophia/Weewoo', heroes: ['Charles', 'Sophia', 'Weewoo'], ratio: '60/40/0',  win: 77,  surv: 71423,  detail: [15803, 55620, 0],     enemySurv: 11998, delta: '+71%', isBase: false },
+          { id: 'D4-R1', combo: 'Charles/Ava/Weewoo',    heroes: ['Charles', 'Ava', 'Weewoo'],    ratio: '60/40/0',  win: 67,  surv: 52791,  detail: [7030, 45762, 0],      enemySurv: 19984, delta: '+61%', isBase: false },
+          { id: 'D4-R2', combo: 'Charles/Ava/Weewoo',    heroes: ['Charles', 'Ava', 'Weewoo'],    ratio: '70/30/0',  win: 67,  surv: 51627,  detail: [12904, 38722, 0],     enemySurv: 19012, delta: '+64%', isBase: false },
+          { id: 'D3-R1', combo: 'Triton/Sophia/Weewoo',  heroes: ['Triton', 'Sophia', 'Weewoo'],  ratio: '60/40/0',  win: 52,  surv: 40175,  detail: [6167, 34008, 0],      enemySurv: 37995, delta: '+46%', isBase: false },
+          { id: 'D3-R2', combo: 'Triton/Sophia/Weewoo',  heroes: ['Triton', 'Sophia', 'Weewoo'],  ratio: '70/30/0',  win: 49,  surv: 32897,  detail: [5748, 27149, 0],      enemySurv: 35064, delta: '+46%', isBase: false },
+          { id: 'D1-R3', combo: 'Triton/Sophia/Yang',    heroes: ['Triton', 'Sophia', 'Yang'],    ratio: '50/20/30', win: 15,  surv: 7400,   detail: [278, 3268, 3855],     enemySurv: 62638, delta: '', isBase: true },
+          { id: 'D1-R1', combo: 'Triton/Sophia/Yang',    heroes: ['Triton', 'Sophia', 'Yang'],    ratio: '60/40/0',  win: 6,   surv: 1761,   detail: [0, 1761, 0],          enemySurv: 89015, delta: '', isBase: true },
+          { id: 'D1-R2', combo: 'Triton/Sophia/Yang',    heroes: ['Triton', 'Sophia', 'Yang'],    ratio: '70/30/0',  win: 3,   surv: 1213,   detail: [85, 1127, 0],         enemySurv: 92013, delta: '', isBase: true }
+        ]
+      }
+    };
+
+    let currentLang = 'ja';
+    let currentMode = 'attack';
+    let currentRatio = 'ALL';
+    let winChartInstance = null;
+    let survChartInstance = null;
+    let roadmapChartInstance = null;
+
+    function getByPath(obj, path) {
+      return path.split('.').reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : ''), obj);
+    }
+
+    function t(path) {
+      return getByPath(I18N_BUNDLES[currentLang] || I18N_BUNDLES.ja, path);
+    }
+
+    function fmtNum(n) {
+      return n.toLocaleString('en-US');
+    }
+
+    function heroName(key) {
+      return t('heroes.' + key) || key;
+    }
+
+    function comboText(heroes) {
+      return heroes.map(heroName).join(' / ');
+    }
+
+    function shortComboText(heroes) {
+      return heroes.map(heroName).join('·');
+    }
+
+    function winBarColor(win) {
+      if (win >= 65) return 'linear-gradient(90deg, #22c55e, #10b981)';
+      if (win >= 40) return 'linear-gradient(90deg, #f59e0b, #fbbf24)';
+      if (win >= 15) return 'linear-gradient(90deg, #38bdf8, #3b82f6)';
+      return 'linear-gradient(90deg, #64748b, #475569)';
+    }
+
+    function setLanguage(lang, updateUrl = true) {
+      if (!I18N_BUNDLES[lang]) lang = 'ja';
+      currentLang = lang;
+      const b = I18N_BUNDLES[lang];
+
+      document.documentElement.lang = b.meta.lang;
+      document.documentElement.dir = b.meta.dir;
+      document.title = b.meta.title;
+      document.getElementById('langSelect').value = lang;
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', lang);
+          window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('[data-t]').forEach(el => {
+        el.textContent = getByPath(b, el.getAttribute('data-t'));
+      });
+      document.querySelectorAll('[data-th]').forEach(el => {
+        el.innerHTML = getByPath(b, el.getAttribute('data-th'));
+      });
+
+      renderDashboard();
+      renderRoadmapChart();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      currentRatio = 'ALL';
+      document.getElementById('tab-attack').classList.toggle('active', mode === 'attack');
+      document.getElementById('tab-defense').classList.toggle('active', mode === 'defense');
+      document.getElementById('tab-attack').setAttribute('aria-selected', mode === 'attack');
+      document.getElementById('tab-defense').setAttribute('aria-selected', mode === 'defense');
+      renderDashboard();
+    }
+
+    function setRatioFilter(ratio) {
+      currentRatio = ratio;
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const ds = SIM_DATA[currentMode];
+      const d = I18N_BUNDLES[currentLang].dash;
+
+      const filterEl = document.getElementById('ratioFilters');
+      filterEl.innerHTML = `<span class="filter-label">${d.filter_lbl}</span>` + ds.ratios.map(r => {
+        const label = r === 'ALL' ? d.filter_all : r;
+        const active = r === currentRatio ? 'active' : '';
+        return `<button class="filter-btn ${active}" onclick="setRatioFilter('${r}')">${label}</button>`;
+      }).join('');
+
+      const enemyImgs = ds.enemyHeroes.map(h => `<img src="${HERO_IMG[h]}" alt="${heroName(h)}" />`).join('');
+      const enemyText = currentMode === 'attack' ? d.enemy_atk : d.enemy_def;
+      document.getElementById('enemyBanner').innerHTML = `
+        <span class="enemy-badge">${d.enemy_badge}</span>
+        <div class="avatar-stack">${enemyImgs}</div>
+        <span>${enemyText}</span>
+      `;
+
+      document.getElementById('thWinRate').textContent = currentMode === 'attack' ? d.th_win_atk : d.th_win_def;
+      document.getElementById('winChartTitle').textContent = currentMode === 'attack' ? d.win_title_atk : d.win_title_def;
+
+      const filtered = currentRatio === 'ALL' ? ds.results : ds.results.filter(r => r.ratio === currentRatio);
+      const tbody = document.getElementById('rankingBody');
+      tbody.innerHTML = filtered.map((row, idx) => {
+        const rank = idx + 1;
+        const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+        const trClass = rank <= 3 && !row.isBase ? 'rank-top' : row.isBase ? 'rank-base' : '';
+        const imgs = row.heroes.map(h => `<img src="${HERO_IMG[h]}" alt="${heroName(h)}" />`).join('');
+        const comboObj = ds.combos.find(c => c.key === row.combo);
+        const tag = comboObj ? d[comboObj.tagKey] : '';
+        const deltaClass = row.isBase ? 'delta-base' : 'delta-pos';
+        const deltaLabel = row.isBase ? d.base_lbl : row.delta;
+
+        return `
+          <tr class="${trClass}">
+            <td><span class="rank-badge ${rankClass} mono">${rank}</span></td>
+            <td class="mono" style="color:#94a3b8;font-size:0.78rem;">${row.id}</td>
+            <td>
+              <div class="hero-combo">
+                <div class="avatar-stack">${imgs}</div>
+                <div class="combo-text">
+                  <span class="combo-names">${comboText(row.heroes)}</span>
+                  <span class="combo-sub">${tag}</span>
+                </div>
+              </div>
+            </td>
+            <td><span class="ratio-pill mono">${row.ratio}</span></td>
+            <td>
+              <div class="win-bar-wrap">
+                <div class="win-bar-head mono">${row.win}%</div>
+                <div class="win-bar-track">
+                  <div class="win-bar-fill" style="width:${row.win}%;background:${winBarColor(row.win)};"></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="mono" style="font-weight:700;">${fmtNum(row.surv)}</div>
+              <div class="troop-breakdown mono">${d.inf_s} ${fmtNum(row.detail[0])} / ${d.cav_s} ${fmtNum(row.detail[1])} / ${d.arc_s} ${fmtNum(row.detail[2])}</div>
+            </td>
+            <td class="mono" style="color:#cbd5e1;">${fmtNum(row.enemySurv)}</td>
+            <td><span class="delta-badge ${deltaClass} mono">${deltaLabel}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      renderWinChart(ds, d);
+      renderSurvivorChart(filtered, d);
+    }
+
+    function renderWinChart(ds, d) {
+      const ctx = document.getElementById('winRateChart').getContext('2d');
+      if (winChartInstance) winChartInstance.destroy();
+
+      const ratios = ds.ratios.filter(r => r !== 'ALL');
+      const palette = currentMode === 'attack' ? ['#f59e0b', '#38bdf8', '#94a3b8'] : ['#22c55e', '#38bdf8', '#a78bfa'];
+      const labels = ds.combos.map(c => c.heroes.map(heroName));
+
+      const datasets = ratios.map((ratio, i) => ({
+        label: `${d.ratio_prefix}${ratio}`,
+        data: ds.combos.map(c => {
+          const hit = ds.results.find(r => r.combo === c.key && r.ratio === ratio);
+          return hit ? hit.win : 0;
+        }),
+        backgroundColor: palette[i],
+        borderRadius: 6,
+        maxBarThickness: 28
+      }));
+
+      winChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: '#cbd5e1', font: { size: 11, weight: 'bold' }, boxWidth: 12 } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${d.win_rate_lbl} ${ctx.parsed.y}%` } }
+          },
+          scales: {
+            x: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } },
+            y: { beginAtZero: true, max: 100, ticks: { color: '#94a3b8', callback: v => v + '%' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+          }
+        }
+      });
+    }
+
+    function renderSurvivorChart(rows, d) {
+      const ctx = document.getElementById('survivorChart').getContext('2d');
+      if (survChartInstance) survChartInstance.destroy();
+
+      const topRows = rows.slice(0, 8);
+      const labels = topRows.map(r => `${shortComboText(r.heroes)} (${r.ratio})`);
+
+      survChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: d.inf_surv, data: topRows.map(r => r.detail[0]), backgroundColor: '#38bdf8', borderRadius: 3 },
+            { label: d.cav_surv, data: topRows.map(r => r.detail[1]), backgroundColor: '#f59e0b', borderRadius: 3 },
+            { label: d.arc_surv, data: topRows.map(r => r.detail[2]), backgroundColor: '#f43f5e', borderRadius: 3 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: '#cbd5e1', font: { size: 11, weight: 'bold' }, boxWidth: 12 } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.x.toLocaleString('en-US')}${d.troop_unit}` } }
+          },
+          scales: {
+            x: { stacked: true, ticks: { color: '#94a3b8', callback: v => (v / 1000) + 'k' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            y: { stacked: true, ticks: { color: '#e2e8f0', font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderRoadmapChart() {
+      const ctx = document.getElementById('roadmapChart').getContext('2d');
+      if (roadmapChartInstance) roadmapChartInstance.destroy();
+      const rd = I18N_BUNDLES[currentLang].road;
+
+      roadmapChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: [rd.x0, rd.x1, rd.x2, rd.x3],
+          datasets: [
+            { label: rd.l1, data: [0, null, 42, 65], spanGaps: true, borderColor: '#f97316', backgroundColor: 'rgba(249, 115, 22, 0.16)', borderWidth: 3, pointRadius: 5, tension: 0.25, fill: true },
+            { label: rd.l2, data: [6, 52, 52, 82], borderColor: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.1)', borderWidth: 3, pointRadius: 5, tension: 0.25, fill: false },
+            { label: rd.l3, data: [15, 80, 80, 100], borderColor: '#22c55e', backgroundColor: 'rgba(34, 197, 94, 0.1)', borderWidth: 3, pointRadius: 5, tension: 0.25, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11, weight: 'bold' }, padding: 14 } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+          },
+          scales: {
+            x: { ticks: { color: '#e2e8f0', font: { size: 11, weight: 'bold' } }, grid: { color: 'rgba(148,163,184,0.1)' } },
+            y: { beginAtZero: true, max: 105, ticks: { color: '#94a3b8', callback: v => v + '%' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+          }
+        }
+      });
+    }
+
+    // Boot with ?lang= parameter
+    (function init() {
+      let lang = 'ja';
+      try {
+        const p = new URLSearchParams(window.location.search).get('lang');
+        if (p && I18N_BUNDLES[p]) lang = p;
+      } catch (e) {}
+      setLanguage(lang, false);
+    })();
+  </script>
+</body>
+</html>
