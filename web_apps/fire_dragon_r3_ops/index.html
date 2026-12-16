@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>【作戦提案書】炎竜の覇者 Twin Crystal（双晶作戦）#898 [MIT] × 海外同盟</title>
+  <style>
+    :root {
+      --bg-dark: #0d111a;
+      --card-bg: #151b28;
+      --card-border: #2a344a;
+      --accent-red: #ef4444;
+      --accent-gold: #f59e0b;
+      --accent-cyan: #06b6d4;
+      --accent-green: #22c55e;
+      --accent-purple: #a855f7;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.65;
+      padding: 12px;
+    }
+    [dir="rtl"] body { font-family: "Segoe UI", "Tahoma", "Arial", sans-serif; }
+    .doc-wrap { max-width: 1180px; margin: 0 auto; }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      background: #111827; border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+      position: sticky; top: 8px; z-index: 50;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+    .top-brand { font-weight: 900; font-size: 0.95rem; color: #fbbf24; }
+    .lang-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-btn {
+      border: 1px solid #4b5563; background: #1f2937; color: #e5e7eb;
+      padding: 5px 11px; border-radius: 6px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: #fbbf24; color: #fbbf24; }
+    .lang-btn.active { background: #fbbf24; color: #111; border-color: #fbbf24; }
+    .print-btn {
+      border: 1px solid #06b6d4; background: rgba(6,182,212,0.15); color: #67e8f9;
+      padding: 5px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; border-radius: 16px; overflow: hidden;
+      border: 2px solid #f59e0b; margin-bottom: 16px; min-height: 280px;
+      display: flex; align-items: flex-end; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; filter: brightness(0.45) contrast(1.15);
+    }
+    .hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(13,17,26,0.2) 0%, rgba(13,17,26,0.92) 85%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 24px 26px; width: 100%; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 900; }
+    .pill-gold { background: #f59e0b; color: #111; }
+    .pill-red { background: #dc2626; color: #fff; }
+    .pill-cyan { background: #0891b2; color: #fff; }
+    .hero h1 { font-size: 1.95rem; font-weight: 900; line-height: 1.25; margin-bottom: 8px; text-shadow: 0 3px 10px rgba(0,0,0,0.8); }
+    .hero p { font-size: 0.93rem; color: #e5e7eb; max-width: 940px; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 760px) { .kpi-strip { grid-template-columns: 1fr; } .hero h1 { font-size: 1.4rem; } }
+    .kpi-card {
+      background: rgba(17,24,39,0.88); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px; padding: 10px 14px;
+    }
+    .kpi-card .k-lbl { font-size: 0.76rem; color: #fbbf24; font-weight: 800; }
+    .kpi-card .k-val { font-size: 0.98rem; font-weight: 900; margin-top: 2px; }
+
+    /* Proposal / Draft Notice Box */
+    .draft-notice {
+      background: linear-gradient(135deg, rgba(6,182,212,0.14), rgba(30,41,59,0.95));
+      border: 2px solid #06b6d4;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .draft-notice-title {
+      font-size: 1rem; font-weight: 900; color: #67e8f9; margin-bottom: 5px;
+    }
+
+    /* Section Card */
+    .sec {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #2a344a;
+      padding-bottom: 10px; margin-bottom: 16px;
+    }
+    .sec-title {
+      font-size: 1.26rem; font-weight: 900; color: #fff;
+      border-inline-start: 5px solid var(--accent-gold); padding-inline-start: 10px;
+    }
+    .sec-sub {
+      font-size: 0.78rem; font-weight: 800; background: #1f2937;
+      color: #93c5fd; padding: 4px 10px; border-radius: 6px; border: 1px solid #374151;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .img-card { background: #0f1522; border: 1px solid #2e3a52; border-radius: 10px; overflow: hidden; }
+    .img-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .img-card.tall img { height: 245px; }
+    .img-card.contain img { object-fit: contain; background: #0a0e17; padding: 8px; height: 180px; }
+    .img-cap { padding: 8px 12px; font-size: 0.8rem; color: #d1d5db; font-weight: 700; border-top: 1px solid #243047; }
+
+    /* Battlefield Visual Zone Map — LTR fixed so NW/NE/SW/SE compass never mirrors in RTL */
+    .zone-map {
+      direction: ltr;
+      background: radial-gradient(circle at 50% 50%, rgba(220,38,38,0.28) 0%, rgba(15,23,42,0.95) 60%);
+      border: 2px solid #334155; border-radius: 12px; padding: 16px;
+      display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-rows: auto auto auto;
+      gap: 10px; align-items: center; text-align: center;
+    }
+    .zone-map .sn-t, .zone-map .sn-s, .zone-map .pn-t, .zone-map .pn-s, .zone-map .map-note {
+      unicode-bidi: plaintext;
+    }
+    .spire-node { background: rgba(34,197,94,0.14); border: 2px solid #22c55e; border-radius: 10px; padding: 8px; }
+    .spire-node img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 4px; display: block; }
+    .spire-node .sn-t { font-size: 0.82rem; font-weight: 900; color: #86efac; }
+    .spire-node .sn-s { font-size: 0.72rem; color: #d1d5db; }
+    .palace-node {
+      grid-column: 2; grid-row: 2;
+      background: rgba(220,38,38,0.22); border: 3px dashed #ef4444; border-radius: 14px; padding: 12px;
+    }
+    .palace-node img { width: 100%; height: 96px; object-fit: contain; background: rgba(0,0,0,0.3); border-radius: 8px; margin-bottom: 6px; padding: 4px; }
+    .palace-node .pn-t { font-size: 0.92rem; font-weight: 900; color: #fca5a5; }
+    .palace-node .pn-s { font-size: 0.75rem; color: #fecaca; }
+
+    /* Leader Cards */
+    .leader-card { background: #111827; border: 2px solid #374151; border-radius: 12px; padding: 14px; }
+    .leader-card.la { border-color: #f59e0b; }
+    .leader-card.lb { border-color: #06b6d4; }
+    .leader-card.lc { border-color: #a855f7; }
+    .l-badge { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 900; margin-bottom: 6px; }
+    .la .l-badge { background: #f59e0b; color: #111; }
+    .lb .l-badge { background: #06b6d4; color: #111; }
+    .lc .l-badge { background: #a855f7; color: #fff; }
+    .l-name { font-size: 1.12rem; font-weight: 900; margin-bottom: 4px; }
+    .l-stat { font-size: 0.81rem; color: #fde68a; font-weight: 800; margin-bottom: 6px; }
+    .l-desc { font-size: 0.82rem; color: #d1d5db; }
+
+    /* 5-Hour Pet Gantt Chart (10 half-hour slots: 12:00..17:00 UTC) */
+    .gantt-wrap { background: #0f1522; border: 1px solid #2e3a52; border-radius: 12px; padding: 14px; overflow-x: auto; }
+    .gantt-grid {
+      direction: ltr;
+      min-width: 720px;
+      display: grid;
+      grid-template-columns: 165px repeat(10, 1fr);
+      gap: 5px;
+      align-items: center;
+    }
+    .g-head {
+      text-align: center; font-size: 0.74rem; font-weight: 900;
+      background: #1e293b; padding: 6px 2px; border-radius: 6px; color: #93c5fd;
+      grid-column: span 2;
+    }
+    .g-head.peak { background: #7c2d12; color: #fde047; border: 1px solid #f59e0b; }
+    .g-head.cease-h { grid-column: span 1; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; font-size: 0.68rem; }
+    .g-head.half-h { grid-column: span 1; font-size: 0.72rem; }
+    .g-lbl { font-size: 0.8rem; font-weight: 900; color: #f3f4f6; }
+    .g-track {
+      grid-column: 2 / span 10;
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px;
+      background: rgba(255,255,255,0.03); padding: 4px 0; border-radius: 6px;
+    }
+    .g-bar { padding: 7px 6px; border-radius: 7px; font-size: 0.76rem; font-weight: 900; text-align: center; color: #fff; }
+    .gb-c { grid-column: 1 / span 4; background: linear-gradient(90deg, #7e22ce, #a855f7); }
+    .gb-b { grid-column: 5 / span 4; background: linear-gradient(90deg, #0284c7, #06b6d4); }
+    .gb-a { grid-column: 7 / span 3; background: linear-gradient(90deg, #dc2626, #f59e0b); border: 2px solid #fde047; }
+    .gb-stop { grid-column: 10 / span 1; background: repeating-linear-gradient(-45deg, #7f1d1d, #7f1d1d 6px, #450a0a 6px, #450a0a 12px); border: 1px dashed #ef4444; color: #fecaca; font-size: 0.68rem; padding: 7px 2px; }
+
+    /* 60-Min Cycle Timeline */
+    .cycle-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 820px) { .cycle-steps { grid-template-columns: 1fr; } }
+    .c-step { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; text-align: center; }
+    .c-step.attack { border-color: #ef4444; background: rgba(239,68,68,0.1); }
+    .c-step.protect { border-color: #22c55e; background: rgba(34,197,94,0.1); }
+    .c-time { font-size: 0.92rem; font-weight: 900; color: #fbbf24; margin-bottom: 4px; }
+    .c-act { font-size: 0.81rem; font-weight: 800; }
+
+    /* Stop / Go Signal Cards */
+    .sig-box { border-radius: 12px; padding: 14px 16px; }
+    .sig-stop { background: rgba(220,38,38,0.14); border: 2px solid #ef4444; }
+    .sig-go { background: rgba(34,197,94,0.12); border: 2px solid #22c55e; }
+    .sig-title { font-size: 1rem; font-weight: 900; margin-bottom: 8px; }
+    .sig-stop .sig-title { color: #fca5a5; }
+    .sig-go .sig-title { color: #86efac; }
+    .sig-box ul { padding-inline-start: 18px; font-size: 0.84rem; }
+    .sig-box li { margin-bottom: 6px; }
+
+    /* Danger Infirmary Box */
+    .danger-card {
+      background: linear-gradient(135deg, rgba(127,29,29,0.55), rgba(17,24,39,0.95));
+      border: 2px solid #ef4444; border-radius: 12px; padding: 16px;
+      display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center;
+    }
+    @media (max-width: 600px) { .danger-card { grid-template-columns: 1fr; text-align: center; } }
+    .danger-card img { width: 100px; height: 100px; object-fit: contain; margin: 0 auto; }
+
+    .comm-code {
+      background: #0a0f1c; border: 1px solid #06b6d4; color: #67e8f9;
+      font-family: Consolas, monospace; padding: 10px 14px; border-radius: 8px;
+      font-size: 0.88rem; margin-top: 10px; direction: ltr; text-align: left;
+    }
+
+    /* Reward Table */
+    .reward-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 820px) { .reward-grid { grid-template-columns: 1fr 1fr; } }
+    .rw-card { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .rw-card .rw-t { font-size: 0.84rem; font-weight: 900; color: #fbbf24; margin-bottom: 4px; }
+    .rw-card .rw-d { font-size: 0.78rem; color: #d1d5db; }
+    .ms-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-bottom: 12px; }
+    .ms-table th, .ms-table td { border: 1px solid #2e3a52; padding: 8px 10px; }
+    .ms-table th { background: #1e293b; color: #93c5fd; font-weight: 900; text-align: center; }
+    .ms-bar-bg { background: #0a0f1c; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 4px; }
+    .ms-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #06b6d4, #f59e0b); }
+    .ms-tier { font-weight: 900; color: #fbbf24; white-space: nowrap; text-align: center; }
+    .ms-pts { font-weight: 900; color: #fff; white-space: nowrap; text-align: end; }
+    .rank-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 760px) { .rank-strip { grid-template-columns: 1fr; } }
+    .rk-pill { background: #111827; border: 1px solid #475569; border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; }
+    .rk-pill strong { color: #fde68a; display: block; margin-bottom: 2px; }
+
+    footer { text-align: center; font-size: 0.78rem; color: var(--text-muted); padding: 14px 0 24px; border-top: 1px solid var(--card-border); }
+
+    /* Print-safe high-contrast override (Opus P2-14 fix) */
+    @media print {
+      .top-bar { display: none !important; }
+      body, .sec, .leader-card, .rw-card, .rk-pill, .c-step, .gantt-wrap, .img-card, .draft-notice, .danger-card {
+        background: #fff !important; color: #111 !important; box-shadow: none !important;
+      }
+      .sec, .leader-card, .rw-card, .rk-pill, .c-step, .img-card, .draft-notice, .danger-card {
+        border: 1px solid #666 !important; break-inside: avoid;
+      }
+      h1, h2, h3, p, li, td, th, div, span, strong {
+        color: #111 !important; text-shadow: none !important;
+      }
+      .hero-bg, .hero-grad { display: none !important; }
+      .hero { min-height: auto !important; border: 2px solid #111 !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="doc-wrap">
+
+  <!-- Sticky Language Switcher -->
+  <nav class="top-bar">
+    <div class="top-brand" data-i18n="nav_brand">🐉 TWIN CRYSTAL 作戦提案書</div>
+    <div class="lang-group">
+      <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">🇯🇵 日本語</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇺🇸 English</button>
+      <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">🇸🇦 العربية</button>
+      <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">🇹🇷 Türkçe</button>
+      <button class="print-btn" onclick="window.print()" data-i18n="print_btn">🖨️ PDF / 印刷</button>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <header class="hero">
+    <img class="hero-bg" src="assets/hero_fire_dragon_03.png" alt="Flame Dragon Tyrant Banner">
+    <div class="hero-grad"></div>
+    <div class="hero-content">
+      <div class="hero-badges">
+        <span class="pill pill-gold" data-i18n="hero_b1">作戦提案：Twin Crystal（主1基＋副牽制）</span>
+        <span class="pill pill-cyan" data-i18n="hero_b2">#898 [MIT] × 海外同盟 合同ドラフト</span>
+        <span class="pill pill-red" data-i18n="hero_b3">メンバー限定・検索除け (noindex)</span>
+      </div>
+      <h1 data-i18n="hero_title">炎竜の覇者 5時間実戦プレイブック案（#889–#953）</h1>
+      <p data-i18n="hero_sub">4.22B / 3.17B の超2強（#924 ACE・#900 K0R）との正面衝突を避け、四隅の晶塔・水晶採集・中堅帯での戦闘で「最小損失 × 最大報酬」を目指す作戦提案書です。</p>
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="k-lbl" data-i18n="kpi1_l">🚫 絶対禁止エリア</div>
+          <div class="k-val" data-i18n="kpi1_v">中央・炎竜宮殿（全フェーズ立入禁止）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-lbl" data-i18n="kpi2_l">🎯 最優先ターゲット</div>
+          <div class="k-val" data-i18n="kpi2_v">四隅の晶塔「主1基確保＋余力時2基目牽制」</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-lbl" data-i18n="kpi3_l">🛡️ 絶対防衛ライン</div>
+          <div class="k-val" data-i18n="kpi3_v">16:30 UTC 停戦・16:20/16:40 二段階点呼</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CAREFUL DRAFT / PROPOSAL NOTICE -->
+  <section class="draft-notice">
+    <div class="draft-notice-title" data-i18n="draft_t">📌 【大切なご案内】本ドキュメントは「作戦提案のたたき台（ドラフト）」です</div>
+    <div data-i18n-html="draft_b"></div>
+  </section>
+
+  <!-- SECTION 1: BATTLEFIELD VISUAL ZONE MAP -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" data-i18n="s1_title">1. 戦場ゾーニング直感マップ（どこを攻め、どこを避けるか）</h2>
+      <span class="sec-sub" data-i18n="s1_sub">宮殿は「肉挽き機」、主戦場は四隅の晶塔（手薄な1基へ集中）！</span>
+    </div>
+    <div class="grid-2">
+      <div class="zone-map">
+        <div class="spire-node">
+          <img src="assets/spire_sanctum.png" alt="Spire NW">
+          <div class="sn-t" data-i18n="sp_nw_t">🎯 北西 (NW) 晶塔</div>
+          <div class="sn-s" data-i18n="sp_nw_s">攻撃バフ系（状況偵察）</div>
+        </div>
+        <div class="map-note" style="font-size:0.77rem; color:#93c5fd; font-weight:800;" data-i18n="map_top_note">⬆️ 外周＝水晶採集＆護衛討伐／4塔のうち最弱の1基へ集中！</div>
+        <div class="spire-node">
+          <img src="assets/spire_shrine.png" alt="Spire NE">
+          <div class="sn-t" data-i18n="sp_ne_t">🎯 北東 (NE) 晶塔</div>
+          <div class="sn-s" data-i18n="sp_ne_s">殺傷バフ系（状況偵察）</div>
+        </div>
+
+        <div class="map-note" style="font-size:0.74rem; color:#86efac; font-weight:800;" data-i18n="map_l_note">🟢 60分周期<br>(争奪30＋保護30)</div>
+        <div class="palace-node">
+          <img src="assets/hero_fire_dragon_01.png" alt="Central Palace">
+          <div class="pn-t" data-i18n="pal_t">🚫 中央：炎竜宮殿（立入禁止）</div>
+          <div class="pn-s" data-i18n="pal_s">シールド不可！#924 ACE vs #900 K0R の肉挽き機</div>
+        </div>
+        <div class="map-note" style="font-size:0.74rem; color:#fca5a5; font-weight:800;" data-i18n="map_r_note">🔴 #924 ACE / #900 K0R<br>見たら即撤退</div>
+
+        <div class="spire-node">
+          <img src="assets/spire_shrine.png" alt="Spire SW">
+          <div class="sn-t" data-i18n="sp_sw_t">🎯 南西 (SW) 晶塔</div>
+          <div class="sn-s" data-i18n="sp_sw_s">防御バフ系（状況偵察）</div>
+        </div>
+        <div class="map-note" style="font-size:0.77rem; color:#fde68a; font-weight:800;" data-i18n="map_bot_note">💎 保護30分は無攻撃で水晶採集＆治療！</div>
+        <div class="spire-node">
+          <img src="assets/spire_sanctum.png" alt="Spire SE">
+          <div class="sn-t" data-i18n="sp_se_t">🎯 南東 (SE) 晶塔</div>
+          <div class="sn-s" data-i18n="sp_se_s">HPバフ系（状況偵察）</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="img-card">
+          <img src="assets/kingdom_map_marches.webp" alt="Kingdom Map Marches">
+          <div class="img-cap" data-i18n="cap_map">🗺️ 戦場イメージ：外周から4塔のうち最弱の晶塔へ同時行軍し、中央溶岩エリア（シールド不可）は回避</div>
+        </div>
+        <div class="img-card">
+          <img src="assets/gathering_crystals.webp" alt="Crystal Gathering">
+          <div class="img-cap" data-i18n="cap_gather">💎 重要仕様：建物に座るだけでは個人ポイント不可！保護中は「竜髄水晶採集＋護衛討伐」で稼ぐ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: RALLY LEADERS (3 LINES PROPOSAL) -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" data-i18n="s2_title">2. ラリーリーダー編成案（実効30名前提・最大3ライン）</h2>
+      <span class="sec-sub" data-i18n="s2_sub">出席ヒアリング後に確定／4ライン以上は人数分散で非推奨</span>
+    </div>
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="leader-card la">
+        <span class="l-badge" data-i18n="la_b">LINE A｜最強主砲（候補）</span>
+        <div class="l-name">👑 リョ〜〜〜朕 (Ryo)</div>
+        <div class="l-stat">PCS 990 ｜ DTV 99.6 ｜ 842.5M</div>
+        <div class="l-desc" data-i18n="la_d">終盤決戦・最強突破候補。開幕ではペットを温存し、15:00–16:30 UTC の最大火力帯で一気に決める案（※出席時間に合わせて調整）。</div>
+      </div>
+      <div class="leader-card lb">
+        <span class="l-badge" data-i18n="lb_b">LINE B｜突破・駐屯（候補）</span>
+        <div class="l-name">⚔️ レッサー (Lesser)</div>
+        <div class="l-stat">PCS 902 ｜ DTV 100.0 ｜ 889.5M</div>
+        <div class="l-desc" data-i18n="lb_d">中盤（14:00–16:00 UTC）の軸候補。DTV 100.0 の最高兵質で同時着弾の2本目・駐屯防衛を担う案。</div>
+      </div>
+      <div class="leader-card lc">
+        <span class="l-badge" data-i18n="lc_b">LINE C｜先鋒・連絡窓口（候補）</span>
+        <div class="l-name">🦅 ERLİK</div>
+        <div class="l-stat">PCS 908 ｜ DTV 95.9 ｜ 706.6M</div>
+        <div class="l-desc" data-i18n="lc_d">開幕（12:00–14:00 UTC）の先鋒＆海外同盟との単一連絡窓口候補。二重指示を防ぎ着弾同期を統括。</div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="img-card contain">
+        <img src="assets/icon_command_rally.webp" alt="Command Center Rally">
+        <div class="img-cap" data-i18n="cap_cmd">🏛️ 控え昇格案：Freyd (867) → たんぽぽ (Tanpopo, 848) は基本参加枠に徹し、A〜C重傷率30%超や不在時に交代</div>
+      </div>
+      <div class="img-card">
+        <img src="assets/rally_formation.webp" alt="Rally Formation">
+        <div class="img-cap" data-i18n="cap_rform">📋 集結編成：リーダー指定の英雄と最良兵種を投入（野良の単発凸は厳禁）</div>
+      </div>
+      <div class="img-card">
+        <img src="assets/formation_ratio.png" alt="Formation Ratio">
+        <div class="img-cap" data-i18n="cap_ratio">⚖️ 兵種比率プリセット：準備時間（11:00 UTC）に攻撃用・駐屯用プリセットを事前登録</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 5-HOUR PET ROTATION GANTT (16:30 CEASEFIRE UNIFIED) -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" data-i18n="s3_title">3. 5時間ペット発動ローテーション案（UTC統一・16:30停戦）</h2>
+      <span class="sec-sub" data-i18n="s3_sub">全員一斉起動NG！15:00–16:00 UTC重複帯＋16:30 UTC完全停戦</span>
+    </div>
+    <div class="grid-2">
+      <div class="gantt-wrap">
+        <div class="gantt-grid">
+          <div class="g-lbl" data-i18n="g_col0">担当 / UTC時刻</div>
+          <div class="g-head">12:00–13:00<br><small>UTC</small></div>
+          <div class="g-head">13:00–14:00<br><small>UTC</small></div>
+          <div class="g-head">14:00–15:00<br><small>UTC</small></div>
+          <div class="g-head peak" data-i18n="g_peak">🔥 15:00–16:00<br><small>最大火力帯</small></div>
+          <div class="g-head half-h">16:00–16:30</div>
+          <div class="g-head cease-h" data-i18n="g_cease">🛑 16:30+<br>停戦</div>
+
+          <div class="g-lbl" data-i18n="g_r1">P1 先鋒 (一般30%)</div>
+          <div class="g-track">
+            <div class="g-bar gb-c" data-i18n="gb_c">ERLİK ＋ 海外3・5位（12:00–14:00）</div>
+            <div class="g-bar gb-stop" data-i18n="gb_stop">停戦</div>
+          </div>
+
+          <div class="g-lbl" data-i18n="g_r2">P2 中盤 (一般30%)</div>
+          <div class="g-track">
+            <div class="g-bar gb-b" data-i18n="gb_b">レッサー (Lesser) ＋ 海外2・4位（14:00–16:00）</div>
+            <div class="g-bar gb-stop" data-i18n="gb_stop">停戦</div>
+          </div>
+
+          <div class="g-lbl" data-i18n="g_r3">P3 決戦 (一般40%)</div>
+          <div class="g-track">
+            <div class="g-bar gb-a" data-i18n="gb_a">🔥 リョ〜〜〜朕 (Ryo) ＋ 海外1位（15:00–16:30実戦）</div>
+            <div class="g-bar gb-stop" data-i18n="gb_stop">完治</div>
+          </div>
+        </div>
+        <p style="font-size:0.81rem; color:#fde68a; margin-top:12px; font-weight:700;" data-i18n="pet_rule"></p>
+      </div>
+      <div class="img-card tall">
+        <img src="assets/hero_fire_dragon_05.png" alt="Peak Firepower Window">
+        <div class="img-cap" data-i18n="cap_pet">🔥 最強エースを開幕で消費せず、15:00–16:00 UTC の重複帯に最大火力を集中し、16:30 UTC で完全停戦！</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SIMULTANEOUS RALLIES & 60-MIN CYCLE -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" data-i18n="s4_title">4. 同時着弾ラリー本数 ＆ 60分サイクル（争奪30＋保護30）同期</h2>
+      <span class="sec-sub" data-i18n="s4_sub">12:00 UTC起点・常時2本/奪取時3本（1〜2秒差）／80%未満は中止</span>
+    </div>
+    <div class="cycle-steps">
+      <div class="c-step">
+        <div class="c-time">:00 – :03</div>
+        <div class="c-act" data-i18n="cs1">🔍 偵察＆敵タグ確認<br>強豪なら即別の塔へ</div>
+      </div>
+      <div class="c-step attack">
+        <div class="c-time">:07:00 / :07:02</div>
+        <div class="c-act" data-i18n="cs2">⚔️ 第1波 同時着弾<br>2本(1+1) or 3本</div>
+      </div>
+      <div class="c-step attack">
+        <div class="c-time">:17:00 / :17:02</div>
+        <div class="c-act" data-i18n="cs3">🔥 第2波 追い打ち<br>水晶スキル連動</div>
+      </div>
+      <div class="c-step attack">
+        <div class="c-time">:27:00 / :27:02</div>
+        <div class="c-act" data-i18n="cs4">🎯 最終奪還（必要時）<br>保護直前の滑り込み</div>
+      </div>
+      <div class="c-step protect">
+        <div class="c-time">:30 – :60 (保護)</div>
+        <div class="c-act" data-i18n="cs5">💎 無攻撃フェーズ<br>水晶採集・護衛・治療</div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="img-card">
+        <img src="assets/rally_cluster_march.webp" alt="Alliance Cluster March">
+        <div class="img-cap" data-i18n="cap_cluster">⚡ 同時着弾：発射時刻ではなく「着弾カウントダウン」で1〜2秒差に合わせる（11:00 UTCにテスト1本）</div>
+      </div>
+      <div class="img-card">
+        <img src="assets/hero_fire_dragon_07.png" alt="Dragon Rally Strike">
+        <div class="img-cap" data-i18n="cap_strike">🎯 5時間目安：合同20〜30本（MIT 10〜15本）。80%未満の3本より、80%以上埋まった2本を厳守！</div>
+      </div>
+      <div class="img-card">
+        <img src="assets/garrison_defense.png" alt="Garrison Defense">
+        <div class="img-cap" data-i18n="cap_garr">🛡️ 占領直後は即座に駐屯補充。ただし強豪のカウンターが見えたら守らず即撤退！</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ABORT TRIGGERS (SERVER-TAGGED TO PREVENT K0R/KOR CONFUSION) -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" data-i18n="s5_title">5. 絶対撤退トリガー（赤信号 STOP vs 青信号 GO）</h2>
+      <span class="sec-sub" data-i18n="s5_sub">⚠️ #900 [K0R](数字0) と #943 [KOR](英字O) の誤認厳禁！</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="sig-box sig-stop">
+        <div class="sig-title" data-i18n="stop_t">🛑 赤信号：即時撤退・発射中止（絶対遵守）</div>
+        <ul id="stopList"></ul>
+      </div>
+      <div class="sig-box sig-go">
+        <div class="sig-title" data-i18n="go_t">🟢 青信号：積極続行・ポイント荒稼ぎ</div>
+        <ul id="goList"></ul>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="img-card">
+        <img src="assets/battle_report.webp" alt="Battle Report ROI">
+        <div class="img-cap" data-i18n="cap_rep">📊 バトルレポート確認：敵重傷 ÷ 自軍重傷 が 1.0未満 2連続なら即撤退→採集へ切替！</div>
+      </div>
+      <div class="img-card contain">
+        <img src="assets/icon_siege_art.webp" alt="Siege Art">
+        <div class="img-cap" data-i18n="cap_siege">⚠️ #924 ACE / #900 K0R(数字0) / #924 OLS / #900 24K は即離脱。#908 [908] / #919 OBV / #943 KOR(英字O) / #941 FUN は3本揃わなければ中止！</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: INFIRMARY DEATH TRAP (16:00/16:20/16:30/16:40 STAGED ROLL CALL) -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" data-i18n="s6_title">6. 大事故ガードレール（野戦病院即死防止 ＆ 多言語通信規格）</h2>
+      <span class="sec-sub" data-i18n="s6_sub">16:00制限 → 16:20一次点呼 → 16:30停戦 → 16:40最終点呼</span>
+    </div>
+    <div class="danger-card" style="margin-bottom:14px;">
+      <img src="assets/icon_infirmary.png" alt="Infirmary Warning">
+      <div>
+        <h3 style="color:#fca5a5; font-size:1.05rem; margin-bottom:6px;" data-i18n="inf_t">☠️ 最重要警告：野戦病院「退出即死トラップ」</h3>
+        <p style="font-size:0.85rem; color:#f3f4f6;" data-i18n-html="inf_b"></p>
+      </div>
+    </div>
+    <div style="background:#111827; border:1px solid #334155; border-radius:10px; padding:14px 16px;">
+      <h3 style="font-size:0.98rem; color:#67e8f9; margin-bottom:6px;" data-i18n="comm_t">📡 国際合同チャット通信ルール（UTC統一・固定コード）</h3>
+      <p style="font-size:0.84rem; color:#d1d5db;" data-i18n="comm_b"></p>
+      <div class="comm-code">T-30 | LINE A+B | TOWER NE | LAND 12:07:00 UTC | PET: P1 ON<br>ABORT | #924 ACE / #900 K0R SPOTTED | RETREAT TO SW | GATHER MODE</div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: REWARDS, POINT SOURCES & 20M MILESTONE TARGETS -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" data-i18n="s7_title">7. 報酬の稼ぎ方 ＆ 個人マイルストーン参考目標表（目安 MAX 20M）</h2>
+      <span class="sec-sub" data-i18n="s7_sub">※先行仕様ベースの参考値（当日ゲーム内報酬画面で要確認）</span>
+    </div>
+    <div class="reward-grid" id="rewardSources"></div>
+    <div style="overflow-x:auto;">
+      <table class="ms-table">
+        <thead><tr id="msHead"></tr></thead>
+        <tbody id="msBody"></tbody>
+      </table>
+    </div>
+    <div class="rank-strip" id="rankStrip"></div>
+    <p style="font-size:0.78rem; color:#fde68a; margin-top:10px; font-weight:700;" data-i18n="s7_note"></p>
+  </section>
+
+  <footer data-i18n="footer">
+    #898 [MIT] × Overseas Ally — Flame Dragon Tyrant Tactical Proposal (Twin Crystal) ｜ Opus Audit Fixes Applied ｜ noindex Member-Only Draft ｜ 2026-12-16
+  </footer>
+</div>
+
+<script>
+const I18N = {
+  ja: {
+    dir: 'ltr',
+    title: '【作戦提案書】炎竜の覇者 Twin Crystal（双晶作戦）#898 [MIT] × 海外同盟',
+    nav_brand: '🐉 TWIN CRYSTAL 作戦提案書 (Draft)',
+    print_btn: '🖨️ PDF / 印刷',
+    hero_b1: '作戦提案：Twin Crystal（主1基＋副牽制）',
+    hero_b2: '#898 [MIT] × 海外同盟 合同ドラフト',
+    hero_b3: 'メンバー限定・検索除け (noindex)',
+    hero_title: '炎竜の覇者 5時間実戦プレイブック案（#889–#953）',
+    hero_sub: '4.22B / 3.17B の超2強（#924 ACE・#900 K0R）との正面衝突を避け、四隅の晶塔・水晶採集・中堅帯での戦闘で「最小損失 × 最大報酬」を目指す作戦提案書です。',
+    kpi1_l: '🚫 絶対禁止エリア', kpi1_v: '中央・炎竜宮殿（全フェーズ立入禁止）',
+    kpi2_l: '🎯 最優先ターゲット', kpi2_v: '四隅の晶塔「主1基確保＋余力時2基目牽制」',
+    kpi3_l: '🛡️ 絶対防衛ライン', kpi3_v: '16:30 UTC 停戦・16:20/16:40 二段階点呼',
+    draft_t: '📌 【大切なご案内】本ドキュメントは「作戦提案のたたき台（ドラフト）」です',
+    draft_b: 'ここに記載しているラリーリーダー候補・ペット発動ローテーション・タイムテーブルは<strong>確定事項ではなく、あくまで作戦提案の一つ</strong>です。<br>実際の運用にあたっては、<strong>各メンバーの当日の出席状況・参加可能な時間帯・海外同盟側の戦力とご都合をヒアリングしながら、柔軟に調整・決定</strong>してください。',
+    s1_title: '1. 戦場ゾーニング直感マップ（どこを攻め、どこを避けるか）',
+    s1_sub: '宮殿は「肉挽き機」、主戦場は四隅の晶塔（手薄な1基へ集中）！',
+    sp_nw_t: '🎯 北西 (NW) 晶塔', sp_nw_s: '攻撃バフ系（状況偵察）',
+    sp_ne_t: '🎯 北東 (NE) 晶塔', sp_ne_s: '殺傷バフ系（状況偵察）',
+    sp_sw_t: '🎯 南西 (SW) 晶塔', sp_sw_s: '防御バフ系（状況偵察）',
+    sp_se_t: '🎯 南東 (SE) 晶塔', sp_se_s: 'HPバフ系（状況偵察）',
+    map_top_note: '⬆️ 外周＝水晶採集＆護衛討伐／4塔のうち最弱の1基へ集中！',
+    map_l_note: '🟢 60分周期<br>(争奪30＋保護30)',
+    map_r_note: '🔴 #924 ACE / #900 K0R<br>見たら即撤退',
+    map_bot_note: '💎 保護30分は無攻撃で水晶採集＆治療！',
+    pal_t: '🚫 中央：炎竜宮殿（立入禁止）',
+    pal_s: 'シールド不可！#924 ACE vs #900 K0R の肉挽き機',
+    cap_map: '🗺️ 戦場イメージ：外周から4塔のうち最弱の晶塔へ同時行軍し、中央溶岩エリア（シールド不可）は回避',
+    cap_gather: '💎 重要仕様：建物に座るだけでは個人ポイント不可！保護中は「竜髄水晶採集＋護衛討伐」で稼ぐ',
+    s2_title: '2. ラリーリーダー編成案（実効30名前提・最大3ライン）',
+    s2_sub: '出席ヒアリング後に確定／4ライン以上は人数分散で非推奨',
+    la_b: 'LINE A｜最強主砲（候補）', la_d: '終盤決戦・最強突破候補。開幕ではペットを温存し、15:00–16:30 UTC の最大火力帯で一気に決める案（※出席時間に合わせて調整）。',
+    lb_b: 'LINE B｜突破・駐屯（候補）', lb_d: '中盤（14:00–16:00 UTC）の軸候補。DTV 100.0 の最高兵質で同時着弾の2本目・駐屯防衛を担う案。',
+    lc_b: 'LINE C｜先鋒・連絡窓口（候補）', lc_d: '開幕（12:00–14:00 UTC）の先鋒＆海外同盟との単一連絡窓口候補。二重指示を防ぎ着弾同期を統括。',
+    cap_cmd: '🏛️ 控え昇格案：Freyd (867) → たんぽぽ (Tanpopo, 848) は基本参加枠に徹し、A〜C重傷率30%超や不在時に交代',
+    cap_rform: '📋 集結編成：リーダー指定の英雄と最良兵種を投入（野良の単発凸は厳禁）',
+    cap_ratio: '⚖️ 兵種比率プリセット：準備時間（11:00 UTC）に攻撃用・駐屯用プリセットを事前登録',
+    s3_title: '3. 5時間ペット発動ローテーション案（UTC統一・16:30停戦）',
+    s3_sub: '全員一斉起動NG！15:00–16:00 UTC重複帯＋16:30 UTC完全停戦',
+    g_col0: '担当 / UTC時刻', g_peak: '🔥 15:00–16:00<br><small>最大火力帯</small>', g_cease: '🛑 16:30+<br>停戦',
+    g_r1: 'P1 先鋒 (一般30%)', g_r2: 'P2 中盤 (一般30%)', g_r3: 'P3 決戦 (一般40%)',
+    gb_c: 'ERLİK ＋ 海外3・5位（12:00–14:00）',
+    gb_b: 'レッサー (Lesser) ＋ 海外2・4位（14:00–16:00）',
+    gb_a: '🔥 リョ〜〜〜朕 (Ryo) ＋ 海外1位（15:00–16:30実戦）',
+    gb_stop: '停戦',
+    pet_rule: '※原則「攻めるときだけ発動（防衛待機中は禁止）」。15:00–16:00 UTC がP2＋P3重複の最大火力帯、16:30 UTC 以降は完全停戦・完治フェーズです（出席時間に応じて柔軟調整）。',
+    cap_pet: '🔥 最強エースを開幕で消費せず、15:00–16:00 UTC の重複帯に最大火力を集中し、16:30 UTC で完全停戦！',
+    s4_title: '4. 同時着弾ラリー本数 ＆ 60分サイクル（争奪30＋保護30）同期',
+    s4_sub: '12:00 UTC起点・常時2本/奪取時3本（1〜2秒差）／80%未満は中止',
+    cs1: '🔍 偵察＆敵タグ確認<br>強豪なら即別の塔へ',
+    cs2: '⚔️ 第1波 同時着弾<br>2本(1+1) or 3本',
+    cs3: '🔥 第2波 追い打ち<br>水晶スキル連動',
+    cs4: '🎯 最終奪還（必要時）<br>保護直前の滑り込み',
+    cs5: '💎 無攻撃フェーズ<br>水晶採集・護衛・治療',
+    cap_cluster: '⚡ 同時着弾：発射時刻ではなく「着弾カウントダウン」で1〜2秒差に合わせる（11:00 UTCにテスト1本）',
+    cap_strike: '🎯 5時間目安：合同20〜30本（MIT 10〜15本）。80%未満の3本より、80%以上埋まった2本を厳守！',
+    cap_garr: '🛡️ 占領直後は即座に駐屯補充。ただし強豪のカウンターが見えたら守らず即撤退！',
+    s5_title: '5. 絶対撤退トリガー（赤信号 STOP vs 青信号 GO）',
+    s5_sub: '⚠️ #900 [K0R](数字0) と #943 [KOR](英字O) の誤認厳禁！',
+    stop_t: '🛑 赤信号：即時撤退・発射中止（絶対遵守）',
+    go_t: '🟢 青信号：積極続行・ポイント荒稼ぎ',
+    stop_items: [
+      '<strong>#924 [ACE] / #900 [K0R](数字のゼロ) / #924 [OLS] / #900 [24K]</strong> が自軍晶塔へ進軍（タグ視認時点で即撤退、交戦は見ない）',
+      '敵ラリーリーダーが <strong>PCS 950以上 または 戦力2B超</strong> → カウンター禁止・防衛放棄',
+      '<strong>#908 [908] / #919 [OBV] / #943 [KOR](英字のオー) / #941 [FUN]</strong> に対し、3本同時ラリーが揃わなければ中止',
+      '交換比（敵重傷 ÷ 自軍重傷）が <strong>1.0未満で2回連続</strong> → 採集・護衛へ切替',
+      '治療資源が残量 <strong>30%未満</strong>、または実働20名未満 → 縮小・攻撃停止'
+    ],
+    go_items: [
+      '交換比（敵重傷 ÷ 自軍重傷）が <strong>1.5以上</strong> → 積極続行！',
+      '中堅〜下位（エリア80同盟帯）が守る手薄な晶塔 → <strong>2〜3本同時着弾</strong>で奪取',
+      '各ラリーの参加枠が <strong>80%以上</strong> 埋まって発射できる状態',
+      '保護30分フェーズ → <strong>竜髄水晶採集＆護衛討伐</strong>でノーリスク稼ぎ'
+    ],
+    cap_rep: '📊 バトルレポート確認：敵重傷 ÷ 自軍重傷 が 1.0未満 2連続なら即撤退→採集へ切替！',
+    cap_siege: '⚠️ #924 ACE / #900 K0R(数字0) / #924 OLS / #900 24K は即離脱。#908 [908] / #919 OBV / #943 KOR(英字O) / #941 FUN は3本揃わなければ中止！',
+    s6_title: '6. 大事故ガードレール（野戦病院即死防止 ＆ 多言語通信規格）',
+    s6_sub: '16:00制限 → 16:20一次点呼 → 16:30停戦 → 16:40最終点呼',
+    inf_t: '☠️ 最重要警告：野戦病院「退出即死トラップ」',
+    inf_b: '戦場内は病院容量が<strong>無限</strong>ですが、<strong>退出した瞬間に通常容量へ戻り</strong>、超過分の負傷兵は一瞬で<strong>永久ロスト（死亡）</strong>します！<br><strong>4段階安全プロトコル</strong>：① <strong>16:00 UTC 以降は重傷率50%超の隊は攻撃禁止</strong> ② <strong>16:20 UTC 第1次点呼</strong>（治療開始） ③ <strong>16:30 UTC 新規戦闘を完全禁止</strong> ④ <strong>16:40 UTC 最終点呼</strong>（全員「負傷兵≦通常容量」確認。超過者は完治まで退出厳禁／戦後回復バフ：治療+500%・資源-30%も事前備蓄）。',
+    comm_t: '📡 国際合同チャット通信ルール（UTC統一・固定コード）',
+    comm_b: '時差と翻訳ズレによる誤爆を防ぐため、時刻は「UTCのみ」、指示は以下の固定コード＋単一窓口（ERLİK候補）に一本化します。11:00 UTC の準備時間にテストラリー1本で着弾を同期します。',
+    s7_title: '7. 報酬の稼ぎ方 ＆ 個人マイルストーン参考目標表（目安 MAX 20M）',
+    s7_sub: '※先行仕様ベースの参考値（当日ゲーム内報酬画面で要確認）',
+    rw_sources: [
+      ['⚔️ 殲滅＆負傷ポイント','晶塔ラリー参加・防衛で最も大きく伸びる（Tier 6〜9狙いの主軸）。'],
+      ['🐉 護衛（Escorts）討伐','1回あたり約30,000pt前後（要検証）＋竜髄水晶。湧くたびに刈れば安全に積み上げ可能。'],
+      ['💎 竜髄水晶（採集）','保護30分フェーズに部隊を回してノーリスクで個人pt＋同盟スキル資源を獲得。'],
+      ['🚫 占領放置は0pt','建物に座っているだけでは個人ptは増えない！必ず戦闘・採集・護衛へ回す。']
+    ],
+    ms_th: ['段階','参考必要pt','上限比','推奨プレイヤー層（目標目安）','主な報酬内容（要当日確認）'],
+    ms_rows: [
+      ['Tier 1–4','150K → 700K',4,'全員即達成（序盤の採集＆護衛のみ）','各種加速・資源・基礎強化素材'],
+      ['Tier 5','900,000',5,'⭐ 無課金・採集班の必達目安','加速・レア強化素材／イベント通貨等'],
+      ['Tier 6','3,800,000',19,'🎯 中堅メンバー基本目標（採集＋ラリー参加）','上級加速・英雄/装備強化素材'],
+      ['Tier 7','6,700,000',34,'🔥 アクティブ戦闘組の主力目標','高位加速・レア強化素材'],
+      ['Tier 8','10,000,000',50,'⚔️ TG8精鋭・ラリー主力参加者の到達目標','プレミアム加速・特別宝箱パーツ'],
+      ['Tier 9 (MAX)','20,000,000',100,'👑 完全完走（ラリーリーダー・5時間フル参戦）','個人マイルストーン全回収（最上位素材・大量加速）']
+    ],
+    rank_items: [
+      ['🏆 個人ポイントランキング','上位1,000名まで表示＆戦後メール報酬！中堅同盟でも10M〜20M帯で十分狙える。'],
+      ['🤝 同盟ポイントランキング','同盟全員の合計ポイントで順位決定。保護中の水晶採集＋護衛討伐が底上げの鍵。'],
+      ['👑 占領時間＆王国報酬','宮殿覇者向け（今回は #924 ACE / #900 K0R 領域のため狙わず、個人＆同盟pt報酬に全集中）。']
+    ],
+    s7_note: '※本表のポイント閾値（150K〜20,000,000pt）・護衛ポイント目安・報酬種別は先行タイトル仕様（Whiteout Survival / Kingshot 共通枠）に基づく未検証の参考値です。必ず当日のゲーム内イベント報酬画面で最新数値をご確認ください。',
+    footer: '#898 [MIT] × 海外同盟 — 炎竜の覇者 作戦提案書（Twin Crystal ドラフト）｜ Opus監査指摘反映済 ｜ noindex メンバー限定 ｜ 2026-12-16'
+  },
+
+  en: {
+    dir: 'ltr',
+    title: '[Ops Proposal] Flame Dragon Tyrant — Twin Crystal Draft (#898 MIT × Overseas Ally)',
+    nav_brand: '🐉 TWIN CRYSTAL OPS PROPOSAL (Draft)',
+    print_btn: '🖨️ Print / PDF',
+    hero_b1: 'Proposal: Twin Crystal (1 Main Spire + 2nd Flex)',
+    hero_b2: '#898 [MIT] × Overseas Ally Joint Draft',
+    hero_b3: 'Member-Only · noindex',
+    hero_title: 'Flame Dragon Tyrant 5-Hour Tactical Playbook Draft (#889–#953)',
+    hero_sub: 'A tactical proposal designed to avoid suicidal clashes with 4.22B/3.17B mega-whales (#924 ACE & #900 K0R) and maximize rewards via corner Spires, Dragonite gathering, and mid-tier fights.',
+    kpi1_l: '🚫 NO-GO ZONE', kpi1_v: 'Central Palace (Strictly Off-Limits)',
+    kpi2_l: '🎯 PRIMARY TARGET', kpi2_v: '1 Main Corner Spire Focus (+ 2nd Flex if strong)',
+    kpi3_l: '🛡️ ZERO PERMA-LOSS', kpi3_v: '16:30 UTC Ceasefire · 16:20/16:40 Roll-Calls',
+    draft_t: '📌 [Important Notice] This Document Is a Tactical Proposal (Working Draft)',
+    draft_b: 'The rally leader candidates, pet rotation windows, and schedules listed below are <strong>not fixed mandates—this is one proposed baseline plan</strong>.<br>Please <strong>coordinate with each member and the overseas ally based on actual attendance, available time slots, and real-time capacity</strong> before locking the final roster.',
+    s1_title: '1. Battlefield Visual Zoning Map (Where to Strike vs Avoid)',
+    s1_sub: 'Palace is a Meat Grinder — Focus the Weakest of the 4 Corner Spires!',
+    sp_nw_t: '🎯 NW Spire', sp_nw_s: 'Attack Buff (Scout First)',
+    sp_ne_t: '🎯 NE Spire', sp_ne_s: 'Lethality Buff (Scout First)',
+    sp_sw_t: '🎯 SW Spire', sp_sw_s: 'Defense Buff (Scout First)',
+    sp_se_t: '🎯 SE Spire', sp_se_s: 'HP Buff (Scout First)',
+    map_top_note: '⬆️ Outer Ring = Dragonite Gathering & Escorts / Focus Weakest 1 of 4 Spires!',
+    map_l_note: '🟢 60m Cycle<br>(30m Fight + 30m Shield)',
+    map_r_note: '🔴 #924 ACE / #900 K0R<br>Instant Retreat',
+    map_bot_note: '💎 30m Protected Phase = Zero Attacks, Gather & Heal!',
+    pal_t: '🚫 CENTER: FLAMEDRAGON PALACE (OFF-LIMITS)',
+    pal_s: 'No Shields Allowed! #924 ACE vs #900 K0R Meat Grinder',
+    cap_map: '🗺️ Map Flow: March from outer ring to the weakest corner Spire; stay clear of central Magma Zone',
+    cap_gather: '💎 Key Rule: Passive holding gives NO personal points! Farm Dragonite & Escorts during protection',
+    s2_title: '2. Proposed Rally Leaders (Max 3 Lines for ~30 Core Actives)',
+    s2_sub: 'Finalize After Attendance Check / 4+ Lines Split Troops',
+    la_b: 'LINE A | Main Cannon (Candidate)', la_d: 'Late-game closer candidate. Save pet early; unleash in the 15:00–16:30 UTC peak window (adjust to actual attendance).',
+    lb_b: 'LINE B | Breaker / Garrison (Candidate)', lb_d: 'Mid-game anchor candidate (14:00–16:00 UTC). Max DTV 100.0 troop quality for 2nd simultaneous hit & defense.',
+    lc_b: 'LINE C | Vanguard / Liaison (Candidate)', lc_d: 'Early-game vanguard (12:00–14:00 UTC) & single comms liaison candidate to prevent conflicting orders.',
+    cap_cmd: '🏛️ Reserve Promotion: Freyd (867) → たんぽぽ (Tanpopo, 848) fill rallies with best troops; sub in if Line A–C hits >30% wounded or offline',
+    cap_rform: '📋 Rally Discipline: Fill with leader-requested heroes & top-tier troops only (ZERO solo attacks)',
+    cap_ratio: '⚖️ Presets Ready: Lock Attack & Garrison troop ratio presets during the 11:00 UTC prep hour',
+    s3_title: '3. Proposed 5-Hour Pet Rotation (UTC Unified · 16:30 Ceasefire)',
+    s3_sub: 'Never Pop All Pets Together! 15:00–16:00 Overlap + 16:30 Ceasefire',
+    g_col0: 'Line / UTC Window', g_peak: '🔥 15:00–16:00<br><small>MAX FIREPOWER</small>', g_cease: '🛑 16:30+<br>STOP',
+    g_r1: 'P1 Early (30% Members)', g_r2: 'P2 Mid (30% Members)', g_r3: 'P3 Peak (40% Members)',
+    gb_c: 'ERLİK + Ally #3 & #5 (12:00–14:00)',
+    gb_b: 'レッサー (Lesser) + Ally #2 & #4 (14:00–16:00)',
+    gb_a: '🔥 リョ〜〜〜朕 (Ryo) + Ally #1 Ace (15:00–16:30 Active)',
+    gb_stop: 'STOP',
+    pet_rule: '*Pop pets ONLY when attacking (never while sitting idle on defense). 15:00–16:00 UTC overlaps P2 & P3 for peak firepower; 16:30 UTC onward is strict ceasefire & healing (adjust to member availability).',
+    cap_pet: '🔥 Save your #1 Ace for the 15:00–16:00 UTC overlap window, then enforce full ceasefire at 16:30 UTC!',
+    s4_title: '4. Synchronized Multi-Rallies & 60-Min Cycle (30m Fight + 30m Shield)',
+    s4_sub: 'Starts 12:00 UTC · Always 2 Rallies (3 to Capture), 1–2s Apart / Cancel if <80%',
+    cs1: '🔍 :00–:03 Scout<br>Check enemy tags',
+    cs2: '⚔️ :07 Wave 1<br>2 (1+1) or 3 Sync Hits',
+    cs3: '🔥 :17 Wave 2<br>Pair w/ Crystal Skills',
+    cs4: '🎯 :27 Final Snipe<br>Just before shield',
+    cs5: '💎 :30–:60 Shield<br>Gather, Escorts & Heal',
+    cap_cluster: '⚡ Sync by LANDING countdown (1–2s apart), not launch time. Run 1 test rally at 11:00 UTC!',
+    cap_strike: '🎯 5h Target: 20–30 joint rallies (10–15 MIT). Two rallies at ≥80% capacity always beat three half-empty ones!',
+    cap_garr: '🛡️ Refill garrison immediately on capture — but instantly pull out if mega-whales counter-march!',
+    s5_title: '5. Hard Abort Triggers (RED STOP vs GREEN GO)',
+    s5_sub: '⚠️ Do NOT Confuse #900 [K0R] (Zero) with #943 [KOR] (Letter O)!',
+    stop_t: '🛑 RED LIGHT: Instant Retreat / Cancel Rally',
+    go_t: '🟢 GREEN LIGHT: Press Advantage & Farm Points',
+    stop_items: [
+      '<strong>#924 [ACE] / #900 [K0R] (Zero) / #924 [OLS] / #900 [24K]</strong> marching toward our Spire (retreat on tag sight—do not test)',
+      'Enemy rally lead <strong>PCS ≥ 950 or Power > 2B</strong> → No counter-rally, drop defense',
+      'Against <strong>#908 [908] / #919 [OBV] / #943 [KOR] (Letter O) / #941 [FUN]</strong>, abort unless all 3 sync rallies are ready',
+      'Trade ratio (Enemy Wounded ÷ Ours) <strong>< 1.0 twice in a row</strong> → Switch to gathering',
+      'Healing resources <strong>< 30%</strong> or actives < 20 → Scale down / ceasefire'
+    ],
+    go_items: [
+      'Trade ratio (Enemy Wounded ÷ Ours) <strong>≥ 1.5</strong> → Keep pushing!',
+      'Weakly defended Spires held by mid/lower alliances (80+ tier) → <strong>2–3 sync rallies</strong>',
+      'Every rally reaches <strong>≥ 80% capacity</strong> before launch',
+      '30m Protected Phase → Zero-risk <strong>Dragonite & Escort farming</strong>'
+    ],
+    cap_rep: '📊 Check Battle Reports: Two straight trades below 1.0 ratio = immediate pivot to gathering!',
+    cap_siege: '⚠️ Instant retreat from #924 ACE / #900 K0R(0) / #924 OLS / #900 24K. Against #908 [908] / #919 OBV / #943 KOR(O) / #941 FUN, abort unless 3 sync rallies are ready!',
+    s6_title: '6. Anti-Catastrophe Guardrails (Infirmary Exit Trap & Comms)',
+    s6_sub: '16:00 Limit → 16:20 Check 1 → 16:30 Ceasefire → 16:40 Final Check',
+    inf_t: '☠️ CRITICAL WARNING: Infirmary "Exit Perma-Death Trap"',
+    inf_b: 'Inside the battlefield, infirmary capacity is <strong>unlimited</strong>, but it <strong>reverts to normal capacity the moment you exit</strong>. Any overflow wounded troops <strong>die permanently</strong>!<br><strong>4-Stage Safety Protocol</strong>: ① <strong>After 16:00 UTC</strong>, squads with >50% wounded stop attacking ② <strong>16:20 UTC Check 1</strong> (start healing) ③ <strong>16:30 UTC Full Ceasefire</strong> ④ <strong>16:40 UTC Final Roll-Call</strong> (Wounded ≤ Normal Cap; overflow stays inside until healed; prep resources for Phase 5 +500% speed / -30% cost).',
+    comm_t: '📡 Cross-Language Comms Standard (UTC Only, Fixed Codes)',
+    comm_b: 'To eliminate timezone and translation errors, use UTC exclusively with pinned short codes and 1 liaison (ERLİK candidate). Sync landing timers with 1 test rally at 11:00 UTC.',
+    s7_title: '7. How to Farm Points & Reference Milestone Table (Est. MAX 20M)',
+    s7_sub: '*Unverified Reference Based on Prior Framework — Verify Live In-Game',
+    rw_sources: [
+      ['⚔️ Combat (Carnage/Casualty)','Biggest point driver via Spire rallies & garrison trades (core for Tier 6–9).'],
+      ['🐉 Defeating Escorts','Est. ~30,000 pts/clear (verify in-game) + Dragonite. Safe steady income every respawn.'],
+      ['💎 Dragonite Gathering','Zero-risk personal pts + Alliance Crystal Skill fuel during 30m shields.'],
+      ['🚫 Passive Holding = 0 pts','Just sitting in a building gives NO personal points—always fight, gather, or hunt!']
+    ],
+    ms_th: ['Tier','Ref. Points','% of Cap','Recommended Player Target','Key Rewards (Verify In-Game)'],
+    ms_rows: [
+      ['Tier 1–4','150K → 700K',4,'Easy warm-up for all members','Speedups, resources, basic materials'],
+      ['Tier 5','900,000',5,'⭐ Must-hit floor for F2P / gatherers','Speedups, rare materials / event currency'],
+      ['Tier 6','3,800,000',19,'🎯 Mid-tier baseline (gather + rally fill)','Advanced speedups, hero/gear materials'],
+      ['Tier 7','6,700,000',34,'🔥 Active combat squad core target','High-tier speedups, rare upgrades'],
+      ['Tier 8','10,000,000',50,'⚔️ TG8 elites & heavy rally joiners','Premium speedups, exclusive chest parts'],
+      ['Tier 9 (MAX)','20,000,000',100,'👑 Full completion (Rally Leaders / 5h actives)','Full milestone sweep (top materials & massive speedups)']
+    ],
+    rank_items: [
+      ['🏆 Personal Rank (Top 1,000)','Mailed post-battle! Very achievable for active 10M–20M mid-tier players.'],
+      ['🤝 Alliance Points Rank','Sum of all members’ points—Crystal gathering & Escorts lift the whole team.'],
+      ['👑 Palace Occupation Rank','Whale domain (#924 ACE / #900 K0R)—we skip this and max out Personal & Alliance rewards.']
+    ],
+    s7_note: '*Unverified Reference: Milestone tiers (150K–20M), escort point estimates, and reward items are based on prior sister-title (Whiteout Survival / Kingshot) standards. Always verify exact live numbers in-game on event day.',
+    footer: '#898 [MIT] × Overseas Ally — Flame Dragon Tyrant Tactical Proposal (Twin Crystal Draft) | Opus Audit Fixes Applied | noindex Member-Only | 2026-12-16'
+  },
+
+  ar: {
+    dir: 'rtl',
+    title: '[مقترح خطة] طاغية التنين الناري — مسودة Twin Crystal (#898 MIT × الحليف)',
+    nav_brand: '🐉 مقترح عمليات TWIN CRYSTAL',
+    print_btn: '🖨️ طباعة / PDF',
+    hero_b1: 'مقترح: Twin Crystal (برج أساسي + ثانوي)',
+    hero_b2: 'مسودة مشتركة #898 [MIT] × الحليف',
+    hero_b3: 'للأعضاء فقط · noindex',
+    hero_title: 'مسودة دليل المعركة لـ5 ساعات — طاغية التنين الناري (#889–#953)',
+    hero_sub: 'مقترح ميداني لتجنب الصدام مع عمالقة 4.22B / 3.17B (#924 ACE و#900 K0R) وحصد أعلى نقاط ومكافآت عبر الأبراج الجانبية وجمع الكريستال.',
+    kpi1_l: '🚫 منطقة محظورة', kpi1_v: 'القصر المركزي (ممنوع الدخول تماماً)',
+    kpi2_l: '🎯 الهدف الأول', kpi2_v: 'برج جانبي أساسي (+ برج ثانٍ عند القدرة)',
+    kpi3_l: '🛡️ صفر خسائر دائمة', kpi3_v: 'وقف القتال 16:30 UTC وفحص 16:20 و16:40',
+    draft_t: '📌 [تنويه مهم] هذه الوثيقة «مقترح أولي (مسودة)» وليست قراراً نهائياً',
+    draft_b: 'قائمة قادة الحشد المرشحين وجدول الحيوانات الأليفة والتوقيتات أدناه هي <strong>أحد المقترحات المبدئية فقط وليست ملزمة</strong>.<br>يُرجى <strong>التشاور مع جميع الأعضاء وقيادة التحالف الحليف حسب الحضور الفعلي والأوقات المتاحة لكل شخص</strong> لتعديل وتثبيت الخطة النهائية بمرونة.',
+    s1_title: '1. خريطة توزيع المعركة البصرية (أين نهاجم وأين نتجنب)',
+    s1_sub: 'القصر مفرمة قوات — ركّز على أضعف برج من الأبراج الأربعة!',
+    sp_nw_t: '🎯 شمال غرب (NW)', sp_nw_s: 'تعزيز الهجوم (استطلاع)',
+    sp_ne_t: '🎯 شمال شرق (NE)', sp_ne_s: 'تعزيز الفتك (استطلاع)',
+    sp_sw_t: '🎯 جنوب غرب (SW)', sp_sw_s: 'تعزيز الدفاع (استطلاع)',
+    sp_se_t: '🎯 جنوب شرق (SE)', sp_se_s: 'تعزيز الصحة (استطلاع)',
+    map_top_note: '⬆️ الحافة الخارجية = جمع الكريستال وصيد الحراس / ركز على أضعف برج من الأربعة!',
+    map_l_note: '🟢 دورة 60د<br>(30د قتال + 30د حماية)',
+    map_r_note: '🔴 #924 ACE / #900 K0R<br>انسحاب فوري',
+    map_bot_note: '💎 فترة الحماية 30د = بلا هجوم، جمع وعلاج فقط!',
+    pal_t: '🚫 المركز: قصر التنين (محظور الدخول)',
+    pal_s: 'بدون دروع! صدام #924 ACE ضد #900 K0R',
+    cap_map: '🗺️ مخطط الساحة: التحرك نحو أضعف برج جانبي وتجنب منطقة الحمم الوسطى',
+    cap_gather: '💎 قاعدة حاسمة: الجلوس في المباني لا يعطي نقاطاً فردية! اجمع الكريستال والحراس أثناء الحماية',
+    s2_title: '2. مقترح قادة الحشد (3 خطوط كحد أقصى لـ30 مقاتلاً فعلياً)',
+    s2_sub: 'يُثبّت بعد مراجعة الحضور / 4 خطوط تشتت القوات',
+    la_b: 'الخط A | المدفع الأقوى (مرشح)', la_d: 'مرشح حسم الساعات الأخيرة. ادخار الحيوان في البداية وتفعيله في ذروة 15:00–16:30 UTC (يُعدل حسب الحضور).',
+    lb_b: 'الخط B | الاختراق والحامية (مرشح)', lb_d: 'مرشح منتصف المعركة (14:00–16:00 UTC). جودة قوات DTV 100.0 للضربة المتزامنة الثانية.',
+    lc_b: 'الخط C | الطليعة والتنسيق (مرشح)', lc_d: 'مرشح البداية (12:00–14:00 UTC) وقناة التواصل الموحدة مع الحليف لمنع تضارب الأوامر.',
+    cap_cmd: '🏛️ الاحتياط: Freyd (867) ثم たんぽぽ (Tanpopo, 848) يدعمان الحشود ويحلان عند غياب القائد أو إصابته >30%',
+    cap_rform: '📋 انضباط الحشد: إرسال الأبطال المطلوبين وأقوى القوات فقط (يمنع الهجوم الفردي تماماً)',
+    cap_ratio: '⚖️ قوالب القوات: تجهيز قوالب الهجوم والحامية خلال ساعة التحضير 11:00 UTC',
+    s3_title: '3. مقترح تناوب الحيوانات الأليفة (UTC موحد · وقف قتال 16:30)',
+    s3_sub: 'يمنع التفعيل الجماعي! ذروة 15:00–16:00 + وقف تام 16:30 UTC',
+    g_col0: 'الخط / توقيت UTC', g_peak: '🔥 15:00–16:00<br><small>ذروة القوة</small>', g_cease: '🛑 +16:30<br>وقف',
+    g_r1: 'P1 البداية (30%)', g_r2: 'P2 المنتصف (30%)', g_r3: 'P3 الذروة (40%)',
+    gb_c: 'ERLİK + الحليف 3 و5 (12:00–14:00)',
+    gb_b: 'レッサー (Lesser) + الحليف 2 و4 (14:00–16:00)',
+    gb_a: '🔥 リョ〜〜〜朕 (Ryo) + قائد الحليف #1 (15:00–16:30)',
+    gb_stop: 'وقف',
+    pet_rule: '*تفعيل الحيوان عند الهجوم فقط (ممنوع أثناء الانتظار الدفاعي). فترة 15:00–16:00 UTC تجمع P2+P3، ومن 16:30 UTC وقف قتال كامل للعلاج (يُعدل حسب حضور الأعضاء).',
+    cap_pet: '🔥 احتفظ بأقوى قائد لفترة التداخل 15:00–16:00 UTC، ثم وقف قتال تام الساعة 16:30 UTC!',
+    s4_title: '4. الحشود المتزامنة (2–3) ودورة الـ60 دقيقة (30 قتال + 30 حماية)',
+    s4_sub: 'البداية 12:00 UTC · حشدان (3 عند الاستيلاء) بفارق 1–2 ثانية / إلغاء تحت 80%',
+    cs1: '🔍 :00–:03 استطلاع<br>فحص وسم الخصم',
+    cs2: '⚔️ :07 الموجة 1<br>حشدان أو 3 متزامنة',
+    cs3: '🔥 :17 الموجة 2<br>مع مهارة الكريستال',
+    cs4: '🎯 :27 خطف أخير<br>قبل بدء الحماية',
+    cs5: '💎 :30–:60 حماية<br>جمع وعلاج فقط',
+    cap_cluster: '⚡ التزامن حسب «وقت الوصول» (فارق 1–2 ثانية) وليس وقت الإطلاق. اختبار حشد واحد الساعة 11:00 UTC!',
+    cap_strike: '🎯 هدف 5 ساعات: 20–30 حشداً مشتركاً (10–15 لـMIT). حشدان ممتلئان ≥80% أقوى من 3 حشود ناقصة!',
+    cap_garr: '🛡️ ملء الحامية فوراً بعد السيطرة — مع الانسحاب الفوري إذا هجمت التحالفات العملاقة!',
+    s5_title: '5. إشارات الانسحاب الإلزامية (أحمر STOP مقابل أخضر GO)',
+    s5_sub: '⚠️ لا تخلط بين #900 [K0R] (صفر) و #943 [KOR] (حرف O)!',
+    stop_t: '🛑 إشارة حمراء: انسحاب فوري / إلغاء الحشد',
+    go_t: '🟢 إشارة خضراء: استمرار الهجوم وحصد النقاط',
+    stop_items: [
+      'تحرك <strong>#924 [ACE] / #900 [K0R] (صفر) / #924 [OLS] / #900 [24K]</strong> نحو برجنا (انسحاب فور رؤية الوسم)',
+      'قائد خصم <strong>PCS ≥ 950 أو قوة > 2B</strong> ← يمنع الهجوم المضاد',
+      'ضد <strong>#908 [908] / #919 [OBV] / #943 [KOR] (حرف O) / #941 [FUN]</strong>: إلغاء إذا لم تكتمل 3 حشود متزامنة',
+      'نسبة التبادل (جرحى الخصم ÷ جرحانا) <strong>أقل من 1.0 مرتين متتاليتين</strong> ← تحول للجمع',
+      'موارد العلاج <strong>أقل من 30%</strong> أو النشطاء أقل من 20 ← وقف القتال'
+    ],
+    go_items: [
+      'نسبة التبادل <strong>1.5 فأكثر</strong> ← واصل الضغط!',
+      'أبراج ضعيفة لدى التحالفات المتوسطة (نطاق 80 تحالفاً) ← <strong>2–3 حشود متزامنة</strong>',
+      'امتلاء كل حشد بنسبة <strong>80% فأكثر</strong> قبل الانطلاق',
+      'فترة الحماية 30د ← <strong>جمع الكريستال وصيد الحراس</strong> بلا مخاطرة'
+    ],
+    cap_rep: '📊 مراجعة تقارير المعركة: تبادل أقل من 1.0 مرتين متتاليتين = تحول فوري للجمع!',
+    cap_siege: '⚠️ انسحاب فوري أمام #924 ACE / #900 K0R(0) / #924 OLS / #900 24K. وضد #908 [908] / #919 OBV / #943 KOR(O) / #941 FUN يُلغى الهجوم إذا لم تكتمل 3 حشود!',
+    s6_title: '6. حواجز منع الكوارث (فخ الموت عند الخروج + لغة التواصل)',
+    s6_sub: '16:00 تقييد ← 16:20 فحص أول ← 16:30 وقف ← 16:40 فحص نهائي',
+    inf_t: '☠️ تحذير بالغ الخطورة: فخ «الموت الدائم عند الخروج»',
+    inf_b: 'سعة المستشفى داخل الساحة <strong>غير محدودة</strong>، لكنها <strong>تعود للسعة العادية لحظة الخروج</strong>، وأي جرحى فائضين <strong>يموتون نهائياً</strong>!<br><strong>بروتوكول الأمان (4 مراحل)</strong>: ① <strong>بعد 16:00 UTC</strong> تتوقف الفرق المصابة >50% عن الهجوم ② <strong>16:20 UTC فحص أول</strong> (بدء العلاج) ③ <strong>16:30 UTC وقف قتال تام</strong> ④ <strong>16:40 UTC فحص نهائي</strong> (الجرحى ≤ السعة العادية؛ البقاء حتى اكتمال العلاج وتجهيز الموارد لتعزيز المرحلة 5: سرعة +500% / تكلفة -30%).',
+    comm_t: '📡 بروتوكول التواصل الدولي (UTC فقط ورموز موحدة)',
+    comm_b: 'لمنع أخطاء التوقيت والترجمة: استخدام توقيت UTC فقط، والرموز المثبتة أدناه عبر منسق واحد (مرشح ERLİK)، مع اختبار حشد واحد الساعة 11:00 UTC.',
+    s7_title: '7. كيفية حصد النقاط والجدول الاسترشادي للإنجازات (تقدير MAX 20M)',
+    s7_sub: '*قيم استرشادية غير موثقة للنسخة الحالية — تُراجع داخل اللعبة يوم الحدث',
+    rw_sources: [
+      ['⚔️ نقاط القتال (إصابة/خسائر)','أكبر مصدر للنقاط عبر حشود الأبراج (أساس الوصول للمستويات 6–9).'],
+      ['🐉 صيد الحراس (Escorts)','تقدير ~30,000 نقطة لكل هزيمة (يُتحقق داخل اللعبة) + كريستال.'],
+      ['💎 جمع الكريستال','نقاط شخصية بلا مخاطرة + وقود مهارات التحالف خلال فترة الحماية 30د.'],
+      ['🚫 الجلوس فقط = 0 نقطة','الاحتلال السلبي لا يمنح نقاطاً شخصية؛ واصل القتال أو الجمع أو الصيد!']
+    ],
+    ms_th: ['المستوى','نقاط مرجعية','نسبة السقف','الهدف الموصى به للاعبين','أبرز المكافآت (تُراجع يوم الحدث)'],
+    ms_rows: [
+      ['Tier 1–4','150K → 700K',4,'هدف سريع لجميع الأعضاء','تسريعات، موارد، مواد أساسية'],
+      ['Tier 5','900,000',5,'⭐ الحد الأدنى المستهدف لفريق الجمع / F2P','تسريعات، مواد نادرة وعملة الحدث'],
+      ['Tier 6','3,800,000',19,'🎯 هدف متوسطي القوة (جمع + دعم حشود)','تسريعات متقدمة ومواد تطوير'],
+      ['Tier 7','6,700,000',34,'🔥 هدف فريق القتال النشط','تسريعات عالية ومواد نادرة'],
+      ['Tier 8','10,000,000',50,'⚔️ نخبة TG8 ومشاركو الحشود الأساسية','تسريعات فاخرة وأجزاء صناديق حصرية'],
+      ['Tier 9 (MAX)','20,000,000',100,'👑 الإنجاز الكامل (قادة الحشد / 5 ساعات كاملة)','كامل جوائز الإنجاز (أعلى المواد وتسريعات ضخمة)']
+    ],
+    rank_items: [
+      ['🏆 التصنيف الشخصي (أفضل 1,000)','تُرسل بالبريد بعد المعركة ومتاحة جداً لنطاق 10M–20M.'],
+      ['🤝 تصنيف نقاط التحالف','مجموع نقاط كل الأعضاء—جمع الكريستال والحراس يرفع الترتيب بقوة.'],
+      ['👑 تصنيف احتلال القصر','ملعب العمالقة (#924 ACE / #900 K0R)—نتجنبه ونحصد أقصى جوائز النقاط.']
+    ],
+    s7_note: '*تنويه مرجعي: قيم المستويات (150K–20M) وتقدير الحراس مبنية على النظام القياسي السابق (Whiteout Survival / Kingshot) ولم يُتحقق منها بعد في هذه الدورة؛ يُرجى التأكد من شاشة المكافآت داخل اللعبة يوم الحدث.',
+    footer: '#898 [MIT] × الحليف — مقترح عمليات طاغية التنين الناري (Twin Crystal) | بعد تعديلات تدقيق Opus | noindex | 2026-12-16'
+  },
+
+  tr: {
+    dir: 'ltr',
+    title: '[Harekat Önerisi] Alev Ejderi Tiranı — Twin Crystal Taslağı (#898 MIT × Müttefik)',
+    nav_brand: '🐉 TWIN CRYSTAL HAREKAT ÖNERİSİ (Taslak)',
+    print_btn: '🖨️ Yazdır / PDF',
+    hero_b1: 'Öneri: Twin Crystal (1 Ana Kule + 2. Esnek)',
+    hero_b2: '#898 [MIT] × Müttefik Ortak Taslağı',
+    hero_b3: 'Üyelere Özel · noindex',
+    hero_title: 'Alev Ejderi Tiranı 5 Saatlik Görsel Savaş Planı Taslağı (#889–#953)',
+    hero_sub: '4.22B / 3.17B devleriyle (#924 ACE & #900 K0R) çarpışmadan kaçınıp köşe Kuleleri, Kristal toplama ve orta seviye savaşlarla minimum kayıpta maksimum ödül hedefleyen taslak öneridir.',
+    kpi1_l: '🚫 YASAK BÖLGE', kpi1_v: 'Merkez Saray (Tüm Aşamalarda Girilmez)',
+    kpi2_l: '🎯 ANA HEDEF', kpi2_v: '1 Ana Köşe Kulesine Odak (+ Güç Yeterse 2.)',
+    kpi3_l: '🛡️ SIFIR KALICI KAYIP', kpi3_v: '16:30 UTC Ateşkes · 16:20/16:40 Yoklama',
+    draft_t: '📌 [Önemli Not] Bu Belge Kesin Karar Değil, Bir Strateji Önerisi (Taslak) Niteliğindedir',
+    draft_b: 'Buradaki ralli lideri adayları, pet rotasyonu ve zaman çizelgesi <strong>kesinleşmiş kural değil, yalnızca önerilen bir başlangıç planıdır</strong>.<br>Nihai kadro ve saatleri lütfen <strong>her üyenin katılım durumu, müsait olduğu saatler ve müttefik ittifakın koşullarına göre karşılıklı görüşerek esnek biçimde belirleyin</strong>.',
+    s1_title: '1. Savaş Alanı Bölge Haritası (Nereye Saldır, Nereden Kaç)',
+    s1_sub: 'Saray Kıyma Makinesi — 4 Köşe Kulesinden En Zayıfına Odaklan!',
+    sp_nw_t: '🎯 KB (NW) Kulesi', sp_nw_s: 'Saldırı Buff (Önce Keşif)',
+    sp_ne_t: '🎯 KD (NE) Kulesi', sp_ne_s: 'Öldürücülük Buff (Önce Keşif)',
+    sp_sw_t: '🎯 GB (SW) Kulesi', sp_sw_s: 'Savunma Buff (Önce Keşif)',
+    sp_se_t: '🎯 GD (SE) Kulesi', sp_se_s: 'HP Buff (Önce Keşif)',
+    map_top_note: '⬆️ Dış Çember = Kristal & Muhafız / 4 Kuleden En Zayıf 1 Tanesine Odaklan!',
+    map_l_note: '🟢 60 dk Döngü<br>(30 Savaş + 30 Koruma)',
+    map_r_note: '🔴 #924 ACE / #900 K0R<br>Anında Geri Çekil',
+    map_bot_note: '💎 30 dk Korumada Saldırı Yok — Sadece Toplama & İyileştirme!',
+    pal_t: '🚫 MERKEZ: ALEV EJDERİ SARAYI (YASAK)',
+    pal_s: 'Kalkan Yok! #924 ACE vs #900 K0R Kıyma Makinesi',
+    cap_map: '🗺️ Harita Akışı: Dış çemberden en zayıf köşe Kulesine eşzamanlı yürüyüş; merkez magma bölgesinden uzak dur',
+    cap_gather: '💎 Kritik Kural: Binada beklemek kişisel puan vermez! Koruma süresinde Kristal topla ve Muhafız kes',
+    s2_title: '2. Önerilen Ralli Liderleri (~30 Aktif İçin En Fazla 3 Hat)',
+    s2_sub: 'Katılım Kontrolü Sonrası Netleşir / 4+ Hat Birlikleri Böler',
+    la_b: 'HAT A | Ana Topçu (Aday)', la_d: 'Final vurucu adayı. İlk 2 saat pet saklayıp 15:00–16:30 UTC zirvesinde vurma önerisi (katılıma göre ayarlanır).',
+    lb_b: 'HAT B | Kırıcı & Garnizon (Aday)', lb_d: 'Orta aşama (14:00–16:00 UTC) lider adayı. DTV 100.0 kalitesiyle 2. eşzamanlı vuruş ve savunma.',
+    lc_b: 'HAT C | Öncü & İletişim (Aday)', lc_d: 'Açılış (12:00–14:00 UTC) öncüsü ve çifte emri önleyen tek iletişim köprüsü adayı.',
+    cap_cmd: '🏛️ Yedek Terfi: Freyd (867) → たんぽぽ (Tanpopo, 848) en iyi birliklerle katılır; Hat A–C %30+ yaralanırsa veya yoksa devralır',
+    cap_rform: '📋 Ralli Disiplini: Liderin istediği kahraman ve en güçlü birliklerle doldur (Tekli saldırı kesin yasak)',
+    cap_ratio: '⚖️ Oran Şablonları: 11:00 UTC hazırlık saatinde Saldırı ve Garnizon şablonlarını hazırla',
+    s3_title: '3. Önerilen 5 Saatlik Pet Rotasyonu (UTC Tek · 16:30 Ateşkes)',
+    s3_sub: 'Aynı Anda Açmak Yasak! 15:00–16:00 Zirve + 16:30 Tam Ateşkes',
+    g_col0: 'Hat / UTC Aralığı', g_peak: '🔥 15:00–16:00<br><small>ZİRVE GÜÇ</small>', g_cease: '🛑 16:30+<br>DUR',
+    g_r1: 'P1 Açılış (%30 Üye)', g_r2: 'P2 Orta (%30 Üye)', g_r3: 'P3 Final (%40 Üye)',
+    gb_c: 'ERLİK + Müttefik #3 & #5 (12:00–14:00)',
+    gb_b: 'レッサー (Lesser) + Müttefik #2 & #4 (14:00–16:00)',
+    gb_a: '🔥 リョ〜〜〜朕 (Ryo) + Müttefik #1 As (15:00–16:30 Aktif)',
+    gb_stop: 'DUR',
+    pet_rule: '*Pet SADECE saldırırken açılır (savunmada beklerken yasak). 15:00–16:00 UTC arası P2+P3 zirve anıdır; 16:30 UTC sonrası tam ateşkes ve iyileştirmedir (üyelerin saatine göre ayarlanır).',
+    cap_pet: '🔥 En güçlü lideri 15:00–16:00 UTC çakışmasına sakla ve 16:30 UTC’de tam ateşkese geç!',
+    s4_title: '4. Eşzamanlı Ralli Sayısı ve 60 dk Döngü (30 Savaş + 30 Koruma)',
+    s4_sub: '12:00 UTC Başlangıç · Daima 2 (Alırken 3), 1–2 sn Ara / %80 Altı İptal',
+    cs1: '🔍 :00–:03 Keşif<br>Rakip etiket kontrolü',
+    cs2: '⚔️ :07 1. Dalga<br>2 (1+1) veya 3 Vuruş',
+    cs3: '🔥 :17 2. Dalga<br>Kristal Becerisiyle',
+    cs4: '🎯 :27 Son Hamle<br>Koruma öncesi kapanış',
+    cs5: '💎 :30–:60 Koruma<br>Toplama & İyileştirme',
+    cap_cluster: '⚡ Kalkış saatine değil «Varış Geri Sayımı»na göre 1–2 sn hizala (11:00 UTC’de 1 test rallisi!)',
+    cap_strike: '🎯 5 Saat Hedefi: Ortak 20–30 ralli (MIT 10–15). %80+ dolu 2 ralli, yarım dolu 3 ralliden her zaman çok daha güçlüdür!',
+    cap_garr: '🛡️ Kule alınır alınmaz garnizonu doldur — ancak devler karşı yürüyüşe geçerse savunmadan hemen çekil!',
+    s5_title: '5. Kesin Geri Çekilme Tetikleyicileri (KIRMIZI DUR vs YEŞİL DEVAM)',
+    s5_sub: '⚠️ #900 [K0R] (Sıfır) ile #943 [KOR] (O Harfi) Karıştırılmamalı!',
+    stop_t: '🛑 KIRMIZI IŞIK: Anında Geri Çekil / İptal Et',
+    go_t: '🟢 YEŞİL IŞIK: Baskıya Devam & Puan Topla',
+    stop_items: [
+      '<strong>#924 [ACE] / #900 [K0R] (Sıfır) / #924 [OLS] / #900 [24K]</strong> kulemize yürüyorsa (etiketi görünce savaşmadan anında çekil)',
+      'Rakip lider <strong>PCS ≥ 950 veya Güç > 2B</strong> ise → Karşı ralli yasak, savunmayı bırak',
+      '<strong>#908 [908] / #919 [OBV] / #943 [KOR] (O Harfi) / #941 [FUN]</strong> karşısında 3 eşzamanlı ralli hazır değilse iptal',
+      'Takas oranı (Rakip Yaralı ÷ Bizim Yaralı) <strong>2 kez üst üste < 1.0</strong> → Toplamaya geç',
+      'İyileştirme kaynağı <strong>< %30</strong> veya aktif < 20 kişi → Saldırıyı durdur'
+    ],
+    go_items: [
+      'Takas oranı <strong>≥ 1.5</strong> → Aktif saldırıya devam!',
+      'Orta/alt ittifakların (80+ seviye) tuttuğu zayıf kuleler → <strong>2–3 eşzamanlı ralli</strong>',
+      'Her ralli kalkış öncesi <strong>%80+ dolu</strong> olduğunda',
+      '30 dk Koruma Aşaması → Sıfır riskle <strong>Kristal & Muhafız puanı</strong>'
+    ],
+    cap_rep: '📊 Savaş Raporu Kontrolü: Üst üste 2 kez 1.0 altı takas = anında toplamaya geçiş!',
+    cap_siege: '⚠️ #924 ACE / #900 K0R(0) / #924 OLS / #900 24K görünce anında çekil. #908 [908] / #919 OBV / #943 KOR(O) / #941 FUN için 3 ralli tam değilse iptal!',
+    s6_title: '6. Felaket Önleme Kuralları (Hastane Çıkış Tuzağı & İletişim)',
+    s6_sub: '16:00 Kısıt → 16:20 İlk Kontrol → 16:30 Ateşkes → 16:40 Son Yoklama',
+    inf_t: '☠️ KRİTİK UYARI: Hastane «Çıkışta Kalıcı Ölüm Tuzağı»',
+    inf_b: 'Savaş alanında hastane kapasitesi <strong>sınırsızdır</strong>, ancak <strong>çıktığınız anda normal kapasiteye döner</strong> ve kapasite üstü yaralılar <strong>kalıcı olarak ölür</strong>!<br><strong>4 Aşamalı Güvenlik</strong>: ① <strong>16:00 UTC sonrası</strong> >%50 yaralı ekipler saldırıyı keser ② <strong>16:20 UTC 1. Yoklama</strong> (iyileşmeye başla) ③ <strong>16:30 UTC Tam Ateşkes</strong> ④ <strong>16:40 UTC Son Yoklama</strong> (Yaralı ≤ Normal Kapasite; aşanlar iyileşene kadar içeride kalsın, Aşama 5 +%500 hız / -%30 maliyet için kaynak sakla).',
+    comm_t: '📡 Uluslararası Sohbet Protokolü (Sadece UTC, Sabit Kodlar)',
+    comm_b: 'Saat farkı ve çeviri hatasını sıfırlamak için sadece UTC, aşağıdaki sabit kodlar ve tek iletişim köprüsü (ERLİK adayı) kullanılır. 11:00 UTC hazırlıkta 1 test rallisi yapılır.',
+    s7_title: '7. Puan Kazanma Yolları ve Referans Ödül Tablosu (Tahmini MAX 20M)',
+    s7_sub: '*Önceki Sürüm Referansı — Etkinlik Günü Oyun İçinden Doğrulayın',
+    rw_sources: [
+      ['⚔️ Savaş (Yaralama/Kayıp)','Kule rallileriyle en büyük puan kaynağı (Aşama 6–9 için temel).'],
+      ['🐉 Muhafız (Escort) Kesme','Tahmini ~30.000 puan (oyunda doğrula) + Kristal. Risksiz düzenli gelir.'],
+      ['💎 Kristal Toplama','30 dk korumada sıfır riskle kişisel puan + İttifak Beceri yakıtı.'],
+      ['🚫 Pasif Bekleme = 0 Puan','Binada sadece oturmak kişisel puan vermez; savaş, topla veya avlan!']
+    ],
+    ms_th: ['Aşama','Ref. Puan','Tavan %','Önerilen Oyuncu Hedefi','Başlıca Ödüller (Oyunda Doğrula)'],
+    ms_rows: [
+      ['Tier 1–4','150K → 700K',4,'Tüm üyeler için hızlı ısınma','Hızlandırma, kaynak, temel malzeme'],
+      ['Tier 5','900,000',5,'⭐ F2P / toplayıcılar için önerilen taban','Hızlandırma, nadir malzeme / etkinlik parçası'],
+      ['Tier 6','3,800,000',19,'🎯 Orta seviye temel hedef (toplama + ralli)','Gelişmiş hızlandırma, kahraman/ekipman'],
+      ['Tier 7','6,700,000',34,'🔥 Aktif savaş ekibi ana hedefi','Yüksek hızlandırma, nadir materyal'],
+      ['Tier 8','10,000,000',50,'⚔️ TG8 elitleri ve ana ralli katılımcıları','Premium hızlandırma, özel sandık parçası'],
+      ['Tier 9 (MAX)','20,000,000',100,'👑 Tam bitiriş (Ralli Liderleri / 5 saat aktif)','Tüm aşama ödülleri (üst malzeme & dev hızlandırma)']
+    ],
+    rank_items: [
+      ['🏆 Kişisel Sıralama (İlk 1.000)','Savaş sonrası postayla gelir; 10M–20M bandında ulaşılabilir.'],
+      ['🤝 İttifak Puan Sıralaması','Tüm üyelerin toplam puanı—Kristal toplama ve Muhafızlar ittifakı taşır.'],
+      ['👑 Saray Tutma Sıralaması','Devlerin alanı (#924 ACE / #900 K0R)—burayı pas geçip puan ödüllerini maksimize ediyoruz.']
+    ],
+    s7_note: '*Doğrulanmamış Referans: Eşik değerleri (150K–20M), muhafız puanı ve ödül kalemleri önceki kardeş oyun (Whiteout Survival / Kingshot) standartlarına dayanır. Etkinlik günü oyun içi ödül ekranından kesin değerleri mutlaka doğrulayın.',
+    footer: '#898 [MIT] × Müttefik — Alev Ejderi Tiranı Harekat Önerisi (Twin Crystal Taslağı) | Opus Denetim Düzeltmeli | noindex | 2026-12-16'
+  }
+};
+
+function setLang(lang) {
+  const t = I18N[lang] || I18N.ja;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.title = t.title;
+  try { localStorage.setItem('fd_r3_ops_lang', lang); } catch(e) {}
+
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (t[k] !== undefined) el.innerHTML = t[k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (t[k] !== undefined) el.innerHTML = t[k]; });
+
+  document.getElementById('stopList').innerHTML = t.stop_items.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('goList').innerHTML = t.go_items.map(x => `<li>${x}</li>`).join('');
+
+  document.getElementById('rewardSources').innerHTML = t.rw_sources.map(([title, desc]) =>
+    `<div class="rw-card"><div class="rw-t">${title}</div><div class="rw-d">${desc}</div></div>`).join('');
+  document.getElementById('msHead').innerHTML = t.ms_th.map(h => `<th>${h}</th>`).join('');
+  document.getElementById('msBody').innerHTML = t.ms_rows.map(([tier, pts, pct, target, rew]) => `
+    <tr ${pct === 100 ? 'style="background:rgba(245,158,11,0.12);"' : ''}>
+      <td class="ms-tier">${tier}</td>
+      <td class="ms-pts">${pts}</td>
+      <td style="width:120px;">
+        <div style="font-size:0.75rem;color:#93c5fd;text-align:center;font-weight:800;">${pct}%</div>
+        <div class="ms-bar-bg"><div class="ms-bar-fill" style="width:${pct}%"></div></div>
+      </td>
+      <td>${target}</td>
+      <td>${rew}</td>
+    </tr>`).join('');
+  document.getElementById('rankStrip').innerHTML = t.rank_items.map(([title, desc]) =>
+    `<div class="rk-pill"><strong>${title}</strong>${desc}</div>`).join('');
+}
+
+(function init() {
+  const q = new URLSearchParams(window.location.search).get('lang');
+  let saved = null;
+  try { saved = localStorage.getItem('fd_r3_ops_lang'); } catch(e) {}
+  setLang((q && I18N[q]) ? q : (saved && I18N[saved]) ? saved : 'ja');
+})();
+</script>
+</body>
+</html>
