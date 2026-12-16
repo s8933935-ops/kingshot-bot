@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【帝王杯日報】新競技エリア(#889-#953) 第3回 炎竜の覇者(GⅠ) 最終大予想</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --paper-bg: #f8f6f0;
+      --paper-line: #222;
+      --red-accent: #d32f2f;
+      --gold-accent: #b78103;
+      --blue-accent: #0277bd;
+      --green-accent: #2e7d32;
+      --purple-accent: #6a1b9a;
+      --text-main: #111;
+      --text-muted: #555;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #2b2b2b;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Segoe UI", Tahoma, sans-serif;
+      color: var(--text-main);
+      padding: 10px;
+    }
+    [dir="rtl"] body {
+      font-family: "Segoe UI", "Tahoma", "Arial", sans-serif;
+    }
+    .newspaper-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: var(--paper-bg);
+      border: 4px double #111;
+      padding: 18px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    /* 言語スイッチャーバー */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #bbb;
+      flex-wrap: wrap;
+    }
+    .lang-label {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #555;
+      margin-inline-end: 4px;
+    }
+    .lang-btn {
+      border: 1px solid #333;
+      background: #fff;
+      color: #111;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { background: #ffeb3b; }
+    .lang-btn.active {
+      background: #111;
+      color: #ffeb3b;
+      border-color: #111;
+    }
+
+    /* ヘッダー題字 */
+    .header-top {
+      border-bottom: 3px solid #111;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .paper-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #000;
+      font-family: "Impact", "Hiragino Mincho ProN", serif;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .paper-title span.badge {
+      background: var(--red-accent);
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+    .paper-title span.area-badge {
+      background: #1a237e;
+      color: #ffeb3b;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #ffd600;
+      font-family: inherit;
+    }
+    .issue-info {
+      text-align: end;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* 特大見出し */
+    .headline-box {
+      margin: 14px 0;
+      border: 3px solid var(--red-accent);
+      background: #fff5f5;
+      padding: 15px 18px;
+    }
+    .headline-sub {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--red-accent);
+      margin-bottom: 6px;
+    }
+    .headline-main {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: #111;
+    }
+    .headline-main em {
+      color: var(--red-accent);
+      font-style: normal;
+      background: linear-gradient(transparent 65%, #ffeb3b 65%);
+    }
+    .lead-text {
+      margin-top: 10px;
+      font-size: 0.91rem;
+      line-height: 1.65;
+      color: #333;
+    }
+
+    /* 解説コールアウト */
+    .explainer-box {
+      background: #e8f5e9;
+      border: 2px solid #2e7d32;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .explainer-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #1b5e20;
+      margin-bottom: 6px;
+    }
+
+    /* グリッド */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      margin-top: 18px;
+    }
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .paper-title { font-size: 1.55rem; }
+      .headline-main { font-size: 1.28rem; }
+      .issue-info { text-align: start; }
+    }
+
+    .card-box {
+      background: #fff;
+      border: 1px solid #bbb;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      border-inline-start: 6px solid var(--red-accent);
+      padding-inline-start: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-title .badge-sub {
+      font-size: 0.77rem;
+      background: #222;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    /* 出走表テーブル */
+    table.race-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    table.race-table th, table.race-table td {
+      border: 1px solid #ccc;
+      padding: 6px 5px;
+      text-align: center;
+    }
+    table.race-table th {
+      background: #eee;
+      font-weight: 900;
+      color: #222;
+    }
+    .mark-cell { font-size: 1.25rem; font-weight: 900; width: 40px; }
+    .mark-honmei { color: #d32f2f; }
+    .mark-taikou { color: #1976d2; }
+    .mark-tana { color: #b78103; }
+    .mark-renge { color: #388e3c; }
+    .mark-ana { color: #7b1fa2; }
+    .mark-none { color: #999; font-size: 0.9rem; }
+
+    .alliance-cell { text-align: start !important; font-weight: bold; white-space: nowrap; }
+    .report-cell { text-align: start !important; font-size: 0.78rem; line-height: 1.4; }
+    .alliance-tag {
+      display: inline-block;
+      background: #222;
+      color: #ffeb3b;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      margin-inline-end: 4px;
+    }
+    .highlight-top { background: #fff9c4 !important; font-weight: 900; color: #d32f2f; }
+    .highlight-stealth { background: #f3e5f5 !important; font-weight: 900; color: #6a1b9a; }
+    .whale-highlight { color: #d32f2f; font-weight: bold; }
+
+    .chart-container {
+      position: relative;
+      margin: 14px 0;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #ddd;
+    }
+
+    /* クイズボード */
+    .quiz-banner {
+      background: #1a237e;
+      color: #ffeb3b;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .quiz-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .q-pill {
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .q-left { background: #ef6c00; border: 1px solid #ffe082; }
+    .q-right { background: #00838f; border: 1px solid #80deea; }
+    .quiz-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .quiz-table th, .quiz-table td { border: 1px solid #ccc; padding: 7px 6px; }
+    .quiz-table th { background: #f1f3f4; font-weight: 900; text-align: center; }
+    .badge-rev, .badge-warn {
+      display: inline-block;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+      margin-inline-start: 4px;
+    }
+    .badge-rev { background: #d32f2f; }
+    .badge-warn { background: #f57c00; }
+
+    /* 買い目カード */
+    .betting-card {
+      background: #fff8e1;
+      border: 2px dashed #b78103;
+      padding: 13px;
+      margin-top: 12px;
+      border-radius: 6px;
+    }
+    .betting-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #b78103;
+      margin-bottom: 8px;
+    }
+    .bet-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0 2px 0;
+      border-top: 1px dotted #ccc;
+      font-size: 0.87rem;
+      gap: 6px;
+    }
+    .bet-row:first-of-type { border-top: none; }
+    .bet-tag { font-weight: bold; color: #222; }
+    .bet-ret { font-weight: 900; color: #d32f2f; white-space: nowrap; }
+    .bet-note {
+      font-size: 0.77rem;
+      color: #555;
+      padding: 2px 0 8px 12px;
+      line-height: 1.45;
+    }
+
+    .astra-box {
+      background: #f3e5f5;
+      border: 2px solid #6a1b9a;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .astra-title {
+      font-weight: 900;
+      color: #4a148c;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+
+    .whale-pill, .player-pill, .stealth-pill {
+      display: block;
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 6px;
+      font-size: 0.79rem;
+    }
+    .whale-pill { background: #ffebee; border: 1px solid #ef9a9a; color: #b71c1c; }
+    .player-pill { background: #f1f3f4; border: 1px solid #ddd; color: #222; }
+    .stealth-pill { background: #f3e5f5; border: 1px solid #ce93d8; color: #4a148c; }
+
+    .footer-note {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 2px solid #111;
+      font-size: 0.78rem;
+      color: #666;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="newspaper-container">
+  <!-- 多言語スイッチャー -->
+  <div class="lang-bar">
+    <span class="lang-label" data-i18n="lang_label">言語 / Language:</span>
+    <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">🇯🇵 日本語</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇺🇸 English</button>
+    <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">🇸🇦 العربية</button>
+    <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">🇹🇷 Türkçe</button>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="header-top">
+    <div class="paper-title">
+      <span data-i18n="paper_name">🐉 帝王杯日報</span>
+      <span class="badge" data-i18n="edition_badge">炎竜の覇者(GⅠ) 第3回最終号</span>
+      <span class="area-badge" data-i18n="area_badge">🚩 新競技エリア (#889 - #953) 激突編</span>
+    </div>
+    <div class="issue-info" data-i18n-html="issue_info"></div>
+  </header>
+
+  <!-- 特大一面見出し -->
+  <section class="headline-box">
+    <div class="headline-sub" data-i18n="headline_sub"></div>
+    <div class="headline-main" data-i18n-html="headline_main"></div>
+    <p class="lead-text" data-i18n-html="lead_text"></p>
+  </section>
+
+  <!-- 読者解説（合流ロック＋60名キャップ＋逆転閾値60.2%） -->
+  <section class="explainer-box">
+    <div class="explainer-title" data-i18n="explainer_title"></div>
+    <div data-i18n-html="explainer_body"></div>
+  </section>
+
+  <!-- 出走表 -->
+  <section class="card-box">
+    <div class="section-title">
+      <span data-i18n="table_title"></span>
+      <span class="badge-sub" data-i18n="table_badge"></span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="race-table">
+        <thead>
+          <tr id="raceTableHead"></tr>
+        </thead>
+        <tbody id="raceTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- メイングリッド -->
+  <div class="main-grid">
+    <!-- 左カラム -->
+    <div>
+      <div class="card-box">
+        <div class="section-title">
+          <span data-i18n="chart_title"></span>
+          <span class="badge-sub" data-i18n="chart_badge"></span>
+        </div>
+        <p style="font-size:0.83rem; color:#444; margin-bottom:10px; line-height:1.55;" data-i18n-html="chart_note"></p>
+        <div class="chart-container" style="height:340px;">
+          <canvas id="pcsPowerChart"></canvas>
+        </div>
+        <div class="chart-container" style="height:260px;">
+          <canvas id="depthChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 争覇予想クイズ5問 -->
+      <div class="card-box" style="border:2px solid #1a237e;">
+        <div class="section-title" style="border-inline-start-color:#1a237e;">
+          <span data-i18n="quiz_title"></span>
+          <span class="badge-sub" style="background:#1a237e;" data-i18n="quiz_badge"></span>
+        </div>
+        <div class="quiz-banner">
+          <span data-i18n="quiz_banner_label"></span>
+          <div class="quiz-pills" id="quizPills"></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="quiz-table">
+            <thead>
+              <tr id="quizTableHead"></tr>
+            </thead>
+            <tbody id="quizTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右カラム -->
+    <div>
+      <div class="card-box" style="background:#fffde7; border-color:#fbc02d;">
+        <div class="section-title" style="border-inline-start-color:#b78103;">
+          <span data-i18n="bet_title"></span>
+          <span class="badge-sub" data-i18n="bet_badge"></span>
+        </div>
+        <p style="font-size:0.85rem; line-height:1.55; margin-bottom:8px;" data-i18n-html="bet_intro"></p>
+
+        <div class="betting-card">
+          <div class="betting-title" data-i18n="bet_card_title"></div>
+          <div id="betRows"></div>
+        </div>
+
+        <div class="astra-box">
+          <div class="astra-title" data-i18n="astra_title"></div>
+          <div data-i18n-html="astra_body"></div>
+        </div>
+
+        <div style="margin-top:16px; font-size:0.83rem; line-height:1.6;">
+          <h4 style="font-size:0.92rem; font-weight:900; margin-bottom:6px; color:#222; border-bottom:2px solid #222; padding-bottom:3px;" data-i18n="sim_title"></h4>
+          <p data-i18n-html="sim_body"></p>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="section-title">
+          <span data-i18n="whale_title"></span>
+        </div>
+        <div id="whaleList" style="line-height:1.55;"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-note" data-i18n-html="footer_note"></footer>
+</div>
+
+<script>
+const ALLIANCES = [
+  { key:'ACE', mark:'◎', markCls:'mark-honmei', srv:'#924', tag:'[ACE]', uiB:'60.6B', n:94, odds:'2.3x', win:'44%', popRank:1, votes:'4,729', top1:'SantaLaw', top1Sub:'PCS 999 / 4.22B', whaleHl:true, top4:'998.3', top4Hl:'highlight-top', top10:'994.5', top10Hl:'', top30:'930.2', top30Hl:'highlight-top', top60:'45.20B<br><small>PCS 843.0</small>', top60Hl:'', tg8:'60/60<br><small>(計90)</small>', tg8Hl:'highlight-top' },
+  { key:'K0R', mark:'◯', markCls:'mark-taikou', srv:'#900', tag:'[K0R]', uiB:'54.6B', n:80, odds:'2.4x', win:'42%', popRank:2, votes:'2,853', top1:'Niki / Luka', top1Sub:'999 / 3.17B・3.09B', whaleHl:true, top4:'998.5', top4Hl:'highlight-top', top10:'997.7', top10Hl:'highlight-top', top30:'942.3', top30Hl:'highlight-top', top60:'47.30B<br><small>PCS 844.9</small>', top60Hl:'highlight-top', tg8:'60/60<br><small>(計73)</small>', tg8Hl:'highlight-top' },
+  { key:'OBV', mark:'▲', markCls:'mark-tana', srv:'#919', tag:'[OBV]', uiB:'47.0B', n:91, odds:'16.7x', win:'6%', popRank:3, votes:'860', top1:'Poyraz', top1Sub:'PCS 999 / 2.23B', whaleHl:true, top4:'997.8', top4Hl:'', top10:'968.6', top10Hl:'', top30:'808.7', top30Hl:'', top60:'36.82B<br><small>PCS 706.6</small>', top60Hl:'', tg8:'54/60<br><small>(計66)</small>', tg8Hl:'' },
+  { key:'908', mark:'☆', markCls:'mark-ana', srv:'#908', tag:'[908]', uiB:'36.7B', n:61, odds:'20.0x', win:'5%', popRank:8, votes:'33', top1:'3zii', top1Sub:'PCS 998 / 1.08B', whaleHl:false, top4:'997.8', top4Hl:'highlight-stealth', top10:'995.4', top10Hl:'highlight-stealth', top30:'908.0', top30Hl:'highlight-stealth', top60:'36.09B<br><small>PCS 790.7</small>', top60Hl:'highlight-stealth', tg8:'60/60<br><small>(計60)</small>', tg8Hl:'highlight-stealth' },
+  { key:'OLS', mark:'△', markCls:'mark-renge', srv:'#924', tag:'[OLS]', uiB:'50.1B', n:99, odds:'50.0x', win:'2%', popRank:4, votes:'609', top1:'Şąððęɲ', top1Sub:'PCS 998 / 1.12B', whaleHl:false, top4:'998.0', top4Hl:'', top10:'995.8', top10Hl:'', top30:'888.0', top30Hl:'', top60:'35.08B<br><small>PCS 773.9</small>', top60Hl:'', tg8:'60/60<br><small>(計88)</small>', tg8Hl:'' },
+  { key:'KOR', mark:'×', markCls:'mark-none', srv:'#943', tag:'[KOR]', uiB:'44.0B', n:99, odds:'80x+', win:'<1%', popRank:6, votes:'64', top1:'ㅇㅅㅇ', top1Sub:'PCS 999 / 1.06B', whaleHl:false, top4:'998.3', top4Hl:'highlight-top', top10:'939.2', top10Hl:'', top30:'795.8', top30Hl:'', top60:'—', top60Hl:'', tg8:'67', tg8Hl:'' },
+  { key:'FUN', mark:'×', markCls:'mark-none', srv:'#941', tag:'[FUN]', uiB:'49.8B', n:100, odds:'80x+', win:'<1%', popRank:5, votes:'98', top1:'Soaring Eagle', top1Sub:'PCS 997 / 2.00B', whaleHl:false, top4:'970.0', top4Hl:'', top10:'898.0', top10Hl:'', top30:'785.2', top30Hl:'', top60:'—', top60Hl:'', tg8:'73', tg8Hl:'' },
+  { key:'24K', mark:'無', markCls:'mark-none', srv:'#900', tag:'[24K]', uiB:'45.8B', n:95, odds:'100x+', win:'<1%', popRank:7, votes:'44', top1:'Gemini Aker', top1Sub:'PCS 962 / 0.62B', whaleHl:false, top4:'916.5', top4Hl:'', top10:'846.1', top10Hl:'', top30:'762.2', top30Hl:'', top60:'31.59B<br><small>PCS 700.4</small>', top60Hl:'', tg8:'60/60<br><small>(計81)</small>', tg8Hl:'' },
+  { key:'ANS', mark:'無', markCls:'mark-none', srv:'#944', tag:'[ANS]', uiB:'42.6B', n:96, odds:'120x+', win:'<1%', popRank:11, votes:'16', top1:'ひーちゃん', top1Sub:'PCS 997 / 1.86B', whaleHl:false, top4:'973.3', top4Hl:'', top10:'862.3', top10Hl:'', top30:'724.7', top30Hl:'', top60:'—', top60Hl:'', tg8:'52', tg8Hl:'' },
+  { key:'ONE', mark:'無', markCls:'mark-none', srv:'#912', tag:'[ONE]', uiB:'39.1B', n:99, odds:'200x+', win:'<1%', popRank:10, votes:'17', top1:'SILVER #', top1Sub:'PCS 879 / 0.58B', whaleHl:false, top4:'800.8', top4Hl:'', top10:'719.7', top10Hl:'', top30:'634.5', top30Hl:'', top60:'—', top60Hl:'', tg8:'49', tg8Hl:'' },
+  { key:'KvK', mark:'無', markCls:'mark-none', srv:'#890', tag:'[KvK]', uiB:'38.3B', n:99, odds:'250x+', win:'<1%', popRank:9, votes:'21', top1:'lord K', top1Sub:'PCS 863 / 0.76B', whaleHl:false, top4:'757.3', top4Hl:'', top10:'696.7', top10Hl:'', top30:'621.9', top30Hl:'', top60:'—', top60Hl:'', tg8:'44', tg8Hl:'' }
+];
+
+const I18N = {
+  ja: {
+    dir: 'ltr',
+    title: '【帝王杯日報】新競技エリア(#889-#953) 第3回 炎竜の覇者(GⅠ) 最終大予想',
+    lang_label: '言語 / Language:',
+    paper_name: '🐉 帝王杯日報',
+    edition_badge: '炎竜の覇者(GⅠ) 第3回最終号',
+    area_badge: '🚩 新競技エリア (#889 - #953) 激突編',
+    issue_info: '発行: <strong>2026年12月16日（水）最終版</strong> ｜ 出走全95同盟・総応援9,564票<br>解析: MightPulse API（聖剣リーグ正本 PCS/DTV＋Top60実戦枠）× Astra Tier 4 最終監査',
+    headline_sub: '【60名キャップで勢力図激変！】新規合流ロック確定で「ACE物量優位説」を完全撤回！',
+    headline_main: '単独Top60最強の <em>◯#900 [K0R] (42%)</em> vs 120名共闘＆4.22B砲台の <em>◎#924 [ACE] (44%)</em>！<br>わずか2pt差の史上最高・完全二強拮抗決戦へ！',
+    lead_text: '公式ルール（<strong>エントリー終了後の新規合流不可＋1同盟最大60名キャップ</strong>）を適用し、実戦Top60のみでAPI再測定した結果、衝撃の逆転現象が発覚！<br>表示戦力2位の <strong>#900 [K0R]</strong> が実戦60名総戦力（<strong>47.30B vs 45.20B</strong>）・Top4/10/30/60 PCS・DTVの全項目で1位を奪取。一方、同鯖支援役では <strong>#924 [OLS]</strong>（Top60 PCS 773.9）が <strong>#900 [24K]</strong>（700.4）を圧倒し、勝負の行方は<strong>「戦場内120名共闘の実効性」</strong>へ委ねられた！',
+    explainer_title: '💡 【最終監査解説】合流ロック確定 ＆ 60名キャップが生んだ「逆転しきい値 60.2%」',
+    explainer_body: '① <strong>新規合流は不可</strong>：現在は第2フェーズ（参戦依頼）進行中のため、別同盟からの新規移籍で戦力を急増させることはルール上できません（一時離脱組の復帰もTop60入れ替え差分のみ）。<br>② <strong>60名キャップの衝撃</strong>：ACE（TG8 90名）もK0R（TG8 73名）も戦場枠は同じ<strong>TG8 60/60</strong>。本隊60名では<strong>K0Rが+2.10B優位</strong>です。<br>③ <strong>勝敗の境界線</strong>：同鯖支援役ではOLSが24Kを<strong>+3.49B</strong>上回るため、逆転閾値は <strong>2.10 ÷ 3.49 ＝ 60.2%</strong>。OLSの共闘が本隊比60%以上の効率で機能すればACEが押し切る僅差の構図です。',
+    table_title: '🏆 炎竜の覇者 出走本紙最終予想表（60名キャップ・Top4集結主力・API 2軸診断）',
+    table_badge: '全95同盟より上位11同盟をAPI完全監査',
+    th: ['印','同盟・サーバー','推定オッズ<br><small>(最終勝率)</small>','支持数<br><small>(人気)</small>','エース砲台<br><small>Top1</small>','Top4 PCS<br><small>(集結主力)</small>','Top10<br>PCS','Top30<br>PCS','実戦Top60<br><small>総戦力/PCS</small>','TG8<br><small>(戦場枠)</small>','脚質・最終陣営レポート'],
+    popFmt: (r,v) => `<strong>${r}番人気</strong><br>(${v}票)`,
+    memberUnit: '名',
+    reports: {
+      ACE: '<strong>【僅差本命・120名共闘軸】</strong><br>単独60名ではK0Rに譲るが、4.22B砲台の一本化力とOLS(773.9)の支援力で僅差首位。',
+      K0R: '<strong>【単独60名最強・完全互角】</strong><br>Top4/10/30/60＆DTV全冠(47.30B)。Niki/Lukaの名義分散を防げば首位奪取濃厚。',
+      OBV: '<strong>【単騎強襲・漁夫の利筆頭】</strong><br>Top60 PCSは706.6だが、Poyraz(2.23B)の単体爆発力で2強消耗時の3枠目維持。',
+      '908': '<strong>【最大警戒・ステルス精鋭】</strong><br>Top60 PCS 790.7でOBVを+84.1点圧倒！TG8 60/60。欠席耐性と復帰組が鍵。',
+      OLS: '<strong>【最強の支援役・鍵を握る男】</strong><br>単独でもTop60 35.08B・PCS 773.9。ACEの晶塔・妨害共闘が機能すれば924勝利。',
+      KOR: '<strong>【集結4人カンスト・伏兵】</strong><br>Top4は998.3とACE同点だが、中堅〜60名層の厚みで上位2強に差。',
+      FUN: '<strong>【単騎2B砲台・2番手以下難】</strong><br>表示49.8BだがTop4 PCS 970.0へ急落。集結ローテで上位6同盟に劣勢。',
+      '24K': '<strong>【K0R援護特化・名門再編】</strong><br>主力移籍後はTop60 PCS 700.4だがTG8 60/60確保。OLSをどこまで止められるか。',
+      ANS: '<strong>【一撃砲台・持久戦厳】</strong><br>Top1は1.86Bと鋭いがTop30 724.7で5時間耐久は苦しい。',
+      ONE: '<strong>【力不足・ポイント回収】</strong><br>Top4 PCS 800.8。上位陣とのバフ差が大きく晶塔狙いが現実的。',
+      KvK: '<strong>【圏外・バフ劣勢】</strong><br>Top4 PCS 757.3。未クロール2名いるが全体平均で大きく劣勢。'
+    },
+    chart_title: '📊 決定的インフォグラフィック：集結主力(Top4)〜駐屯層(Top30) vs 表示戦力',
+    chart_badge: '聖剣リーグ正本アルゴリズム実測',
+    chart_note: '※濃紫棒は<strong>Top4 平均PCS（集結主力）</strong>、橙棒は<strong>Top10 平均PCS</strong>、赤棒は<strong>Top30 平均PCS（駐屯層）</strong>、青折れ線は<strong>表示戦力（B）</strong>。<br>表示戦力では1位の <strong>#924 [ACE]</strong> を、実戦PCSすべてで <strong>#900 [K0R]</strong> が上回り、36.7Bの <strong>#908 [908]</strong> が908.0点で3位に跳ね上がる実態が一目瞭然です。',
+    chart1_ds: ['Top4 平均PCS（集結主力）','Top10 平均PCS（主力層）','Top30 平均PCS（駐屯層）','ゲーム内表示戦力 (B)'],
+    chart1_y: 'PCS スコア (0〜1000)',
+    chart1_y1: '表示総戦力 (B)',
+    chart2_ds: ['TG8 到達人数（全メンバー）','PCS 800以上 精鋭人数'],
+    chart2_y: '人数 (名)',
+    quiz_title: '🧩 争覇予想クイズ（5問）Astra最終確定ボード',
+    quiz_badge: '極値統計＆鳩の巣原理 検証済',
+    quiz_banner_label: '🎯 最終推奨ボタン並び：',
+    quiz_pills: [['Q1 右 (>1h)','q-right'],['Q2 左 (はい)','q-left'],['Q3 右 (>70M)','q-right'],['Q4 右 (>0.5h)','q-right'],['Q5 左 (≦1h)','q-left']],
+    quiz_th: ['問','設問概要','最終推奨','的中率','根拠・Astra監査ポイント'],
+    quiz_rows: [
+      ['Q1','所属エリア覇者の<br>最短累計占領時間','<span style="color:#00838f;font-weight:900;">右 (&gt;1時間)</span>','72%','300分中、ACE・K0Rの2エース合計が120分(40%)超なら鳩の巣原理で確実に一方は60分超。過去2回連続「右」（前回 01:09:08）。'],
+      ['Q2','初手占領者は<br>覇者になれるか？','<span style="color:#ef6c00;font-weight:900;">左 (はい)</span><span class="badge-warn">警戒</span>','54%','<strong>最危険枠</strong>。ACE 44% vs K0R 42% の完全拮抗では初手と優勝の一致率は50%付近へ接近。微差で「左」維持だが波乱注意。'],
+      ['Q3','所属エリア戦場の<br>最多キル数','<span style="color:#00838f;font-weight:900;">右 (&gt;70M)</span>','90%','<strong>鉄板枠</strong>。前回221M（閾値の3.16倍）。両陣営TG8 120名ずつの激突で70M突破は不動。'],
+      ['Q4','全エリアでの一度の<br>最長保持時間','<span style="color:#00838f;font-weight:900;">右 (&gt;0.5時間)</span><span class="badge-rev">反転</span>','58%','<strong>Astra監査で左→右へ修正！</strong>全エリア最大値の極値統計。各エリア突破率10%でも10エリアあれば65.1%でどこかが突破（前回も44秒差）。'],
+      ['Q5','全エリア覇者の<br>最短累計占領時間','<span style="color:#ef6c00;font-weight:900;">左 (≦1時間)</span>','89%','<strong>鉄板枠</strong>。Q4と逆の極値（最小値）。世界のどこかで多極分散・泥沼戦場が必ず発生（前回 20分57秒）。']
+    ],
+    bet_title: '🎯 本紙特命記者 最終買い目指南',
+    bet_badge: '二強両押さえ必須',
+    bet_intro: '応援は<strong>1口1,000 → 的中10,000（外れ500返還）</strong>で損益分岐は勝率<strong>5.26%</strong>。ACE(44%)とK0R(42%)の2pt差は誤差圏内のため、<strong>一点集中は厳禁・二強両押さえが絶対鉄則</strong>！',
+    bet_card_title: '🔥 最終推奨ベット（二強合計86%）',
+    bets: [
+      ['① 【本命◎】 #924 [ACE]','必須 1,000竜爪','最終勝率44%（2.3倍）。SantaLaw(4.22B)の一本化力＋OLS(Top60 PCS 773.9)の120名共闘力。'],
+      ['② 【対抗◯】 #900 [K0R]','必須 1,000竜爪','最終勝率42%（2.4倍）。単独Top60最強(47.30B / PCS 844.9)。市場人気29.8%は最大の歪み！'],
+      ['③ 【単穴▲】 #919 [OBV]','任意 1,000竜爪','最終勝率6%（16.7倍）。908(5%)と僅差だがTop1が2.06倍のPoyrazを評価。<strong>誤差警戒なら2枠止め</strong>も合理的。']
+    ],
+    astra_title: '🔬 Astra（Tier 4）最終監査メモ',
+    astra_body: '<strong>「60名キャップでACE物量優位説は撤回」</strong>。新規合流はロック済みだが、最大の変動要因は<strong>#924 [OLS]の戦場内共闘実効性（閾値60.2%）</strong>と、K0Rの<strong>Niki/Luka名義一本化</strong>。空き枠（908:39 / K0R:20）は一時離脱組の復帰余地はあるが、60名枠の入れ替え差分に限られる。',
+    sim_title: '🏇 新競技エリア 60名枠×120名共闘シミュレーション',
+    sim_body: '<strong>【序盤】</strong> 本隊60名同士のぶつかり合いでは、Top4(998.5)＆Top60(47.30B)で勝る [K0R] が主導権を握る展開も十分。<br><strong>【中盤】</strong> 勝負を分けるのは四隅の晶塔（HP/殺傷/防御+50%）！ここで支援役 <strong>#924 [OLS](Top60 PCS 773.9)</strong> が <strong>#900 [24K](700.4)</strong> を押し切れば、バフ差で [ACE] が逆転優勢へ。<br><strong>【終盤】</strong> [K0R] がNikiへ時間を一本化できれば逃げ切り、割れればSantaLawが僅差で覇者奪取！',
+    whale_title: '🐋 注目クジラ（集結主・砲台）格付け',
+    whales: [
+      ['whale-pill','👑 <strong>SantaLaw (#924 ACE)</strong>: <strong>4.22B</strong> / PCS 999 / DTV 100（エリア絶対頂点）'],
+      ['whale-pill','🥈 <strong>Niki (#900 K0R)</strong>: <strong>3.17B</strong> / PCS 999 / DTV 100（元24K総大将・進化）'],
+      ['whale-pill','🥉 <strong>Luka (#900 K0R)</strong>: <strong>3.09B</strong> / PCS 999 / DTV 100（最強ツインの片翼）'],
+      ['player-pill','🔥 <strong>파괴!Alice (#900 K0R)</strong>: <strong>2.25B</strong> / PCS 998（K0R第3の怪物）'],
+      ['player-pill','🦅 <strong>Poyraz (#919 OBV)</strong>: <strong>2.23B</strong> / PCS 999（単騎突破の刺客）'],
+      ['player-pill','⚔️ <strong>Sir X (#924 ACE)</strong>: <strong>2.04B</strong> / PCS 998（ACE盤石の副将）'],
+      ['stealth-pill','🐺 <strong>3zii (#908 908)</strong>: <strong>1.08B</strong> / PCS 998（Top60 PCS 790.7精鋭軍の頭領）']
+    ],
+    footer_note: 'KingShot 炎竜の覇者(GⅠ) 大予想新聞 第3回最終号 ｜ 新競技エリア (#889 - #953) ｜ 発行: AI合同コンソーシアム（Gemini × Astra Tier 4 最終監査）<br>データソース: MightPulse API（聖剣リーグ正本 PCS/DTV・Top60実戦枠 2026-12-16実測）＆ ゲーム内応援スクショ全95同盟集計'
+  },
+
+  en: {
+    dir: 'ltr',
+    title: '[Imperial Cup Daily] Zone #889-#953 Flame Dragon Tyrant (G1) Final Forecast',
+    lang_label: 'Language:',
+    paper_name: '🐉 IMPERIAL CUP DAILY',
+    edition_badge: 'Flame Dragon Tyrant (G1) R3 Final',
+    area_badge: '🚩 New Zone (#889 - #953) Showdown',
+    issue_info: 'Published: <strong>Dec 16, 2026 (Wed) Final</strong> | 95 Alliances · 9,564 Support Votes<br>Data: MightPulse API (Swordland 2-Axis PCS/DTV + Top 60 Cap) × Astra Tier 4 Final Audit',
+    headline_sub: '[60-Player Cap Flips the Script!] Roster Lock Confirmed — ACE Raw Volume Advantage Revoked!',
+    headline_main: 'Top-60 Standalone King <em>◯#900 [K0R] (42%)</em> vs 120-Player Coalition & 4.22B Ace <em>◎#924 [ACE] (44%)</em>!<br>Razor-Thin 2pt Dead Heat in History’s Heaviest Zone!',
+    lead_text: 'Applying official rules (<strong>no new merges after Phase 1 lock + 60-player battlefield cap</strong>) and re-measuring API Top 60 rosters revealed a shocking reversal!<br>Ranked #2 in total power, <strong>#900 [K0R]</strong> actually beats <strong>#924 [ACE]</strong> across Top-60 combat power (<strong>47.30B vs 45.20B</strong>), Top 4/10/30/60 PCS, and DTV. However, #924’s wingman <strong>[OLS]</strong> (Top-60 PCS 773.9) crushes #900’s <strong>[24K]</strong> (700.4), making <strong>in-battle 120-player coalition efficiency</strong> the ultimate decider!',
+    explainer_title: '💡 [Final Audit Explainer] Roster Lock & The "60.2% Coalition Threshold" Under 60-Player Cap',
+    explainer_body: '1. <strong>New Merges Locked Out</strong>: Phase 2 (Dispatch) is already underway; new transfers from other alliances cannot enter this cycle (only Phase-1 members returning from temporary leave can swap into Top 60).<br>2. <strong>60-Player Cap Impact</strong>: Both ACE (90 TG8) and K0R (73 TG8) deploy exactly <strong>60/60 TG8</strong>. In pure 60v60, <strong>K0R leads by +2.10B</strong>.<br>3. <strong>Flip Threshold</strong>: Since OLS leads 24K by <strong>+3.49B</strong>, the break-even threshold is <strong>2.10 ÷ 3.49 = 60.2%</strong>. If OLS coalition support contributes ≥60% efficiency, ACE edges ahead.',
+    table_title: '🏆 Official Race Card (60-Cap, Top 4 Rally Core & 2-Axis API Audit)',
+    table_badge: 'Top 11 of 95 Alliances Audited via API',
+    th: ['Pick','Alliance / State','Fair Odds<br><small>(Final Win%)</small>','Votes<br><small>(Pop)</small>','Ace Rally Lead<br><small>Top 1</small>','Top 4 PCS<br><small>(Rally Core)</small>','Top 10<br>PCS','Top 30<br>PCS','Active Top 60<br><small>Power / PCS</small>','TG8<br><small>(Cap 60)</small>','Running Style & Tactical Report'],
+    popFmt: (r,v) => `<strong>#${r} Pop</strong><br>(${v})`,
+    memberUnit: 'm',
+    reports: {
+      ACE: '<strong>[Slim Favorite · 120 Coalition]</strong><br>Trails K0R in 60v60, but SantaLaw (4.22B) focus + OLS (773.9) support keeps a narrow edge.',
+      K0R: '<strong>[Strongest 60v60 · Dead Even]</strong><br>#1 in Top 4/10/30/60 & DTV (47.30B). Unifying palace time on Niki/Luka can take the crown.',
+      OBV: '<strong>[Solo Striker · 3rd-Slot Pick]</strong><br>Lower Top-60 depth (706.6), but Poyraz (2.23B) gives best upset punch if the top 2 burn out.',
+      '908': '<strong>[Stealth Monster · Top Watch]</strong><br>Top-60 PCS 790.7 beats OBV by +84.1! Full 60/60 TG8. Attendance & returning players are key.',
+      OLS: '<strong>[Elite Wingman · Kingmaker]</strong><br>35.08B & 773.9 Top-60 PCS. If OLS locks spires and disrupts K0R, #924 takes the throne.',
+      KOR: '<strong>[Maxed Top 4 · Dark Horse]</strong><br>Top 4 PCS 998.3 ties ACE, but mid-tier depth falls short in a 5-hour war.',
+      FUN: '<strong>[Solo 2B Cannon · Thin Core]</strong><br>49.8B total power hides a steep drop to Top 4 PCS 970.0.',
+      '24K': '<strong>[K0R Support · Rebuilt]</strong><br>Top-60 PCS 700.4 after stars moved to K0R, yet still fields 60/60 TG8 to screen OLS.',
+      ANS: '<strong>[Single Striker · Low Depth]</strong><br>Strong 1.86B lead, but Top-30 PCS 724.7 struggles over 5 hours.',
+      ONE: '<strong>[Underdog · Points Focus]</strong><br>Top 4 PCS 800.8. Spire skirmishes are the realistic goal.',
+      KvK: '<strong>[Longshot · Buff Deficit]</strong><br>Top 4 PCS 757.3. Outgunned across all major tiers.'
+    },
+    chart_title: '📊 Key Infographics: Rally Core (Top 4) to Garrison (Top 30) vs Listed Power',
+    chart_badge: 'Swordland Official 2-Axis API Data',
+    chart_note: '*Dark Purple = <strong>Top 4 Avg PCS (Rally Core)</strong>, Orange = <strong>Top 10 PCS</strong>, Red = <strong>Top 30 PCS (Garrison)</strong>, Blue Line = <strong>Listed Power (B)</strong>.<br><strong>#900 [K0R]</strong> beats #1-power <strong>#924 [ACE]</strong> in every PCS tier, while 36.7B <strong>#908 [908]</strong> jumps to #3 at 908.0 PCS.',
+    chart1_ds: ['Top 4 Avg PCS (Rally Core)','Top 10 Avg PCS (Main Core)','Top 30 Avg PCS (Garrison)','Listed Power (B)'],
+    chart1_y: 'PCS Score (0-1000)',
+    chart1_y1: 'Listed Power (B)',
+    chart2_ds: ['Total TG8 Players','Elite PCS ≥ 800 Players'],
+    chart2_y: 'Players',
+    quiz_title: '🧩 5-Question Tyrant Prediction Quiz — Astra Final Board',
+    quiz_badge: 'Extreme Value & Pigeonhole Verified',
+    quiz_banner_label: '🎯 Final Pick Sequence:',
+    quiz_pills: [['Q1 Right (>1h)','q-right'],['Q2 Left (Yes)','q-left'],['Q3 Right (>70M)','q-right'],['Q4 Right (>0.5h)','q-right'],['Q5 Left (≤1h)','q-left']],
+    quiz_th: ['Q','Question Summary','Final Pick','Est. Prob','Astra Quant Audit Rationale'],
+    quiz_rows: [
+      ['Q1','Zone Tyrant shortest<br>cumulative hold','<span style="color:#00838f;font-weight:900;">Right (&gt;1h)</span>','72%','By pigeonhole principle, if ACE+K0R aces hold >120m (40% of 300m), one must exceed 60m. 2-for-2 "Right" historically (prev 01:09:08).'],
+      ['Q2','First palace occupier<br>becomes Tyrant?','<span style="color:#ef6c00;font-weight:900;">Left (Yes)</span><span class="badge-warn">Risky</span>','54%','<strong>Highest variance</strong>. In a 44% vs 42% dead heat, first-touch = winner approaches ~50%. Slight lean to "Left" on SantaLaw blitz.'],
+      ['Q3','Highest kills in<br>Zone battlefield','<span style="color:#00838f;font-weight:900;">Right (&gt;70M)</span>','90%','<strong>Lock</strong>. Previous cycle hit 221M (3.16× threshold). 120v120 TG8 brawl makes >70M near-certain.'],
+      ['Q4','All-Zone longest<br>single hold','<span style="color:#00838f;font-weight:900;">Right (&gt;0.5h)</span><span class="badge-rev">Flipped</span>','58%','<strong>Flipped Left → Right!</strong> Extreme-value maximum across all zones: even a 10% rate across 10 zones yields 65.1% (prev was 29m16s, just 44s short).'],
+      ['Q5','All-Zone shortest<br>Tyrant cumulative hold','<span style="color:#ef6c00;font-weight:900;">Left (≤1h)</span>','89%','<strong>Lock</strong>. Opposite extreme-value minimum: at least one global zone always turns into a multi-way brawl (prev 20m57s).']
+    ],
+    bet_title: '🎯 Official Betting Strategy (Support Seals)',
+    bet_badge: 'Dual-Core Mandatory',
+    bet_intro: 'Cost <strong>1,000 → Win 10,000 (500 refund on miss)</strong>; break-even win rate is <strong>5.26%</strong>. With ACE (44%) vs K0R (42%) inside the margin of error, <strong>backing both top contenders is strictly optimal</strong>.',
+    bet_card_title: '🔥 Recommended Picks (Top-2 Combined 86%)',
+    bets: [
+      ['① [Favorite ◎] #924 [ACE]','Must-Bet 1,000','44% Win (2.3x). SantaLaw (4.22B) single-lead clarity + OLS (773.9) coalition depth.'],
+      ['② [Rival ◯] #900 [K0R]','Must-Bet 1,000','42% Win (2.4x). #1 pure Top-60 power (47.30B / 844.9 PCS). Huge value vs 29.8% public votes!'],
+      ['③ [3rd Pick ▲] #919 [OBV]','Optional 1,000','6% Win (16.7x). Narrowly ahead of 908 (5%) on Poyraz’s 2.06× Top-1 power. <strong>2-pick stop</strong> is also solid for low variance.']
+    ],
+    astra_title: '🔬 Astra (Tier 4) Final Audit Memo',
+    astra_body: '<strong>"ACE’s raw-volume advantage is revoked under the 60-player cap."</strong> With new merges locked, the decisive variable shifts to <strong>#924 [OLS] coalition efficiency (60.2% threshold)</strong> and whether K0R avoids splitting hold time between Niki & Luka.',
+    sim_title: '🏇 60-Cap × 120-Coalition Battle Simulation',
+    sim_body: '<strong>[Early]</strong> In pure 60v60 clashes, K0R’s Top 4 (998.5) and Top 60 (47.30B) can seize early tempo.<br><strong>[Mid]</strong> The 4 Spires (+50% HP/Lethality/Def) decide momentum: if <strong>#924 [OLS] (773.9)</strong> overpowers <strong>#900 [24K] (700.4)</strong>, buff control tilts the palace to ACE.<br><strong>[Late]</strong> If K0R unifies time on Niki, they take it; any split hands SantaLaw a narrow victory!',
+    whale_title: '🐋 Top Whale Rally Leaders',
+    whales: [
+      ['whale-pill','👑 <strong>SantaLaw (#924 ACE)</strong>: <strong>4.22B</strong> / PCS 999 / DTV 100 (Zone Apex)'],
+      ['whale-pill','🥈 <strong>Niki (#900 K0R)</strong>: <strong>3.17B</strong> / PCS 999 / DTV 100 (Ex-24K Commander)'],
+      ['whale-pill','🥉 <strong>Luka (#900 K0R)</strong>: <strong>3.09B</strong> / PCS 999 / DTV 100 (Twin Titan)'],
+      ['player-pill','🔥 <strong>파괴!Alice (#900 K0R)</strong>: <strong>2.25B</strong> / PCS 998 (K0R 3rd Heavy)'],
+      ['player-pill','🦅 <strong>Poyraz (#919 OBV)</strong>: <strong>2.23B</strong> / PCS 999 (Solo Breaker)'],
+      ['player-pill','⚔️ <strong>Sir X (#924 ACE)</strong>: <strong>2.04B</strong> / PCS 998 (ACE Vice-Lead)'],
+      ['stealth-pill','🐺 <strong>3zii (#908 908)</strong>: <strong>1.08B</strong> / PCS 998 (790.7 Top-60 Elite Leader)']
+    ],
+    footer_note: 'KingShot Flame Dragon Tyrant (G1) Final Special | Zone (#889 - #953) | AI Consortium (Gemini × Astra Tier 4 Final Audit)<br>Source: MightPulse API (Swordland 2-Axis PCS/DTV & Top-60 Cap, Dec 16, 2026) & All 95 In-Game Alliance Votes'
+  },
+
+  ar: {
+    dir: 'rtl',
+    title: '[صحيفة كأس الإمبراطور] المنطقة #889-#953 توقعات طاغية التنين الناري النهائية',
+    lang_label: 'اللغة:',
+    paper_name: '🐉 صحيفة كأس الإمبراطور',
+    edition_badge: 'طاغية التنين الناري — العدد النهائي R3',
+    area_badge: '🚩 صدام المنطقة الجديدة (#889 - #953)',
+    issue_info: 'الإصدار: <strong>16 ديسمبر 2026 (النهائي)</strong> | 95 تحالفاً · 9,564 صوت دعم<br>البيانات: MightPulse API (تقييم PCS/DTV + سقف 60 لاعباً) × تدقيق Astra Tier 4 النهائي',
+    headline_sub: '[سقف 60 لاعباً يقلب الموازين!] إغلاق الاندماجات الجديدة يلغي تفوق ACE العددي!',
+    headline_main: 'أقوى 60 لاعباً منفرداً <em>◯#900 [K0R] (42%)</em> ضد تحالف الـ120 وقوة 4.22B <em>◎#924 [ACE] (44%)</em>!<br>صراع متكافئ بفارق نقطتين فقط في أثقل منطقة على الإطلاق!',
+    lead_text: 'بعد تطبيق القواعد الرسمية (<strong>منع الاندماجات الجديدة بعد قفل المرحلة الأولى + سقف 60 مقاتلاً لكل تحالف</strong>) وإعادة قياس أفضل 60 لاعباً عبر API، ظهرت مفاجأة كبرى!<br>تحالف <strong>#900 [K0R]</strong> يتصدر فعلياً قوة الـ60 مقاتلاً (<strong>47.30B مقابل 45.20B</strong>) وجميع مؤشرات PCS وDTV. في المقابل، يتفوق حليف #924 <strong>[OLS]</strong> (PCS 773.9) بفارق ساحق على <strong>[24K]</strong> (700.4)، مما يجعل <strong>كفاءة التعاون داخل المعركة لـ120 لاعباً</strong> هي العامل الحاسم!',
+    explainer_title: '💡 [شرح التدقيق النهائي] قفل الاندماج وعتبة الانقلاب «60.2%» تحت سقف 60 لاعباً',
+    explainer_body: '1. <strong>الاندماجات الجديدة مغلقة</strong>: نحن في المرحلة الثانية (تعيين المقاتلين)، لذا لا يمكن نقل لاعبين جدد من تحالفات أخرى لهذه الدورة.<br>2. <strong>أثر سقف 60 لاعباً</strong>: كلا من ACE وK0R يدخلان بـ<strong>60/60 من TG8</strong>. وفي مواجهة 60 ضد 60، <strong>يتقدم K0R بـ +2.10B</strong>.<br>3. <strong>عتبة الانقلاب</strong>: يتفوق OLS على 24K بـ<strong>+3.49B</strong>، فتكون عتبة الانقلاب <strong>2.10 ÷ 3.49 = 60.2%</strong>؛ إذا حقق دعم OLS كفاءة 60% فأكثر يرجّح كفة ACE.',
+    table_title: '🏆 جدول التوقعات الرسمي (سقف 60 لاعباً · قوة حشد Top 4 · تحليل API)',
+    table_badge: 'تدقيق أعلى 11 تحالفاً من أصل 95 عبر API',
+    th: ['الترشيح','التحالف / المملكة','الاحتمال العادل<br><small>(نسبة الفوز)</small>','الأصوات<br><small>(الشعبية)</small>','قائد الحشد<br><small>Top 1</small>','Top 4 PCS<br><small>(قادة الحشد)</small>','Top 10<br>PCS','Top 30<br>PCS','أفضل 60 فعلياً<br><small>القوة / PCS</small>','TG8<br><small>(سقف 60)</small>','التقرير التكتيكي'],
+    popFmt: (r,v) => `<strong>المركز #${r}</strong><br>(${v})`,
+    memberUnit: ' عضو',
+    reports: {
+      ACE: '<strong>[مرشح أول بفارق ضئيل · تحالف 120]</strong><br>يتأخر في 60 ضد 60، لكن تركيز SantaLaw (4.22B) ودعم OLS (773.9) يمنحه أفضلية طفيفة.',
+      K0R: '<strong>[الأقوى في 60 ضد 60 · ند كامل]</strong><br>الأول في Top 4/10/30/60 وDTV (47.30B). توحيد وقت القصر على Niki أو Luka يحسم اللقب.',
+      OBV: '<strong>[هجوم فردي · خيار المركز الثالث]</strong><br>عمق أقل في Top 60 (706.6)، لكن Poyraz (2.23B) يمنحه أفضل فرصة اقتناص عند استنزاف القطبين.',
+      '908': '<strong>[الوحش الخفي · أخطر مفاجأة]</strong><br>Top-60 PCS 790.7 يتفوق على OBV بـ +84.1 نقطة! كامل 60/60 TG8.',
+      OLS: '<strong>[الحليف الأقوى · صانع الملوك]</strong><br>قوة 35.08B وPCS 773.9. سيطرته على الأبراج وتعطيل K0R ترجّح فوز #924.',
+      KOR: '<strong>[Top 4 مكتمل · حصان أسود]</strong><br>Top 4 PCS 998.3 يساوي ACE، لكن العمق المتوسط أضعف في حرب 5 ساعات.',
+      FUN: '<strong>[مدفع 2B منفرد · ضعف الصف الثاني]</strong><br>القوة الظاهرية 49.8B تخفي هبوط Top 4 PCS إلى 970.0.',
+      '24K': '<strong>[دعم K0R · إعادة هيكلة]</strong><br>Top-60 PCS 700.4 بعد انتقال النجوم إلى K0R، لكنه يملك 60/60 TG8 لمشاغلة OLS.',
+      ANS: '<strong>[ضربة منفردة · عمق محدود]</strong><br>قائد 1.86B قوي، لكن Top 30 (724.7) يعاني في المعركة الطويلة.',
+      ONE: '<strong>[أقل حظاً · جمع نقاط]</strong><br>Top 4 PCS 800.8. التركيز على الأبراج هو الخيار الواقعي.',
+      KvK: '<strong>[خارج المنافسة · فارق تعزيزات]</strong><br>Top 4 PCS 757.3. متأخر في جميع المؤشرات الرئيسية.'
+    },
+    chart_title: '📊 رسوم بيانية حاسمة: قادة الحشد (Top 4) إلى الحامية (Top 30) مقابل القوة الظاهرة',
+    chart_badge: 'بيانات API الرسمية لنظام السيف',
+    chart_note: '*البنفسجي الداكن = <strong>متوسط Top 4 PCS</strong>، البرتقالي = <strong>Top 10 PCS</strong>، الأحمر = <strong>Top 30 PCS</strong>، الخط الأزرق = <strong>القوة الظاهرة (B)</strong>.<br>يتفوق <strong>#900 [K0R]</strong> على <strong>#924 [ACE]</strong> في جميع فئات PCS، بينما يقفز <strong>#908 [908]</strong> (36.7B) إلى المركز الثالث بـ 908.0 نقطة.',
+    chart1_ds: ['متوسط Top 4 PCS (الحشد)','متوسط Top 10 PCS','متوسط Top 30 PCS (الحامية)','القوة الظاهرة (B)'],
+    chart1_y: 'نقاط PCS (0-1000)',
+    chart1_y1: 'القوة الظاهرة (B)',
+    chart2_ds: ['إجمالي لاعبي TG8','نخبة PCS ≥ 800'],
+    chart2_y: 'عدد اللاعبين',
+    quiz_title: '🧩 مسابقة التوقعات (5 أسئلة) — لوحة Astra النهائية',
+    quiz_badge: 'تدقيق إحصاء القيم القصوى',
+    quiz_banner_label: '🎯 الترتيب النهائي الموصى به:',
+    quiz_pills: [['Q1 يمين (>1h)','q-right'],['Q2 يسار (نعم)','q-left'],['Q3 يمين (>70M)','q-right'],['Q4 يمين (>0.5h)','q-right'],['Q5 يسار (≤1h)','q-left']],
+    quiz_th: ['س','ملخص السؤال','التوقع النهائي','الاحتمال','تحليل Astra الرياضي'],
+    quiz_rows: [
+      ['Q1','أقصر وقت احتلال تراكمي<br>لطاغية المنطقة','<span style="color:#00838f;font-weight:900;">يمين (&gt;1 ساعة)</span>','72%','بمبدأ برج الحمام: إذا تجاوز مجموع قائدي ACE وK0R 120 دقيقة (40%) فسيعبر أحدهما 60 دقيقة حتماً.'],
+      ['Q2','هل يصبح أول محتل<br>للقصر هو الطاغية؟','<span style="color:#ef6c00;font-weight:900;">يسار (نعم)</span><span class="badge-warn">حذر</span>','54%','<strong>الأكثر خطورة</strong>. مع تقارب 44% ضد 42% تقترب النسبة من 50%. إبقاء «يسار» بفارق طفيف.'],
+      ['Q3','أعلى عدد قتلى<br>في ساحة المنطقة','<span style="color:#00838f;font-weight:900;">يمين (&gt;70M)</span>','90%','<strong>شبه مؤكد</strong>. الدورة السابقة سجلت 221M (3.16 ضعف الحد). صدام 120 ضد 120 TG8 يضمن تجاوز 70M.'],
+      ['Q4','أطول احتفاظ متواصل<br>في جميع المناطق','<span style="color:#00838f;font-weight:900;">يمين (&gt;0.5 ساعة)</span><span class="badge-rev">تعديل</span>','58%','<strong>تم التعديل إلى يمين!</strong> مسألة قيمة قصوى عبر كل المناطق: احتمال 10% عبر 10 مناطق يعطي 65.1% (السابق 29د16ث بفارق 44ث فقط).'],
+      ['Q5','أقصر وقت تراكمي<br>في جميع المناطق','<span style="color:#ef6c00;font-weight:900;">يسار (≤1 ساعة)</span>','89%','<strong>شبه مؤكد</strong>. قيمة دنيا عالمية: لا بد من منطقة واحدة على الأقل تشهد تشتتاً وحرب استنزاف (السابق 20د57ث).']
+    ],
+    bet_title: '🎯 استراتيجية الدعم (أختام التنين)',
+    bet_badge: 'تغطية القطبين إلزامية',
+    bet_intro: 'التكلفة <strong>1,000 → الجائزة 10,000 (استرداد 500 عند الخسارة)</strong>؛ حد التعادل <strong>5.26%</strong>. مع فارق نقطتين فقط بين ACE (44%) وK0R (42%)، <strong>دعم القطبين معاً هو القرار الأمثل</strong>.',
+    bet_card_title: '🔥 التوصيات النهائية (مجموع القطبين 86%)',
+    bets: [
+      ['① [المرشح ◎] #924 [ACE]','إلزامي 1,000','فوز 44% (2.3x). توحيد SantaLaw (4.22B) مع دعم تحالف OLS (773.9).'],
+      ['② [المنافس ◯] #900 [K0R]','إلزامي 1,000','فوز 42% (2.4x). الأقوى في Top 60 (47.30B / 844.9 PCS). قيمة هائلة مقارنة بشعبية 29.8%!'],
+      ['③ [الخيار الثالث ▲] #919 [OBV]','اختياري 1,000','فوز 6% (16.7x). يتقدم قليلاً على 908 (5%) بفضل Poyraz. <strong>الاكتفاء بخيارين</strong> خيار محافظ ممتاز أيضاً.']
+    ],
+    astra_title: '🔬 مذكرة تدقيق Astra (Tier 4) النهائية',
+    astra_body: '<strong>«يُلغى تفوق ACE العددي تحت سقف 60 لاعباً.»</strong> مع إغلاق الاندماجات، يصبح الحسم بيد <strong>كفاءة تعاون OLS داخل المعركة (عتبة 60.2%)</strong> وقدرة K0R على توحيد الوقت بدلاً من تقسيمه بين Niki وLuka.',
+    sim_title: '🏇 محاكاة معركة سقف 60 × تحالف 120',
+    sim_body: '<strong>[البداية]</strong> في صدام 60 ضد 60 يمتلك K0R أفضلية الإيقاع بقوة Top 4 (998.5) وTop 60 (47.30B).<br><strong>[المنتصف]</strong> الأبراج الأربعة (+50% صحة/فتك/دفاع) تحسم التوازن: تفوق <strong>OLS (773.9)</strong> على <strong>24K (700.4)</strong> يميل بالقصر نحو ACE.<br><strong>[النهاية]</strong> توحيد K0R حول Niki يمنحهم اللقب؛ وأي انقسام يهدي الفوز لـSantaLaw بفارق ضئيل!',
+    whale_title: '🐋 تصنيف أبرز الحيتان (قادة الحشد)',
+    whales: [
+      ['whale-pill','👑 <strong>SantaLaw (#924 ACE)</strong>: <strong>4.22B</strong> / PCS 999 / DTV 100 (قمة المنطقة)'],
+      ['whale-pill','🥈 <strong>Niki (#900 K0R)</strong>: <strong>3.17B</strong> / PCS 999 / DTV 100 (قائد 24K السابق)'],
+      ['whale-pill','🥉 <strong>Luka (#900 K0R)</strong>: <strong>3.09B</strong> / PCS 999 / DTV 100 (الجناح التوأم)'],
+      ['player-pill','🔥 <strong>파괴!Alice (#900 K0R)</strong>: <strong>2.25B</strong> / PCS 998 (ثالث وحوش K0R)'],
+      ['player-pill','🦅 <strong>Poyraz (#919 OBV)</strong>: <strong>2.23B</strong> / PCS 999 (مخترق منفرد)'],
+      ['player-pill','⚔️ <strong>Sir X (#924 ACE)</strong>: <strong>2.04B</strong> / PCS 998 (نائب ACE الصلب)'],
+      ['stealth-pill','🐺 <strong>3zii (#908 908)</strong>: <strong>1.08B</strong> / PCS 998 (قائد نخبة 790.7 Top-60)']
+    ],
+    footer_note: 'صحيفة توقعات طاغية التنين الناري (G1) العدد النهائي R3 | المنطقة (#889 - #953) | تحالف الذكاء الاصطناعي (Gemini × Astra Tier 4)<br>المصدر: MightPulse API (تقييم PCS/DTV وسقف 60 لاعباً — 16 ديسمبر 2026) وإحصاء 95 تحالفاً داخل اللعبة'
+  },
+
+  tr: {
+    dir: 'ltr',
+    title: '[İmparatorluk Kupası Günlüğü] Bölge #889-#953 Alev Ejderi Tiranı (G1) Final Tahmini',
+    lang_label: 'Dil:',
+    paper_name: '🐉 İMPARATORLUK KUPASI',
+    edition_badge: 'Alev Ejderi Tiranı (G1) R3 Final',
+    area_badge: '🚩 Yeni Bölge (#889 - #953) Kapışması',
+    issue_info: 'Yayın: <strong>16 Aralık 2026 (Çar) Final</strong> | 95 İttifak · 9.564 Destek Oyu<br>Veri: MightPulse API (Kılıç Ligi PCS/DTV + Top 60 Sınırı) × Astra Tier 4 Final Denetimi',
+    headline_sub: '[60 Oyuncu Sınırı Dengeleri Altüst Etti!] Yeni Birleşme Kilidiyle ACE Sayısal Üstünlüğü İptal!',
+    headline_main: 'Tekil Top-60 Kralı <em>◯#900 [K0R] (%42)</em> vs 120 Kişilik Koalisyon & 4.22B Lideri <em>◎#924 [ACE] (%44)</em>!<br>Sadece 2 Puan Farkla Tarihin En Ağır Başa Baş Finali!',
+    lead_text: 'Resmi kurallar (<strong>1. Aşama sonrası yeni birleşme yasağı + ittifak başına 60 oyuncu sınırı</strong>) uygulanıp Top 60 kadrolar API ile yeniden ölçüldüğünde şok bir tersine dönüş ortaya çıktı!<br>Görünür güçte 2. olan <strong>#900 [K0R]</strong>, aktif Top-60 gücünde (<strong>47.30B vs 45.20B</strong>), Top 4/10/30/60 PCS ve DTV’de 1. sırayı aldı. Ancak #924 destekçisi <strong>[OLS]</strong> (Top-60 PCS 773.9), #900’ün <strong>[24K]</strong>’sını (700.4) ezerek sonucu <strong>savaş içi 120 kişilik koalisyon verimine</strong> bağladı!',
+    explainer_title: '💡 [Final Denetim Özeti] Birleşme Kilidi ve 60 Sınırında "%60,2 Koalisyon Eşiği"',
+    explainer_body: '1. <strong>Yeni Birleşmeler Kilitli</strong>: 2. Aşama (Görevlendirme) başladığı için başka ittifaktan yeni transferle güç artırımı kural gereği imkânsızdır.<br>2. <strong>60 Oyuncu Sınırı Etkisi</strong>: Hem ACE (90 TG8) hem K0R (73 TG8) sahaya tam <strong>60/60 TG8</strong> çıkarır. Saf 60v60’ta <strong>K0R +2.10B önde</strong>.<br>3. <strong>Dönüş Eşiği</strong>: OLS, 24K’dan <strong>+3.49B</strong> güçlü olduğundan eşik <strong>2.10 ÷ 3.49 = %60,2</strong>’dir. OLS desteği %60+ verimle çalışırsa ACE kıl payı öne geçer.',
+    table_title: '🏆 Resmi Yarış Kartı (60 Sınırı · Top 4 Ralli Çekirdeği · 2 Eksenli API Denetimi)',
+    table_badge: '95 İttifaktan İlk 11 API İle Denetlendi',
+    th: ['İşaret','İttifak / Krallık','Adil Oran<br><small>(Final %)</small>','Oy<br><small>(Popülerlik)</small>','As Ralli Lideri<br><small>Top 1</small>','Top 4 PCS<br><small>(Ralli Ekibi)</small>','Top 10<br>PCS','Top 30<br>PCS','Aktif Top 60<br><small>Güç / PCS</small>','TG8<br><small>(60 Sınır)</small>','Stil ve Taktik Raporu'],
+    popFmt: (r,v) => `<strong>#${r} Pop</strong><br>(${v})`,
+    memberUnit: ' üye',
+    reports: {
+      ACE: '<strong>[Kıl Payı Favori · 120 Koalisyon]</strong><br>60v60’ta K0R’un gerisinde ama SantaLaw (4.22B) odağı + OLS (773.9) desteğiyle burun farkıyla önde.',
+      K0R: '<strong>[En Güçlü 60v60 · Tam Denk]</strong><br>Top 4/10/30/60 ve DTV lideri (47.30B). Niki/Luka arasında süre bölünmezse zirveyi alabilir.',
+      OBV: '<strong>[Tekil Vurucu · 3. Sıra Tercihi]</strong><br>Top-60 derinliği düşük (706.6) ama Poyraz (2.23B) iki dev yıpranırsa en güçlü fırsatçı.',
+      '908': '<strong>[Gizli Canavar · En Büyük Tehdit]</strong><br>Top-60 PCS 790.7 ile OBV’ye +84.1 puan fark! Tam 60/60 TG8.',
+      OLS: '<strong>[Elit Destekçi · Kral Yapıcı]</strong><br>35.08B & 773.9 Top-60 PCS. Kuleleri tutup K0R’u bozarsa #924 kazanır.',
+      KOR: '<strong>[Dolu Top 4 · Sürpriz Adayı]</strong><br>Top 4 PCS 998.3 ile ACE’e eşit ama 5 saatlik savaşta orta kademe zayıf.',
+      FUN: '<strong>[Tekil 2B Top · İnce Kadro]</strong><br>49.8B toplam güç, Top 4 PCS 970.0’a sert düşüşü gizliyor.',
+      '24K': '<strong>[K0R Desteği · Yeniden Yapılanma]</strong><br>Yıldızlar K0R’a geçince Top-60 PCS 700.4 oldu ama 60/60 TG8 ile OLS’yi tutabilir.',
+      ANS: '<strong>[Tek Vuruş · Düşük Derinlik]</strong><br>1.86B lider güçlü ama Top-30 PCS 724.7 uzun savaşta zorlanır.',
+      ONE: '<strong>[Zayıf Halka · Puan Odaklı]</strong><br>Top 4 PCS 800.8. Kule savaşları gerçekçi hedef.',
+      KvK: '<strong>[Düşük Şans · Buff Farkı]</strong><br>Top 4 PCS 757.3. Tüm ana metriklerde geride.'
+    },
+    chart_title: '📊 Kritik İnfografik: Ralli Ekibi (Top 4) — Garnizon (Top 30) vs Görünür Güç',
+    chart_badge: 'Kılıç Ligi Resmi 2 Eksenli API Verisi',
+    chart_note: '*Koyu Mor = <strong>Top 4 Ort. PCS</strong>, Turuncu = <strong>Top 10 PCS</strong>, Kırmızı = <strong>Top 30 PCS</strong>, Mavi Çizgi = <strong>Görünür Güç (B)</strong>.<br><strong>#900 [K0R]</strong> tüm PCS kademelerinde <strong>#924 [ACE]</strong>’i geçerken, 36.7B’lik <strong>#908 [908]</strong> 908.0 puanla 3. sıraya sıçrıyor.',
+    chart1_ds: ['Top 4 Ort. PCS (Ralli)','Top 10 Ort. PCS','Top 30 Ort. PCS (Garnizon)','Görünür Güç (B)'],
+    chart1_y: 'PCS Skoru (0-1000)',
+    chart1_y1: 'Görünür Güç (B)',
+    chart2_ds: ['Toplam TG8 Oyuncu','Elit PCS ≥ 800 Oyuncu'],
+    chart2_y: 'Oyuncu',
+    quiz_title: '🧩 5 Soruluk Tiran Tahmin Testi — Astra Final Panosu',
+    quiz_badge: 'Uç Değer & Güvercin Yuvası Doğrulamalı',
+    quiz_banner_label: '🎯 Final Önerilen Dizilim:',
+    quiz_pills: [['S1 Sağ (>1s)','q-right'],['S2 Sol (Evet)','q-left'],['S3 Sağ (>70M)','q-right'],['S4 Sağ (>0.5s)','q-right'],['S5 Sol (≤1s)','q-left']],
+    quiz_th: ['S','Soru Özeti','Final Seçim','Olasılık','Astra Kantitatif Denetim Gerekçesi'],
+    quiz_rows: [
+      ['S1','Bölge Tiranı en kısa<br>toplam tutma süresi','<span style="color:#00838f;font-weight:900;">Sağ (&gt;1 saat)</span>','72%','Güvercin yuvası ilkesi: ACE+K0R liderleri 300 dk’nın 120 dk’sını (%40) aşarsa biri kesin 60 dk’yı geçer (önceki 01:09:08).'],
+      ['S2','İlk saray işgalcisi<br>Tiran olur mu?','<span style="color:#ef6c00;font-weight:900;">Sol (Evet)</span><span class="badge-warn">Riskli</span>','54%','<strong>En riskli soru</strong>. %44 vs %42 denkliğinde ilk temas = kazanan oranı %50’ye yaklaşır. SantaLaw hızıyla kıl payı «Sol».'],
+      ['S3','Bölge savaş alanında<br>en yüksek öldürme','<span style="color:#00838f;font-weight:900;">Sağ (&gt;70M)</span>','90%','<strong>Banko</strong>. Önceki tur 221M (eşiğin 3,16 katı). 120v120 TG8 çatışmasında >70M neredeyse kesin.'],
+      ['S4','Tüm bölgelerde tek seferde<br>en uzun tutma','<span style="color:#00838f;font-weight:900;">Sağ (&gt;0.5 saat)</span><span class="badge-rev">Değişti</span>','58%','<strong>Sol → Sağ olarak güncellendi!</strong> Tüm bölgeler maksimumu: 10 bölgede %10 olasılık bile %65,1 verir (önceki 29dk16sn, sadece 44sn fark).'],
+      ['S5','Tüm bölgelerde Tiran<br>en kısa toplam süre','<span style="color:#ef6c00;font-weight:900;">Sol (≤1 saat)</span>','89%','<strong>Banko</strong>. Küresel minimum: mutlaka en az bir bölgede çoklu çekişme yaşanır (önceki 20dk57sn).']
+    ],
+    bet_title: '🎯 Resmi Destek (Bahis) Stratejisi',
+    bet_badge: 'Çift Dev Zorunlu',
+    bet_intro: 'Maliyet <strong>1.000 → Kazanç 10.000 (kayıpta 500 iade)</strong>; başa baş eşiği <strong>%5,26</strong>. ACE (%44) ve K0R (%42) hata payı içinde olduğundan <strong>ikisine birden oynamak en akılcı yoldur</strong>.',
+    bet_card_title: '🔥 Final Önerilen Seçimler (İlk 2 Toplam %86)',
+    bets: [
+      ['① [Favori ◎] #924 [ACE]','Zorunlu 1.000','%44 Kazanma (2.3x). SantaLaw (4.22B) tek odak + OLS (773.9) koalisyon gücü.'],
+      ['② [Rakip ◯] #900 [K0R]','Zorunlu 1.000','%42 Kazanma (2.4x). Saf Top-60 lideri (47.30B / 844.9 PCS). %29,8 halk oyuna göre dev değer!'],
+      ['③ [3. Seçim ▲] #919 [OBV]','İsteğe Bağlı 1.000','%6 Kazanma (16.7x). Poyraz’ın 2,06× Top-1 gücüyle 908’in (%5) az önünde. <strong>2 seçimde durmak</strong> da dengeli bir strateji.']
+    ],
+    astra_title: '🔬 Astra (Tier 4) Final Denetim Notu',
+    astra_body: '<strong>"60 oyuncu sınırıyla ACE’in sayısal üstünlük tezi iptal edildi."</strong> Yeni birleşmeler kilitli olduğundan belirleyici faktör <strong>#924 [OLS] koalisyon verimi (%60,2 eşiği)</strong> ve K0R’un Niki/Luka arasında süreyi bölmemesidir.',
+    sim_title: '🏇 60 Sınırı × 120 Koalisyon Savaş Simülasyonu',
+    sim_body: '<strong>[Erken]</strong> Saf 60v60 çarpışmada K0R’un Top 4 (998.5) ve Top 60 (47.30B) gücü tempoyu alabilir.<br><strong>[Orta]</strong> 4 Kule (+%50 HP/Öldürücülük/Savunma) dengeleri belirler: <strong>OLS (773.9)</strong>, <strong>24K’yı (700.4)</strong> bastırırsa buff üstünlüğü ACE’e döner.<br><strong>[Son]</strong> K0R süreyi Niki’de toplarsa kazanır; bölünürse SantaLaw kıl payı tacı alır!',
+    whale_title: '🐋 Öne Çıkan Balina Ralli Liderleri',
+    whales: [
+      ['whale-pill','👑 <strong>SantaLaw (#924 ACE)</strong>: <strong>4.22B</strong> / PCS 999 / DTV 100 (Bölge Zirvesi)'],
+      ['whale-pill','🥈 <strong>Niki (#900 K0R)</strong>: <strong>3.17B</strong> / PCS 999 / DTV 100 (Eski 24K Lideri)'],
+      ['whale-pill','🥉 <strong>Luka (#900 K0R)</strong>: <strong>3.09B</strong> / PCS 999 / DTV 100 (İkiz Dev)'],
+      ['player-pill','🔥 <strong>파괴!Alice (#900 K0R)</strong>: <strong>2.25B</strong> / PCS 998 (K0R 3. Güç)'],
+      ['player-pill','🦅 <strong>Poyraz (#919 OBV)</strong>: <strong>2.23B</strong> / PCS 999 (Tekil Kırıcı)'],
+      ['player-pill','⚔️ <strong>Sir X (#924 ACE)</strong>: <strong>2.04B</strong> / PCS 998 (ACE İkinci Komutan)'],
+      ['stealth-pill','🐺 <strong>3zii (#908 908)</strong>: <strong>1.08B</strong> / PCS 998 (790.7 Top-60 Elit Lideri)']
+    ],
+    footer_note: 'KingShot Alev Ejderi Tiranı (G1) Final Özel | Bölge (#889 - #953) | AI Konsorsiyumu (Gemini × Astra Tier 4 Final Denetimi)<br>Kaynak: MightPulse API (Kılıç Ligi 2 Eksenli PCS/DTV & Top-60 Sınırı, 16 Ara 2026) ve 95 İttifak Oyun İçi Oylaması'
+  }
+};
+
+const CHART_LABELS = ['#900 [K0R]','#924 [ACE]','#908 [908]','#924 [OLS]','#919 [OBV]','#943 [KOR]','#941 [FUN]','#900 [24K]','#944 [ANS]','#912 [ONE]','#890 [KvK]'];
+const TOP4_PCS = [998.5, 998.3, 997.8, 998.0, 997.8, 998.3, 970.0, 916.5, 973.3, 800.8, 757.3];
+const TOP10_PCS = [997.7, 994.5, 995.4, 995.8, 968.6, 939.2, 898.0, 846.1, 862.3, 719.7, 696.7];
+const TOP30_PCS = [942.3, 930.2, 908.0, 888.0, 808.7, 795.8, 785.2, 762.2, 724.7, 634.5, 621.9];
+const UI_POWER_B = [54.6, 60.6, 36.7, 50.1, 47.0, 44.0, 49.8, 45.8, 42.6, 39.1, 38.3];
+const TG8_COUNTS = [73, 90, 60, 88, 66, 67, 73, 81, 52, 49, 44];
+const PCS800_COUNTS = [34, 36, 25, 21, 12, 11, 11, 15, 6, 3, 1];
+
+let chart1 = null;
+let chart2 = null;
+
+function renderCharts(t) {
+  if (chart1) chart1.destroy();
+  if (chart2) chart2.destroy();
+
+  chart1 = new Chart(document.getElementById('pcsPowerChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: CHART_LABELS,
+      datasets: [
+        { label: t.chart1_ds[0], data: TOP4_PCS, backgroundColor: 'rgba(136,14,79,0.85)', borderColor: 'rgba(136,14,79,1)', borderWidth: 1, yAxisID: 'y' },
+        { label: t.chart1_ds[1], data: TOP10_PCS, backgroundColor: 'rgba(255,152,0,0.6)', borderColor: 'rgba(255,152,0,1)', borderWidth: 1, yAxisID: 'y' },
+        { label: t.chart1_ds[2], data: TOP30_PCS, backgroundColor: 'rgba(211,47,47,0.85)', borderColor: 'rgba(211,47,47,1)', borderWidth: 1, yAxisID: 'y' },
+        { label: t.chart1_ds[3], data: UI_POWER_B, type: 'line', borderColor: 'rgba(2,119,189,1)', backgroundColor: 'rgba(2,119,189,0.15)', borderWidth: 3, pointRadius: 5, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { type: 'linear', position: 'left', title: { display: true, text: t.chart1_y }, min: 550, max: 1020 },
+        y1: { type: 'linear', position: 'right', title: { display: true, text: t.chart1_y1 }, grid: { drawOnChartArea: false }, min: 30, max: 65 }
+      },
+      plugins: { legend: { position: 'top' } }
+    }
+  });
+
+  chart2 = new Chart(document.getElementById('depthChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: CHART_LABELS,
+      datasets: [
+        { label: t.chart2_ds[0], data: TG8_COUNTS, backgroundColor: 'rgba(26,35,126,0.75)', borderColor: 'rgba(26,35,126,1)', borderWidth: 1 },
+        { label: t.chart2_ds[1], data: PCS800_COUNTS, backgroundColor: 'rgba(183,129,3,0.85)', borderColor: 'rgba(183,129,3,1)', borderWidth: 1 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true, title: { display: true, text: t.chart2_y } } },
+      plugins: { legend: { position: 'top' } }
+    }
+  });
+}
+
+function setLang(lang) {
+  const t = I18N[lang] || I18N.ja;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.title = t.title;
+  try { localStorage.setItem('fd_r3_lang', lang); } catch(e) {}
+
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (t[k] !== undefined) el.textContent = t[k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (t[k] !== undefined) el.innerHTML = t[k]; });
+
+  // Race table
+  document.getElementById('raceTableHead').innerHTML = t.th.map(h => `<th>${h}</th>`).join('');
+  document.getElementById('raceTableBody').innerHTML = ALLIANCES.map(a => {
+    const oddsColor = a.key === 'ACE' ? '#d32f2f' : a.key === 'K0R' ? '#1976d2' : a.key === 'OBV' ? '#b78103' : a.key === '908' ? '#6a1b9a' : a.key === 'OLS' ? '#388e3c' : '#666';
+    const tg8Text = lang === 'ja' ? a.tg8 : a.tg8.replace('計', 'Tot ');
+    return `<tr>
+      <td class="mark-cell ${a.markCls}">${a.mark}</td>
+      <td class="alliance-cell"><span class="alliance-tag">${a.srv}</span> ${a.tag}<br><small style="color:#666;">${a.uiB} / ${a.n}${t.memberUnit}</small></td>
+      <td style="font-weight:900; font-size:0.96rem; color:${oddsColor};">${a.odds}<br><small>(${a.win})</small></td>
+      <td>${t.popFmt(a.popRank, a.votes)}</td>
+      <td class="${a.whaleHl ? 'whale-highlight' : ''}"><strong>${a.top1}</strong><br><small>${a.top1Sub}</small></td>
+      <td class="${a.top4Hl}"><strong>${a.top4}</strong></td>
+      <td class="${a.top10Hl}">${a.top10}</td>
+      <td class="${a.top30Hl}">${a.top30}</td>
+      <td class="${a.top60Hl}">${a.top60}</td>
+      <td class="${a.tg8Hl}">${tg8Text}</td>
+      <td class="report-cell">${t.reports[a.key]}</td>
+    </tr>`;
+  }).join('');
+
+  // Quiz
+  document.getElementById('quizPills').innerHTML = t.quiz_pills.map(([txt, cls]) => `<span class="q-pill ${cls}">${txt}</span>`).join('');
+  document.getElementById('quizTableHead').innerHTML = t.quiz_th.map(h => `<th>${h}</th>`).join('');
+  document.getElementById('quizTableBody').innerHTML = t.quiz_rows.map((r, i) => `
+    <tr ${i === 3 ? 'style="background:#fff8e1;"' : ''}>
+      <td style="text-align:center;font-weight:900;">${r[0]}</td>
+      <td>${r[1]}</td>
+      <td style="text-align:center;">${r[2]}</td>
+      <td style="text-align:center;font-weight:bold;">${r[3]}</td>
+      <td>${r[4]}</td>
+    </tr>`).join('');
+
+  // Bets
+  document.getElementById('betRows').innerHTML = t.bets.map(([tag, ret, note]) => `
+    <div class="bet-row"><span class="bet-tag">${tag}</span><span class="bet-ret">${ret}</span></div>
+    <div class="bet-note">${note}</div>`).join('');
+
+  // Whales
+  document.getElementById('whaleList').innerHTML = t.whales.map(([cls, html]) => `<div class="${cls}">${html}</div>`).join('');
+
+  renderCharts(t);
+}
+
+// Init from ?lang= or localStorage or ja
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('lang');
+  let saved = null;
+  try { saved = localStorage.getItem('fd_r3_lang'); } catch(e) {}
+  const initial = (q && I18N[q]) ? q : (saved && I18N[saved]) ? saved : 'ja';
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
